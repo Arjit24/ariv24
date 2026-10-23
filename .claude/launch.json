@@ -5,7 +5,8 @@
       "name": "ariv24",
       "runtimeExecutable": "docker",
       "runtimeArgs": ["compose", "up", "--build"],
-      "port": 8000
+      "port": 8000,
+      "autoPort": false
     }
   ]
 }
