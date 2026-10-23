@@ -1,0 +1,16 @@
+{% extends "hub/base_hub.html" %}
+{% block title %}Contact · Ariv24{% endblock %}
+{% block content %}
+<section class="page">
+  <h1>Contact</h1>
+  {% if site_owner.email or site_owner.github or site_owner.linkedin %}
+  <ul class="lead">
+    {% if site_owner.email %}<li>Email: <a href="mailto:{{ site_owner.email }}">{{ site_owner.email }}</a></li>{% endif %}
+    {% if site_owner.github %}<li><a href="{{ site_owner.github }}" rel="me noopener">GitHub</a></li>{% endif %}
+    {% if site_owner.linkedin %}<li><a href="{{ site_owner.linkedin }}" rel="me noopener">LinkedIn</a></li>{% endif %}
+  </ul>
+  {% else %}
+  <p class="lead">Contact links are coming soon.</p>
+  {% endif %}
+</section>
+{% endblock %}

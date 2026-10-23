@@ -1,0 +1,44 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>{% block title %}Ariv24{% endblock %}</title>
+  <meta name="description" content="{% block description %}Data tools, notes and projects.{% endblock %}">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23171717'/%3E%3Cpath d='M9 23 16 9l7 14' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <script>
+    try { var t = localStorage.getItem("theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="{% static 'css/tokens.css' %}">
+  <link rel="stylesheet" href="{% static 'css/base.css' %}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap bar">
+      {% block brand %}
+      <a class="brand" href="/" aria-label="Ariv24 home">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M9 23 16 9l7 14" fill="none" style="stroke:var(--bg)" stroke-width="2.6" stroke-linejoin="round"/></svg>
+        ariv24
+      </a>
+      {% endblock %}
+      <nav class="nav" aria-label="Main">
+        {% block nav %}{% endblock %}
+        <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">{% block footer %}<span>&copy; {% now "Y" %} Ariv24</span><span>Built with Django, hosted on my own server.</span>{% endblock %}</div>
+  </footer>
+  <script src="{% static 'js/theme.js' %}" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

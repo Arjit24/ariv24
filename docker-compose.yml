@@ -1,0 +1,32 @@
+# Production stack. For local dev, docker-compose.dev.yml is layered on top
+# (see COMPOSE_FILE in .env.example).
+services:
+  web:
+    build: .
+    command: gunicorn config.wsgi:application -b 0.0.0.0:8000 --workers 3
+    env_file: .env
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+  db:
+    image: postgres:16
+    env_file: .env
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+  caddy:
+    image: caddy:2
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile
+      - caddy_data:/data
+    depends_on: [web]
+    restart: unless-stopped
+volumes:
+  pgdata: {}
+  caddy_data: {}
