@@ -1,6 +1,6 @@
 import pytest
 
-HUB_PAGES = ["/", "/about/", "/contact/"]
+HUB_PAGES = ["/", "/apps/", "/about/", "/contact/"]
 
 
 @pytest.mark.parametrize("path", HUB_PAGES)
@@ -44,6 +44,16 @@ def test_home_tiles_link_to_project_sections(client):
         assert f'href="#{anchor}"' in content
         assert f'id="{anchor}"' in content
     assert "img/xrefcodes-logo.svg" in content
+
+
+def test_header_links_to_apps_page(client):
+    content = client.get("/", HTTP_HOST="localhost").content.decode()
+    assert '<a href="/apps/" class="keep">Apps</a>' in content
+
+    content = client.get("/apps/", HTTP_HOST="localhost").content.decode()
+    assert '<a href="/apps/" class="keep" aria-current="page">Apps</a>' in content
+    for name in ["XrefCodes", "Retail Manager"]:
+        assert name in content
 
 
 def test_owner_links_hidden_until_set(client, settings):

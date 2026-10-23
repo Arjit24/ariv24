@@ -1,0 +1,103 @@
+{% extends "hub/base_hub.html" %}
+{% load static %}
+{% block title %}Apps · Ariv24{% endblock %}
+{% block description %}Apps for healthcare data and day-to-day business work, built with Django.{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% static 'css/apps.css' %}">{% endblock %}
+
+{% block content %}
+{% with arrow='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>' %}
+<section class="apps-page" aria-labelledby="apps-title">
+  <header class="apps-head">
+    <h1 id="apps-title">Apps</h1>
+    <p class="lead">Tools I’ve built for healthcare data and day-to-day business work.</p>
+  </header>
+
+  <div class="board">
+    <div class="board-main">
+      <label class="filter" for="app-filter" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span class="sr-only">Filter apps</span>
+        <input id="app-filter" type="search" placeholder="Filter apps" autocomplete="off">
+      </label>
+
+      <div class="board-title">
+        <h2>All apps</h2>
+        <span>2 apps</span>
+      </div>
+
+      <ul class="app-list">
+        <li class="app-row" data-app>
+          {% include "hub/_xref_icon.html" with size=44 %}
+          <div class="app-body">
+            <h3><a class="cover" href="{% url 'hub:home' %}#xrefcodes">XrefCodes</a></h3>
+            <p>Search healthcare codes, build value sets and cohorts, and generate the SQL for your warehouse.</p>
+            <ul class="meta">
+              <li class="badge build"><span class="dot"></span>In development</li>
+              <li class="tag">Healthcare data</li>
+              <li class="tag">Web app</li>
+            </ul>
+          </div>
+          <span class="row-tile" aria-hidden="true">{{ arrow|safe }}<small>Details</small></span>
+        </li>
+        <li class="app-row" data-app>
+          {% include "hub/_retail_icon.html" with size=44 %}
+          <div class="app-body">
+            <h3><a class="cover" href="{% url 'hub:home' %}#retail">Retail Manager</a></h3>
+            <p>Quotations, purchase orders, invoices and stock across locations, for small businesses.</p>
+            <ul class="meta">
+              <li class="badge live"><span class="dot"></span>In use internally</li>
+              <li class="tag">Business ops</li>
+              <li class="tag">Multi-tenant</li>
+            </ul>
+          </div>
+          <span class="row-tile" aria-hidden="true">{{ arrow|safe }}<small>Details</small></span>
+        </li>
+      </ul>
+      <p class="app-empty" id="app-empty" hidden>No apps match that filter.</p>
+
+      <div class="app-row ask">
+        <span class="ask-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="16" fill="currentColor"/><path d="M10 22 16 10l6 12" fill="none" style="stroke:var(--bg)" stroke-width="2.4" stroke-linejoin="round"/></svg></span>
+        <div class="app-body">
+          <h3><a class="cover" href="{% url 'hub:contact' %}">Got a workflow that needs a tool?</a></h3>
+          <p>Tell me about it.</p>
+        </div>
+        <span class="row-tile" aria-hidden="true">{{ arrow|safe }}<small>Contact</small></span>
+      </div>
+    </div>
+
+    <aside class="board-rail" aria-label="More">
+      <section class="promo" aria-labelledby="promo-title">
+        <div class="promo-art" aria-hidden="true">
+          <div class="promo-window">
+            {% include "hub/_xref_icon.html" with size=28 %}
+            <div class="promo-lines"><i></i><i></i></div>
+            <code>E11.9</code>
+          </div>
+        </div>
+        <h2 id="promo-title">XrefCodes is getting ready</h2>
+        <p>Search, value sets, cohorts and SQL generation all work in development. The public site at xrefcodes.com comes next.</p>
+        <a class="btn" href="{% url 'hub:home' %}#xrefcodes">See how it works</a>
+      </section>
+
+      <section class="rail-block" aria-labelledby="privacy-title">
+        <p class="eyebrow" id="privacy-title">Privacy</p>
+        <p class="rail-strong">No patient data. No tracking of what you type.</p>
+        <p class="rail-muted">None of these apps store health information or run analytics on what you enter.</p>
+      </section>
+
+      <section class="rail-block" aria-labelledby="elsewhere-title">
+        <p class="eyebrow" id="elsewhere-title">Elsewhere</p>
+        <ul class="rail-links">
+          <li><a href="{% url 'hub:about' %}"><span><b>About</b><small>Who builds these</small></span>{{ arrow|safe }}</a></li>
+          <li><a href="{% url 'hub:contact' %}"><span><b>Contact</b><small>Questions, ideas, work</small></span>{{ arrow|safe }}</a></li>
+          {% if site_owner.github %}<li><a href="{{ site_owner.github }}" rel="me noopener"><span><b>GitHub</b><small>Code and experiments</small></span>{{ arrow|safe }}</a></li>{% endif %}
+          {% if site_owner.linkedin %}<li><a href="{{ site_owner.linkedin }}" rel="me noopener"><span><b>LinkedIn</b><small>Work history</small></span>{{ arrow|safe }}</a></li>{% endif %}
+        </ul>
+      </section>
+    </aside>
+  </div>
+</section>
+{% endwith %}
+{% endblock %}
+
+{% block scripts %}<script src="{% static 'js/apps.js' %}" defer></script>{% endblock %}

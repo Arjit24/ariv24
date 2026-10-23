@@ -186,6 +186,7 @@ All secrets and DB credentials come from environment variables. Never commit `.e
 
 ```
 /                       home / portfolio
+/apps/                  launch-board list of apps; the header's "Apps" link (decided 2026-10-22)
 /about/
 /projects/              case studies
 /notes/                 posts
