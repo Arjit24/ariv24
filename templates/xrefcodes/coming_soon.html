@@ -1,10 +1,13 @@
 {% extends "base.html" %}
+{% load static %}
 {% block title %}XrefCodes · Healthcare code search{% endblock %}
 {% block description %}Search healthcare codes and build value sets.{% endblock %}
-{% block brand %}<a class="brand" href="/">XrefCodes</a>{% endblock %}
+{% block favicon %}<link rel="icon" type="image/svg+xml" href="{% static 'img/xrefcodes-logo.svg' %}">{% endblock %}
+{% block brand %}<a class="brand" href="/"><img src="{% static 'img/xrefcodes-logo.svg' %}" alt="" width="22" height="22">XrefCodes</a>{% endblock %}
 {% block content %}
 <section class="page">
   <div class="card">
+    <img class="card-logo" src="{% static 'img/xrefcodes-logo.svg' %}" alt="" width="56" height="56">
     <span class="badge build"><span class="dot"></span>Coming soon</span>
     <h1>XrefCodes</h1>
     <p class="lead">Healthcare code search and a value set creator. For informational and development use only, not for clinical decisions.</p>

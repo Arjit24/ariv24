@@ -72,6 +72,8 @@ main { flex: 1; }
 .lead { margin: 0; font-size: 16px; color: var(--muted); max-width: 60ch; }
 .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-tile); padding: 28px; }
 .card .badge { margin-bottom: 16px; }
+.card-logo { display: block; margin-bottom: 20px; }
+.brand img { display: block; }
 
 /* Footer */
 .site-footer { border-top: 1px solid var(--border); color: var(--faint); font-size: 13px; }

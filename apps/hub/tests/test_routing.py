@@ -38,6 +38,14 @@ def test_home_has_no_upcoming_projects(client):
         assert name not in content
 
 
+def test_home_tiles_link_to_project_sections(client):
+    content = client.get("/", HTTP_HOST="localhost").content.decode()
+    for anchor in ["projects", "xrefcodes", "retail"]:
+        assert f'href="#{anchor}"' in content
+        assert f'id="{anchor}"' in content
+    assert "img/xrefcodes-logo.svg" in content
+
+
 def test_owner_links_hidden_until_set(client, settings):
     settings.SITE_OWNER = {"name": "", "email": "", "github": "", "linkedin": ""}
     content = client.get("/", HTTP_HOST="localhost").content.decode()

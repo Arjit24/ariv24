@@ -65,6 +65,8 @@ Hub tagline ideas: "Data tools, notes and projects." / "Building data tools and 
 - Cursor spotlight on tile hover; border-color change only (no lift or scale)
 - Animations show what each project does; avoid decorative motion that doesn't
 
+**Page flow (decided 2026-10-22):** the bento is the top section only. Below it, a **Projects** section (`#projects`) has one block per live app (`#xrefcodes`, `#retail`): icon, status badge, one-line pitch, 3-4 feature lines, privacy or status note, stack chips, and a small looping demo beside the copy (XrefCodes: "how it works" steps ending in generated SQL; Retail: a stock ledger that purchase orders and sales invoices move). The page ends with a "Working on something similar?" contact band. Bento tiles link to their block on the page. Full case studies go on `/projects/<slug>/` later and get linked from each block; new apps get a block only once they are real.
+
 **Reference prototype:** `design/bento-landing-prototype.html` (single file with light/dark theme, bento grid, all animations above, responsive down to mobile). Split it into `tokens.css`, `hub.css`, `hub.js` and `templates/hub/home.html` in Phase 3, and replace the placeholders (name, links, notes)
 
 **Quality bar:**
