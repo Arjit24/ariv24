@@ -40,11 +40,11 @@ def test_home_has_no_upcoming_projects(client):
 
 def test_home_tiles_link_to_project_sections(client):
     content = client.get("/", HTTP_HOST="localhost").content.decode()
-    for anchor in ["projects", "retail"]:
-        assert f'href="#{anchor}"' in content
+    assert 'href="#projects"' in content
     for anchor in ["projects", "xrefcodes", "retail"]:
         assert f'id="{anchor}"' in content
     assert 'href="https://xrefcodes.com"' in content
+    assert 'href="https://ae24.online"' in content
     assert "img/xrefcodes-logo.svg" in content
 
 
