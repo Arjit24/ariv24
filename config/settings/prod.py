@@ -4,7 +4,8 @@ from .base import *
 
 DEBUG = False
 SECRET_KEY = os.environ["DJANGO_SECRET_KEY"]
-ALLOWED_HOSTS = ["ariv24.com", "www.ariv24.com", "xrefcodes.com", "www.xrefcodes.com"]
+# xrefcodes.com is served by its own project on the server, not this one.
+ALLOWED_HOSTS = ["ariv24.com", "www.ariv24.com"]
 CSRF_TRUSTED_ORIGINS = [f"https://{h}" for h in ALLOWED_HOSTS]
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 SESSION_COOKIE_SECURE = True

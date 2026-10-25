@@ -61,7 +61,7 @@ jobs:
         run: |
           ssh "$DEPLOY_USER@$DEPLOY_HOST" '
             set -e
-            cd /srv/ariv24
+            cd /srv/ariv24/app
             git pull --ff-only
             docker compose up -d --build
             docker compose exec -T web python manage.py migrate --noinput
@@ -69,7 +69,4 @@ jobs:
           '
       - name: Health check
         run: |
-          for host in ariv24.com xrefcodes.com; do
-            curl -fsS --retry 10 --retry-delay 3 --retry-all-errors "https://$host/healthz"
-            echo " $host"
-          done
+          curl -fsS --retry 10 --retry-delay 3 --retry-all-errors https://ariv24.com/healthz

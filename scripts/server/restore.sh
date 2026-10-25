@@ -4,7 +4,7 @@
 # WARNING: replaces the current database contents.
 set -euo pipefail
 
-APP_DIR="${APP_DIR:-/srv/ariv24}"
+APP_DIR="${APP_DIR:-/srv/ariv24/app}"
 SNAPSHOT="${1:-latest}"
 cd "$APP_DIR"
 

@@ -9,7 +9,7 @@ The full roadmap is in `PROJECT_PLAN.md`; update it as decisions are made.
 - `config/middleware.py` picks the URLconf by host: `xrefcodes.com` → `config/urls_xref.py`,
   everything else → `config/urls_hub.py`. A new tool domain = one entry in `HOSTS`.
 - Settings: `config/settings/{base,dev,prod}.py`. Secrets come from env vars only.
-- Stack: Python 3.12, Django 5.2, Postgres 16, gunicorn + WhiteNoise, Caddy (HTTPS), Docker Compose on a Netcup VPS.
+- Stack: Python 3.12, Django 5.2, Postgres 16, gunicorn + WhiteNoise, Docker Compose on a shared Netcup VPS (HTTPS via the shared Caddy in `/srv/proxy`; see `docs/DEPLOY.md`).
 - Shared design tokens in `static/css/tokens.css` (light/dark), used by both sites.
 
 ## Running locally
@@ -25,7 +25,7 @@ docker compose up --build
 - Tests: `docker compose run --rm web pytest`
 - Lint/format: `docker compose run --rm web ruff check . && docker compose run --rm web ruff format .`
 
-`COMPOSE_FILE` in `.env` layers `docker-compose.dev.yml` (runserver, live reload, no Caddy).
+`COMPOSE_FILE` in `.env` layers `docker-compose.dev.yml` (runserver, live reload; no proxy network).
 On the server, `.env` omits it so only the production `docker-compose.yml` is used.
 
 ## Conventions

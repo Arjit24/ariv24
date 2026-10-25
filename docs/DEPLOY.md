@@ -1,123 +1,112 @@
 # Deploy runbook
 
-Production runs `docker-compose.yml` (gunicorn + Postgres 16 + Caddy) on a Netcup VPS at `/srv/ariv24`.
-Caddy gets HTTPS certificates automatically once DNS points at the server.
+Ariv24 is its own Docker Compose project at `/srv/ariv24/app` on the shared Netcup VPS (Debian 13).
+It has **no Caddy and no published web port**: the shared Caddy in `/srv/proxy` (the only thing on
+80/443, automatic Let's Encrypt) forwards `ariv24.com` to `ariv24-web:8000` over the external Docker
+network `proxy`. Postgres 16 has its own container, published only on `127.0.0.1:5434`.
+`xrefcodes.com` is a separate project on the same server; this one serves only `ariv24.com`.
 
-## 1. Before the server exists
+The server is already hardened (key-only SSH, ufw 22/80/443), so `scripts/server/harden.sh` is not
+needed here. Full server rules: `deploy/server/README.md` in the XrefCodes repo.
 
-Nothing to do. CI (lint, migrations check, tests) runs on every push. The deploy job stays off until
+Keep this a plain Compose project so it can move into Coolify unchanged (Coolify replaces the shared Caddy).
+
+## 1. Before the server is ready
+
+CI (lint, migrations check, tests) runs on every push. The deploy job stays off until
 `DEPLOY_ENABLED` is set (step 5).
 
-## 2. Provision and harden the server
+## 2. Server user and code
 
-1. Order the VPS with **Debian 12** or **Ubuntu 24.04**. Note its IPv4 (and IPv6 if any).
-2. On your Mac, create an SSH key for yourself if you don't have one:
-   ```bash
-   ssh-keygen -t ed25519 -C "arjit@mac"
-   ```
-3. Copy the hardening script up and run it as root. Keep this root session open until step 4 works.
-   ```bash
-   scp scripts/server/harden.sh root@SERVER_IP:/root/
-   ssh root@SERVER_IP "bash /root/harden.sh deploy '$(cat ~/.ssh/id_ed25519.pub)'"
-   ```
-   The `$(cat …)` expands on your Mac, so your public key is passed to the script.
-4. In a **new** terminal, confirm you can log in: `ssh deploy@SERVER_IP`. Only then close the root
-   session (root and password login are now disabled).
-
-The script: creates the `deploy` user (sudo + docker), key-only SSH, ufw (22, 80, 443), fail2ban,
-unattended-upgrades, Docker Engine + compose plugin, and `/srv/ariv24`.
-
-## 3. Get the code on the server
-
-The repo is private, so the server needs a read-only **deploy key**:
+As root/sudo on the server, create a dedicated user (like `xref` for XrefCodes) and the directory:
 
 ```bash
-# on the server, as deploy
+sudo useradd -m -s /bin/bash -G docker ariv24
+sudo install -d -o ariv24 -g ariv24 /srv/ariv24
+sudo -u ariv24 install -d -m 700 /home/ariv24/.ssh   # add your key and the CI key to authorized_keys
+```
+
+As `ariv24`, add a read-only GitHub deploy key and clone:
+
+```bash
 ssh-keygen -t ed25519 -f ~/.ssh/github_deploy -N "" -C "ariv24-server"
 cat ~/.ssh/github_deploy.pub
 printf 'Host github.com\n  IdentityFile ~/.ssh/github_deploy\n  IdentitiesOnly yes\n' >> ~/.ssh/config
 ```
 
-Add the printed key at GitHub → `Arjit24/ariv24` → Settings → Deploy keys (read-only). Then:
+Add the key at GitHub → `Arjit24/ariv24` → Settings → Deploy keys (read-only). Then:
 
 ```bash
-git clone git@github.com:Arjit24/ariv24.git /srv/ariv24
-cd /srv/ariv24
+git clone git@github.com:Arjit24/ariv24.git /srv/ariv24/app
+cd /srv/ariv24/app
 cp .env.prod.example .env    # fill in DJANGO_SECRET_KEY, POSTGRES_PASSWORD, DATABASE_URL
 chmod 600 .env
 ```
 
-## 4. DNS and first start
+Outgoing email (when added) must use Brevo on port 2525; netcup blocks 587.
 
-At the DNS provider, create (TTL 300 while setting up):
+## 3. DNS
 
-| Type | Name | Value |
-|---|---|---|
-| A | `ariv24.com` | SERVER_IPv4 |
-| A | `www.ariv24.com` | SERVER_IPv4 |
-| A | `xrefcodes.com` | SERVER_IPv4 |
-| A | `www.xrefcodes.com` | SERVER_IPv4 |
-| AAAA | same four names | SERVER_IPv6 (only if the server has one) |
+At Cloudflare, **DNS only** (proxy off): `A ariv24.com` and `A www.ariv24.com` → server IPv4.
+Wait until `dig +short ariv24.com` returns it.
 
-Wait until `dig +short ariv24.com` returns the server IP, then:
+## 4. First start and Caddy
 
 ```bash
-cd /srv/ariv24
+docker network inspect proxy >/dev/null   # exists already (shared Caddy created it)
+cd /srv/ariv24/app
 docker compose up -d --build
 docker compose exec -T web python manage.py migrate --noinput
 docker compose exec web python manage.py createsuperuser
-curl -fsS https://ariv24.com/healthz && curl -fsS https://xrefcodes.com/healthz
 ```
 
-If Cloudflare is added later: proxy on, SSL mode **Full (strict)**.
+Then add the contents of `deploy/server/ariv24.caddy` to `/srv/proxy/Caddyfile` and reload Caddy
+(`docker exec <caddy-container> caddy reload --config /etc/caddy/Caddyfile`), and check
+`curl -fsS https://ariv24.com/healthz`.
 
 ## 5. Auto-deploy from GitHub Actions
 
 On push to `main`, `.github/workflows/deploy.yml` runs the tests, then SSHes in and runs
-`git pull`, `docker compose up -d --build`, `migrate`, and checks `/healthz` on both domains.
+`git pull`, `docker compose up -d --build`, `migrate`, and checks `/healthz`.
 
-1. Create a key just for CI (on your Mac), and allow it on the server:
+1. Create a CI-only key on your Mac and allow it for the `ariv24` user:
    ```bash
    ssh-keygen -t ed25519 -f ~/.ssh/ariv24_ci -N "" -C "github-actions"
-   ssh-copy-id -i ~/.ssh/ariv24_ci.pub deploy@SERVER_IP
+   ssh-copy-id -i ~/.ssh/ariv24_ci.pub ariv24@SERVER_IP
    ```
-2. GitHub → repo Settings → Environments → create `production`. Add secrets:
-   - `DEPLOY_HOST` = server IP or hostname
-   - `DEPLOY_USER` = `deploy`
-   - `DEPLOY_SSH_KEY` = contents of `~/.ssh/ariv24_ci` (private key)
-   - `DEPLOY_KNOWN_HOSTS` = output of `ssh-keyscan -t ed25519 SERVER_IP`
-3. Settings → Variables → Actions: add `DEPLOY_ENABLED` = `true`.
+2. GitHub → repo Settings → Environments → `production`, secrets:
+   `DEPLOY_HOST` (server IP), `DEPLOY_USER` (`ariv24`), `DEPLOY_SSH_KEY` (private CI key),
+   `DEPLOY_KNOWN_HOSTS` (`ssh-keyscan -t ed25519 SERVER_IP`).
+3. Settings → Variables → Actions: `DEPLOY_ENABLED` = `true`.
 
 ## 6. Backups (nightly, off-server)
 
 Uses `restic` to Backblaze B2 (any restic backend works).
 
-1. Create a B2 bucket (private) and an application key limited to it.
-2. On the server: `sudo apt-get install -y restic`, then create `/srv/ariv24/.backup.env` (mode 600):
+1. Create a private B2 bucket and an application key limited to it.
+2. On the server: `sudo apt-get install -y restic`, then create `/srv/ariv24/app/.backup.env` (mode 600):
    ```bash
    RESTIC_REPOSITORY=b2:BUCKET_NAME:ariv24
-   RESTIC_PASSWORD=long-random-string   # store it in your password manager too
+   RESTIC_PASSWORD=long-random-string   # also store it in your password manager
    B2_ACCOUNT_ID=...
    B2_ACCOUNT_KEY=...
    ```
 3. Initialise once: `set -a; source .backup.env; set +a; restic init`
-4. Cron (`crontab -e` as deploy):
+4. Cron (`crontab -e` as `ariv24`):
    ```
-   15 3 * * * /srv/ariv24/scripts/server/backup.sh >> /srv/ariv24/backup.log 2>&1
+   15 3 * * * /srv/ariv24/app/scripts/server/backup.sh >> /srv/ariv24/app/backup.log 2>&1
    ```
-5. **Test a restore once** (on a throwaway database or right after setup, before real data exists):
-   `scripts/server/restore.sh latest`
+5. **Test a restore once** before real data exists: `scripts/server/restore.sh latest`
 
 ## 7. Monitoring and analytics
 
-- Uptime: UptimeRobot or Better Stack (free) → keyword check on `https://ariv24.com/healthz` and
-  `https://xrefcodes.com/healthz` expecting `ok`.
+- Uptime: UptimeRobot or Better Stack (free) → keyword check on `https://ariv24.com/healthz` expecting `ok`.
 - Analytics: Umami or Plausible (privacy-friendly; never capture user-entered content). Decide later.
 
 ## Everyday commands (on the server)
 
 ```bash
-cd /srv/ariv24
+cd /srv/ariv24/app
 docker compose ps
 docker compose logs -f web
 docker compose exec web python manage.py shell

@@ -1,5 +1,7 @@
-# Production stack. For local dev, docker-compose.dev.yml is layered on top
-# (see COMPOSE_FILE in .env.example).
+# Production stack for the shared-server setup: no Caddy and no published web port.
+# The shared Caddy in /srv/proxy reaches this project as ariv24-web:8000 over the
+# external Docker network "proxy" (create once on the host: docker network create proxy).
+# For local dev, docker-compose.dev.yml is layered on top (see COMPOSE_FILE in .env.example).
 services:
   web:
     build: .
@@ -8,10 +10,16 @@ services:
     depends_on:
       db:
         condition: service_healthy
+    networks:
+      default: {}
+      proxy:
+        aliases: [ariv24-web]
     restart: unless-stopped
   db:
     image: postgres:16
     env_file: .env
+    # Host-only access (backups, psql); the app reaches it as db:5432 on the default network.
+    ports: ["127.0.0.1:5434:5432"]
     volumes: [pgdata:/var/lib/postgresql/data]
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
@@ -19,14 +27,9 @@ services:
       timeout: 5s
       retries: 10
     restart: unless-stopped
-  caddy:
-    image: caddy:2
-    ports: ["80:80", "443:443"]
-    volumes:
-      - ./Caddyfile:/etc/caddy/Caddyfile
-      - caddy_data:/data
-    depends_on: [web]
-    restart: unless-stopped
+networks:
+  proxy:
+    name: proxy
+    external: true
 volumes:
   pgdata: {}
-  caddy_data: {}

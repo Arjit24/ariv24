@@ -1,4 +1,4 @@
-# Local dev overrides: Django runserver with live reload on :8000, no Caddy.
+# Local dev overrides: Django runserver with live reload on :8000.
 services:
   web:
     build:
@@ -11,5 +11,6 @@ services:
     ports: ["8000:8000"]
     volumes: [".:/app"]
     user: root
-  caddy:
-    profiles: ["prod"]
+    # The external "proxy" network only exists on the server.
+    networks: !override
+      default: {}
