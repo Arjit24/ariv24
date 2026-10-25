@@ -20,6 +20,7 @@
   --accent: #0070f3; --run-bg: rgba(0, 112, 243, 0.1);
   --ok: #18a957; --ok-bg: rgba(24, 169, 87, 0.12);
   --grid-line: rgba(0, 0, 0, 0.05); --spot: rgba(0, 112, 243, 0.07);
+  --glow: rgba(0, 112, 243, 0.10); --glow-2: rgba(24, 169, 87, 0.06);
   --font-sans: "Geist", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --gap: 12px; --r-tile: 18px; --r-inner: 10px; --r-pill: 999px;
@@ -34,6 +35,7 @@
     --accent: #52a8ff; --run-bg: rgba(82, 168, 255, 0.14);
     --ok: #3ddc84; --ok-bg: rgba(61, 220, 132, 0.12);
     --grid-line: rgba(255, 255, 255, 0.05); --spot: rgba(255, 255, 255, 0.06);
+    --glow: rgba(82, 168, 255, 0.13); --glow-2: rgba(61, 220, 132, 0.06);
   }
 }
 
@@ -45,4 +47,5 @@
   --accent: #52a8ff; --run-bg: rgba(82, 168, 255, 0.14);
   --ok: #3ddc84; --ok-bg: rgba(61, 220, 132, 0.12);
   --grid-line: rgba(255, 255, 255, 0.05); --spot: rgba(255, 255, 255, 0.06);
+  --glow: rgba(82, 168, 255, 0.13); --glow-2: rgba(61, 220, 132, 0.06);
 }
