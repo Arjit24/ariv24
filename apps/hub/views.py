@@ -18,6 +18,10 @@ class HomeView(TemplateView):
     extra_context = {"notes": PLANNED_NOTES}
 
 
+class ProjectsView(TemplateView):
+    template_name = "hub/projects.html"
+
+
 class ToolsView(TemplateView):
     template_name = "hub/tools.html"
 

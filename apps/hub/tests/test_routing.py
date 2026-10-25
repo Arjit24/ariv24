@@ -1,6 +1,6 @@
 import pytest
 
-HUB_PAGES = ["/", "/tools/", "/notes/", "/about/", "/contact/"]
+HUB_PAGES = ["/", "/projects/", "/tools/", "/notes/", "/about/", "/contact/"]
 
 
 @pytest.mark.parametrize("path", HUB_PAGES)
@@ -38,21 +38,28 @@ def test_home_has_no_upcoming_projects(client):
         assert name not in content
 
 
-def test_home_tiles_link_to_project_sections(client):
+def test_home_links_to_projects_page(client):
     content = client.get("/", HTTP_HOST="localhost").content.decode()
-    assert 'href="#projects"' in content
-    for anchor in ["projects", "xrefcodes", "retail"]:
-        assert f'id="{anchor}"' in content
+    assert 'href="/projects/"' in content
     assert 'href="https://xrefcodes.com"' in content
     assert 'href="https://ae24.online"' in content
     assert "img/xrefcodes-logo.svg" in content
 
 
-def test_header_has_tools_notes_about(client):
+def test_projects_page_has_a_section_per_app(client):
+    content = client.get("/projects/", HTTP_HOST="localhost").content.decode()
+    for anchor in ["xrefcodes", "retail"]:
+        assert f'id="{anchor}"' in content
+    for name in ["Query Lab", "Terminology Mapper", "dbt Orchestrator", "Coming soon"]:
+        assert name not in content
+
+
+def test_header_has_projects_tools_notes_about(client):
     content = client.get("/", HTTP_HOST="localhost").content.decode()
     nav = content[content.index('<nav class="nav"') : content.index("</nav>")]
+    assert '<a href="/projects/" class="keep">Projects</a>' in nav
     assert '<a href="/tools/" class="keep">Tools</a>' in nav
-    assert '<a href="/notes/" class="keep">Notes</a>' in nav
+    assert '<a href="/notes/">Notes</a>' in nav
     assert '<a href="/about/">About</a>' in nav
     assert "Contact" not in nav
 
