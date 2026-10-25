@@ -1,0 +1,14 @@
+{% extends "hub/base_hub.html" %}
+{% block title %}Notes · Ariv24{% endblock %}
+{% block description %}Write-ups on building data tools and running them.{% endblock %}
+{% block content %}
+<section class="page">
+  <h1>Notes</h1>
+  <p class="lead">Write-ups on how these tools are built and run. The first ones are being written.</p>
+  <ul class="note-list">
+    {% for note in notes %}
+    <li><div><b>{{ note.title }}</b><span>{{ note.summary }}</span></div><span class="badge">Soon</span></li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}

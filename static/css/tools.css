@@ -1,4 +1,4 @@
-/* Apps page: a launch-board list of apps beside a side rail. */
+/* Tools page: a launch-board list of apps beside a side rail. */
 .apps-page { padding: 48px 0 56px; }
 .apps-head { margin-bottom: 24px; }
 .apps-head h1 { margin: 0 0 10px; font-size: clamp(2.2rem, 1.5rem + 2.6vw, 3.4rem); line-height: 1.02; font-weight: 600; letter-spacing: -0.045em; }
@@ -51,8 +51,8 @@
 
 /* Closing prompt row */
 .app-row.ask { margin-top: 8px; border-top: 1px solid var(--border); border-radius: 0 0 var(--r-inner) var(--r-inner); padding-top: 18px; }
-.ask-mark { flex: none; display: grid; place-items: center; width: 44px; height: 44px; color: var(--text); }
-.ask-mark svg { width: 36px; height: 36px; }
+.ask-mark { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--border); border-radius: 12px; color: var(--text); }
+.ask-mark svg { width: 28px; height: auto; }
 
 /* Side rail */
 .promo { padding: 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; }

@@ -1,4 +1,4 @@
-// Apps page: filter the list as you type. Runs in the browser only; nothing is sent anywhere.
+// Tools page: filter the list as you type. Runs in the browser only; nothing is sent anywhere.
 (function () {
   var input = document.getElementById("app-filter");
   if (!input) return;
@@ -14,6 +14,6 @@
       if (hit) shown++;
     });
     empty.hidden = shown > 0;
-    count.textContent = q ? shown + " of " + total + " apps" : total + " apps";
+    count.textContent = q ? shown + " of " + total + " tools" : total + " tools";
   });
 })();

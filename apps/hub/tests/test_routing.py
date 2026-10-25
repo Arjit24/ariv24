@@ -1,6 +1,6 @@
 import pytest
 
-HUB_PAGES = ["/", "/apps/", "/about/", "/contact/"]
+HUB_PAGES = ["/", "/tools/", "/notes/", "/about/", "/contact/"]
 
 
 @pytest.mark.parametrize("path", HUB_PAGES)
@@ -40,20 +40,38 @@ def test_home_has_no_upcoming_projects(client):
 
 def test_home_tiles_link_to_project_sections(client):
     content = client.get("/", HTTP_HOST="localhost").content.decode()
-    for anchor in ["projects", "xrefcodes", "retail"]:
+    for anchor in ["projects", "retail"]:
         assert f'href="#{anchor}"' in content
+    for anchor in ["projects", "xrefcodes", "retail"]:
         assert f'id="{anchor}"' in content
+    assert 'href="https://xrefcodes.com"' in content
     assert "img/xrefcodes-logo.svg" in content
 
 
-def test_header_links_to_apps_page(client):
+def test_header_has_tools_notes_about(client):
     content = client.get("/", HTTP_HOST="localhost").content.decode()
-    assert '<a href="/apps/" class="keep">Apps</a>' in content
+    nav = content[content.index('<nav class="nav"') : content.index("</nav>")]
+    assert '<a href="/tools/" class="keep">Tools</a>' in nav
+    assert '<a href="/notes/" class="keep">Notes</a>' in nav
+    assert '<a href="/about/">About</a>' in nav
+    assert "Contact" not in nav
 
-    content = client.get("/apps/", HTTP_HOST="localhost").content.decode()
-    assert '<a href="/apps/" class="keep" aria-current="page">Apps</a>' in content
+    content = client.get("/tools/", HTTP_HOST="localhost").content.decode()
+    assert '<a href="/tools/" class="keep" aria-current="page">Tools</a>' in content
     for name in ["XrefCodes", "Retail Manager"]:
         assert name in content
+
+
+def test_old_apps_url_redirects_to_tools(client):
+    response = client.get("/apps/", HTTP_HOST="localhost")
+    assert response.status_code == 301
+    assert response.url == "/tools/"
+
+
+def test_home_shows_notes_tile(client):
+    content = client.get("/", HTTP_HOST="localhost").content.decode()
+    assert "How I built XrefCodes" in content
+    assert 'href="/notes/"' in content
 
 
 def test_owner_links_hidden_until_set(client, settings):

@@ -24,7 +24,7 @@
       <div class="app-id">
         <img class="app-logo" src="{% static 'img/xrefcodes-logo.svg' %}" alt="" width="36" height="36">
         <div>
-          <h2><a class="cover" href="#xrefcodes">XrefCodes</a></h2>
+          <h2><a class="cover" href="https://xrefcodes.com">XrefCodes</a></h2>
           <p>Search healthcare codes and build value sets.</p>
         </div>
       </div>
@@ -54,12 +54,21 @@
       </div>
     </div>
     <div class="bars" aria-hidden="true">
-      <i style="--h:.38; --d:0"></i><i style="--h:.55; --d:1"></i><i style="--h:.46; --d:2"></i>
-      <i style="--h:.72; --d:3"></i><i style="--h:.6; --d:4"></i><i style="--h:.92; --d:5"></i>
+      <i style="--h:0.32; --d:0"></i><i style="--h:0.45; --d:1"></i><i style="--h:0.38; --d:2"></i><i style="--h:0.52; --d:3"></i><i style="--h:0.47; --d:4"></i><i style="--h:0.6; --d:5"></i><i style="--h:0.55; --d:6"></i>
+      <i style="--h:0.68; --d:7"></i><i style="--h:0.62; --d:8"></i><i style="--h:0.74; --d:9"></i><i style="--h:0.7; --d:10"></i><i style="--h:0.84; --d:11"></i><i style="--h:0.78; --d:12"></i><i style="--h:0.95; --d:13"></i>
     </div>
   </section>
 
-  <section class="tile t-links" style="--i:3">
+  <section class="tile t-notes" style="--i:3">
+    <div class="tile-head"><h2>Notes</h2><a class="badge" href="{% url 'hub:notes' %}">All notes</a></div>
+    <ul class="list">
+      {% for note in notes %}
+      <li><a href="{% url 'hub:notes' %}"><span>{{ note.title }}</span><small>Soon</small></a></li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="tile t-links" style="--i:4">
     <div class="tile-head"><h2>Elsewhere</h2></div>
     <ul class="list">
       {% if site_owner.github %}<li><a href="{{ site_owner.github }}" rel="me noopener"><span>GitHub</span>{{ arrow|safe }}</a></li>{% endif %}
@@ -70,7 +79,7 @@
     </ul>
   </section>
 
-  <section class="tile t-stack" style="--i:4">
+  <section class="tile t-stack" style="--i:5">
     <div class="tile-head"><h2>Stack</h2></div>
     <div class="marquee">
       <div class="track">
@@ -113,6 +122,7 @@
         Never holds patient data or connects to your database. Schemas are uploaded as names and types only.
       </p>
       <div class="chips"><span class="tech">Python</span><span class="tech">Django</span><span class="tech">PostgreSQL</span><span class="tech">dbt</span><span class="tech">REST API</span></div>
+      <div class="actions"><a class="btn primary" href="https://xrefcodes.com">Visit xrefcodes.com</a></div>
     </div>
     <div class="project-visual" aria-hidden="true">
       <p class="visual-label">How it works</p>
@@ -168,7 +178,7 @@
   </article>
 </section>
 
-<section class="tile cta" style="--i:5" aria-labelledby="cta-title">
+<section class="tile cta" style="--i:6" aria-labelledby="cta-title">
   <div>
     <h2 id="cta-title">Working on something similar?</h2>
     <p>I’m happy to talk about healthcare data, warehouse pipelines and internal tools.</p>

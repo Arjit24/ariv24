@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="light dark">
   <title>{% block title %}Ariv24{% endblock %}</title>
   <meta name="description" content="{% block description %}Data tools, notes and projects.{% endblock %}">
-  {% block favicon %}<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23171717'/%3E%3Cpath d='M9 23 16 9l7 14' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linejoin='round'/%3E%3C/svg%3E">{% endblock %}
+  {% block favicon %}<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -8 40 40' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cstyle%3E.b%7Bstroke:%23171717%7D@media (prefers-color-scheme:dark)%7B.b%7Bstroke:%23ededed%7D%7D%3C/style%3E%3Cpath class='b' stroke-width='4' d='M9 2.5H4v19h5M31 2.5h5v19h-5'/%3E%3Cpath stroke='%230070f3' stroke-width='3' d='M19.5 4 14.5 20M25.5 4 20.5 20'/%3E%3C/svg%3E">{% endblock %}
   <script>
     try { var t = localStorage.getItem("theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}
   </script>
@@ -21,7 +21,7 @@
     <div class="wrap bar">
       {% block brand %}
       <a class="brand" href="/" aria-label="Ariv24 home">
-        <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M9 23 16 9l7 14" fill="none" style="stroke:var(--bg)" stroke-width="2.6" stroke-linejoin="round"/></svg>
+        {% include "_brand_mark.html" %}
         ariv24
       </a>
       {% endblock %}
