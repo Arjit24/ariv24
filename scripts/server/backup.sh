@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Nightly Postgres backup to off-server storage with restic.
-# Cron (as the deploy user):  15 3 * * * /srv/ariv24/app/scripts/server/backup.sh >> /srv/ariv24/app/backup.log 2>&1
+# Cron (as the ariv24 user):  15 3 * * * /srv/ariv24/app/scripts/server/backup.sh >> /srv/ariv24/app/backup.log 2>&1
 # Needs /srv/ariv24/app/.backup.env with RESTIC_REPOSITORY, RESTIC_PASSWORD and the storage
-# credentials (e.g. B2_ACCOUNT_ID / B2_ACCOUNT_KEY). See docs/DEPLOY.md.
+# credentials (AWS_ACCESS_KEY_ID / AWS_SECRET_ACCESS_KEY for Cloudflare R2). See docs/DEPLOY.md.
 set -euo pipefail
 
 APP_DIR="${APP_DIR:-/srv/ariv24/app}"

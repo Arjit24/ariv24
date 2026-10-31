@@ -81,22 +81,77 @@ On push to `main`, `.github/workflows/deploy.yml` runs the tests, then SSHes in 
 
 ## 6. Backups (nightly, off-server)
 
-Uses `restic` to Backblaze B2 (any restic backend works).
+`scripts/server/backup.sh` dumps Postgres every night and sends it with `restic` (encrypted) to a
+Cloudflare R2 bucket. restic keeps 7 daily, 4 weekly and 6 monthly snapshots and prunes the rest itself.
 
-1. Create a private B2 bucket and an application key limited to it.
-2. On the server: `sudo apt-get install -y restic`, then create `/srv/ariv24/app/.backup.env` (mode 600):
-   ```bash
-   RESTIC_REPOSITORY=b2:BUCKET_NAME:ariv24
-   RESTIC_PASSWORD=long-random-string   # also store it in your password manager
-   B2_ACCOUNT_ID=...
-   B2_ACCOUNT_KEY=...
-   ```
-3. Initialise once: `set -a; source .backup.env; set +a; restic init`
-4. Cron (`crontab -e` as `ariv24`):
-   ```
-   15 3 * * * /srv/ariv24/app/scripts/server/backup.sh >> /srv/ariv24/app/backup.log 2>&1
-   ```
-5. **Test a restore once** before real data exists: `scripts/server/restore.sh latest`
+### 6.1 Cloudflare R2 (in the dashboard)
+
+1. **R2 → Create bucket**, e.g. `ariv24-backups`. Location: Automatic. Storage class: Standard.
+2. **Bucket → Settings → Object lifecycle rules:** keep only the default "Abort incomplete multipart
+   uploads after 7 days". Do **not** add "Delete uploaded objects after" (it would break the restic
+   repository) or "Transition to Infrequent Access" (restic reads data back when it prunes and restores).
+3. **R2 → Manage R2 API Tokens → Create API token:** permission **Object Read & Write**, **Apply to
+   specific buckets only** → the backup bucket, TTL Forever. Copy the **Access Key ID** and **Secret
+   Access Key** into your password manager (they are shown once).
+4. Note your **account ID** (R2 overview sidebar, or the bucket's S3 API URL
+   `https://<ACCOUNT_ID>.r2.cloudflarestorage.com`).
+
+### 6.2 On the server
+
+Install restic (as `deploy`, it needs sudo), then switch to `ariv24`:
+
+```bash
+sudo apt-get install -y restic
+sudo -iu ariv24
+cd /srv/ariv24/app
+```
+
+Create `.backup.env` (it does not exist until you make it; git and Docker ignore it). This writes the
+file with a new random restic password; replace the four `YOUR_...` values:
+
+```bash
+umask 077
+cat > .backup.env <<EOF
+RESTIC_REPOSITORY=s3:https://YOUR_ACCOUNT_ID.r2.cloudflarestorage.com/YOUR_BUCKET_NAME/ariv24
+RESTIC_PASSWORD=$(openssl rand -hex 32)
+AWS_ACCESS_KEY_ID=YOUR_ACCESS_KEY_ID
+AWS_SECRET_ACCESS_KEY=YOUR_SECRET_ACCESS_KEY
+AWS_DEFAULT_REGION=auto
+EOF
+chmod 600 .backup.env
+```
+
+Fill in the placeholders with `nano .backup.env`, then copy `RESTIC_PASSWORD` into your password
+manager: without it the backups cannot be restored.
+
+```bash
+grep RESTIC_PASSWORD .backup.env
+```
+
+### 6.3 First backup, schedule, restore test
+
+```bash
+set -a; source .backup.env; set +a
+restic init                       # once: creates the encrypted repository in the bucket
+./scripts/server/backup.sh        # first backup by hand
+restic snapshots                  # should list one snapshot tagged "postgres"
+```
+
+Schedule it nightly at 03:15 (as `ariv24`):
+
+```bash
+(crontab -l 2>/dev/null; echo '15 3 * * * /srv/ariv24/app/scripts/server/backup.sh >> /srv/ariv24/app/backup.log 2>&1') | crontab -
+crontab -l
+```
+
+**Test a restore once** while the database has nothing worth keeping (it overwrites the database and
+asks for confirmation):
+
+```bash
+./scripts/server/restore.sh latest
+```
+
+Check later runs with `tail backup.log` and `restic snapshots`.
 
 ## 7. Monitoring and analytics
 
