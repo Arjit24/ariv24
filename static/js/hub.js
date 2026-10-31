@@ -1,4 +1,4 @@
-// Hub landing page: tile spotlight, scroll reveal and the small project demos.
+// Hub pages: tile spotlight, scroll reveal and the small project demos.
 (function () {
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var observe = "IntersectionObserver" in window;
@@ -10,6 +10,9 @@
       t.style.setProperty("--my", (e.clientY - r.top) + "px");
     });
   });
+
+  // The tetherOps replay shows the finished night; without motion, keep its log scrolled to the end.
+  document.querySelectorAll("[data-log]").forEach(function (log) { log.scrollTop = log.scrollHeight; });
 
   // Every demo below loops; the static markup already shows its final state.
   if (reduce) return;
@@ -60,29 +63,56 @@
     }
   })();
 
-  // Step demos (XrefCodes, tetherOps): each step runs, then turns green, then the output lights up.
-  // A step marked data-retry fails first, shows its retry tag, then runs again.
+  // XrefCodes steps: each step runs, then turns green, then the SQL lights up.
   document.querySelectorAll(".flow").forEach(function (flow) {
     var out = flow.parentElement.querySelector(".sql");
     if (!out) return;
     (async function () {
       var pause = watch(flow), steps = flow.querySelectorAll("li");
       function step(n) { // steps before n are done, step n is running
-        steps.forEach(function (s, i) { s.classList.toggle("done", i < n); s.classList.toggle("run", i === n); s.classList.remove("fail"); });
+        steps.forEach(function (s, i) { s.classList.toggle("done", i < n); s.classList.toggle("run", i === n); });
         out.classList.toggle("on", n >= steps.length);
       }
       await pause(); await sleep(1800);
       for (;;) {
         for (var n = 0; n <= steps.length; n++) {
           await pause(); step(n);
-          if (n < steps.length && steps[n].hasAttribute("data-retry")) {
-            await sleep(1100); steps[n].classList.remove("run"); steps[n].classList.add("fail");
-            await sleep(1500); steps[n].classList.remove("fail"); steps[n].classList.add("run");
-          }
           await sleep(n < steps.length ? 1100 : 4000);
         }
       }
     })();
+  });
+
+  // tetherOps replay: plays the log line by line, setting each node's state as it goes, then loops.
+  // The replay button restarts it; gen stops the run it replaces.
+  document.querySelectorAll("[data-replay]").forEach(function (root) {
+    var log = root.querySelector("[data-log]"), clock = root.querySelector("[data-clock]"), btn = root.querySelector("[data-replay-btn]");
+    var lines = Array.prototype.slice.call(log.children), nodes = root.querySelectorAll("[data-node]");
+    var pause = watch(root), gen = 0;
+    function show(li) {
+      li.classList.add("new"); log.appendChild(li); log.scrollTop = log.scrollHeight;
+      if (clock) clock.textContent = li.querySelector(".t").textContent;
+      (li.dataset.set || "").split(" ").filter(Boolean).forEach(function (pair) {
+        var kv = pair.split(":");
+        root.querySelector('[data-node="' + kv[0] + '"]').dataset.state = kv[1];
+      });
+    }
+    async function play() {
+      var my = ++gen;
+      for (;;) {
+        log.textContent = ""; if (clock) clock.textContent = "02:00:00";
+        nodes.forEach(function (n) { n.dataset.state = ""; });
+        await sleep(500);
+        for (var i = 0; i < lines.length; i++) {
+          await pause(); if (my !== gen) return;
+          show(lines[i]);
+          await sleep(lines[i].hasAttribute("data-hold") ? 1700 : 950);
+        }
+        await sleep(5000); if (my !== gen) return;
+      }
+    }
+    if (btn) btn.addEventListener("click", play);
+    (async function () { await pause(); await sleep(800); if (!gen) play(); })();
   });
 
   // Retail project: documents post to the ledger one by one and move the stock count.

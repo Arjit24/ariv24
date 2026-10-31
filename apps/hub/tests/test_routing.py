@@ -43,13 +43,29 @@ def test_home_links_to_projects_page(client):
     assert 'href="/projects/"' in content
     assert 'href="https://xrefcodes.com"' in content
     assert 'href="https://ae24.online"' in content
+    assert 'href="https://tetherops.ariv24.com"' in content
     assert "img/xrefcodes-logo.svg" in content
+    assert "data-replay" in content
+
+
+@pytest.mark.parametrize(
+    "path, markers",
+    [
+        ("/", ['class="tile t-tether"', 'class="tile t-retail"']),
+        ("/projects/", ['id="tetherops"', 'id="retail"']),
+        ("/tools/", ["https://tetherops.ariv24.com", "https://ae24.online"]),
+    ],
+)
+def test_tetherops_listed_before_retail(client, path, markers):
+    content = client.get(path, HTTP_HOST="localhost").content.decode()
+    assert content.index(markers[0]) < content.index(markers[1])
 
 
 def test_projects_page_has_a_section_per_app(client):
     content = client.get("/projects/", HTTP_HOST="localhost").content.decode()
     for anchor in ["xrefcodes", "retail", "tetherops"]:
         assert f'id="{anchor}"' in content
+    assert "data-replay-btn" in content
     assert 'href="https://tetherops.ariv24.com"' in content
     for name in ["Query Lab", "Terminology Mapper", "dbt Orchestrator", "Coming soon"]:
         assert name not in content
