@@ -96,3 +96,20 @@ main { flex: 1; }
 @media (max-width: 560px) {
   .nav a:not(.keep) { display: none; }
 }
+
+/* tetherOps icon: a pulse travels from the job to its target, which turns green */
+.to-logo { display: grid; place-items: center; border-radius: 19%; background: var(--bg-2); box-shadow: inset 0 0 0 1px var(--border-strong); color: var(--text); }
+.to-logo svg { width: 70%; height: 70%; }
+.to-source, .to-target { opacity: 0.6; }
+.to-track { opacity: 0.22; }
+.to-pulse { stroke: #e0a42f; stroke-width: 2; stroke-dasharray: 22 200; stroke-dashoffset: 22; opacity: 0; }
+.to-ring { stroke: var(--ok); opacity: 0; }
+.to-target, .to-ring { transform-box: fill-box; transform-origin: center; }
+@media (prefers-reduced-motion: no-preference) {
+  .to-pulse { animation: to-pulse 3.6s cubic-bezier(0.22, 0.8, 0.28, 1) infinite; }
+  .to-target { animation: to-target 3.6s ease-in-out infinite; }
+  .to-ring { animation: to-ring 3.6s ease-out infinite; }
+  @keyframes to-pulse { 0%, 12% { stroke-dashoffset: 22; opacity: 0; } 18%, 70% { opacity: 1; } 78%, 100% { stroke-dashoffset: -100; opacity: 0; } }
+  @keyframes to-target { 0%, 72%, 100% { transform: scale(1); opacity: 0.6; } 80% { transform: scale(1.1); opacity: 1; stroke: var(--ok); } 92% { transform: scale(1); opacity: 0.8; stroke: var(--ok); } }
+  @keyframes to-ring { 0%, 76% { opacity: 0; transform: scale(1); } 80% { opacity: 0.55; } 100% { opacity: 0; transform: scale(1.7); } }
+}

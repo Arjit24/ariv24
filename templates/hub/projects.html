@@ -9,7 +9,7 @@
   <header class="section-head reveal">
     <p class="eyebrow">Projects</p>
     <h1 id="projects-title">What I’m building</h1>
-    <p>Two working apps, each built end to end, from the data model to the screens people use.</p>
+    <p>Three working apps, each built end to end, from the data model to the screens people use.</p>
   </header>
 
   <article class="project reveal" id="xrefcodes" aria-labelledby="xref-title">
@@ -86,6 +86,41 @@
           <li class="show" data-qty="-3"><code>SI-2051</code><span>Sales invoice, stock checked</span><em class="out">−3</em></li>
         </ul>
       </div>
+    </div>
+  </article>
+
+  <article class="project reveal" id="tetherops" aria-labelledby="tetherops-title">
+    <div class="project-copy">
+      <div class="app-id">
+        {% include "hub/_tetherops_icon.html" with size=48 %}
+        <div>
+          <h3 id="tetherops-title">tetherOps</h3>
+          <span class="badge live"><span class="dot"></span>Live · invite only</span>
+        </div>
+      </div>
+      <p class="project-lede">An orchestrator for dbt Cloud jobs: it chains them into multi-stage pipelines, runs them on schedule or when their parents finish, and when a model breaks, re-runs only what failed.</p>
+      <ul class="features">
+        <li><strong>Stages and joins.</strong> Jobs in a stage run in parallel and the next stage starts when they all succeed; pipelines wait for all or any of their parents.</li>
+        <li><strong>Schedules that know what they missed.</strong> Cron with a misfire policy: skip, queue one, or catch up once.</li>
+        <li><strong>Smart Retry.</strong> Re-runs the failed models and their children with <code>dbt build --select</code>, then resumes the pipeline.</li>
+        <li><strong>Ready for live pipelines.</strong> Alerts, SLAs, auto retry, run insights, an opt-in AI failure explainer, YAML pipelines as code, SSO and an audit log.</li>
+      </ul>
+      <p class="note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        Talks only to the dbt Cloud API and stores run metadata, never warehouse data. The API token is never written to disk.
+      </p>
+      <div class="chips"><span class="tech">Python</span><span class="tech">FastAPI</span><span class="tech">SQLModel</span><span class="tech">SQLite</span><span class="tech">dbt Cloud API</span></div>
+      <div class="actions"><a class="btn primary" href="https://tetherops.ariv24.com">Visit tetherops.ariv24.com</a></div>
+    </div>
+    <div class="project-visual" aria-hidden="true">
+      <p class="visual-label">Nightly close · 02:00</p>
+      <ol class="flow" id="tflow">
+        <li class="done"><span class="step-dot"></span><div><b>Stage 1</b><span><code>stg_payments</code> <code>stg_orders</code></span></div></li>
+        <li class="done" data-retry><span class="step-dot"></span><div><b>Stage 2</b><span><code>fct_revenue</code> <em class="retry-tag">failed · Smart Retry</em></span></div></li>
+        <li class="done"><span class="step-dot"></span><div><b>Stage 3</b><span>dashboards · reverse ETL</span></div></li>
+      </ol>
+      <pre class="sql on" id="tsql"><code><span class="k">dbt build</span> --select <span class="s">fct_revenue+</span>
+<span class="k">pipeline</span> completed · 1 retry</code></pre>
     </div>
   </article>
 </section>

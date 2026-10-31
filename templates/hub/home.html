@@ -64,6 +64,7 @@
     <ul class="list proj-list">
       <li><a href="{% url 'hub:projects' %}#xrefcodes">{% include "hub/_xref_icon.html" with size=32 %}<span><b>XrefCodes</b><small>Code sets to value sets, cohorts and SQL</small></span>{{ arrow|safe }}</a></li>
       <li><a href="{% url 'hub:projects' %}#retail">{% include "hub/_retail_icon.html" with size=32 %}<span><b>Retail Manager</b><small>Quotes, invoices and stock for small businesses</small></span>{{ arrow|safe }}</a></li>
+      <li><a href="{% url 'hub:projects' %}#tetherops">{% include "hub/_tetherops_icon.html" with size=32 %}<span><b>tetherOps</b><small>dbt Cloud jobs as pipelines, with Smart Retry</small></span>{{ arrow|safe }}</a></li>
     </ul>
   </section>
 
@@ -93,7 +94,7 @@
       <div class="track">
         {% for set in "ab" %}
         <div class="chipset"{% if not forloop.first %} aria-hidden="true"{% endif %}>
-          <span class="tech">Python</span><span class="tech">Django</span><span class="tech">PostgreSQL</span><span class="tech">Snowflake</span><span class="tech">dbt</span><span class="tech">SQL</span><span class="tech">Docker</span><span class="tech">Caddy</span>
+          <span class="tech">Python</span><span class="tech">Django</span><span class="tech">FastAPI</span><span class="tech">PostgreSQL</span><span class="tech">Snowflake</span><span class="tech">dbt</span><span class="tech">SQL</span><span class="tech">Docker</span><span class="tech">Caddy</span>
         </div>
         {% endfor %}
       </div>

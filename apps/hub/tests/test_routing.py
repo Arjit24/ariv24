@@ -48,8 +48,9 @@ def test_home_links_to_projects_page(client):
 
 def test_projects_page_has_a_section_per_app(client):
     content = client.get("/projects/", HTTP_HOST="localhost").content.decode()
-    for anchor in ["xrefcodes", "retail"]:
+    for anchor in ["xrefcodes", "retail", "tetherops"]:
         assert f'id="{anchor}"' in content
+    assert 'href="https://tetherops.ariv24.com"' in content
     for name in ["Query Lab", "Terminology Mapper", "dbt Orchestrator", "Coming soon"]:
         assert name not in content
 
@@ -65,7 +66,7 @@ def test_header_has_projects_tools_notes_about(client):
 
     content = client.get("/tools/", HTTP_HOST="localhost").content.decode()
     assert '<a href="/tools/" class="keep" aria-current="page">Tools</a>' in content
-    for name in ["XrefCodes", "Retail Manager"]:
+    for name in ["XrefCodes", "Retail Manager", "tetherOps"]:
         assert name in content
 
 

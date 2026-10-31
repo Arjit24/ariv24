@@ -25,12 +25,13 @@
 .t-projects, .t-notes, .t-links { min-height: 0; }
 .t-projects .badge { position: relative; z-index: 2; }
 .proj-list a { justify-content: flex-start; gap: 12px; }
-.proj-list a > span { display: grid; flex: 1; min-width: 0; }
+.proj-list a > span:not(.app-logo) { display: grid; flex: 1; min-width: 0; }
 .proj-list b { font-weight: 500; transition: color 0.15s; }
 .proj-list small { font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .proj-list a:hover b { color: var(--accent); }
 .list.proj-list a:hover span { color: inherit; }
 .list.proj-list .app-logo { width: 32px; height: 32px; color: var(--text); }
+.list.proj-list .to-logo svg { width: 70%; height: 70%; color: var(--text); }
 
 .tile-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .tile h2 { margin: 0; font-size: 16px; font-weight: 600; letter-spacing: -0.01em; }
@@ -121,6 +122,10 @@
 .flow li.run { border-color: var(--accent); }
 .flow li.run .step-dot { border-color: var(--accent); box-shadow: 0 0 0 4px var(--run-bg); }
 .flow li.done .step-dot { background: var(--ok); border-color: var(--ok); }
+.flow li.fail { border-color: #e5484d; }
+.flow li.fail .step-dot { background: #e5484d; border-color: #e5484d; }
+.retry-tag { font-style: normal; font-size: 11.5px; color: var(--faint); }
+.flow li.fail .retry-tag { color: #e5484d; }
 .sql {
   margin: 12px 0 0; padding: 12px 14px; overflow-x: auto;
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-inner);

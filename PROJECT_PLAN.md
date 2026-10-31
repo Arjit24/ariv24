@@ -276,7 +276,7 @@ RUN DJANGO_SETTINGS_MODULE=config.settings.prod \
 - `ufw` allow 22, 80, 443 only
 - `unattended-upgrades` enabled
 - Docker + Docker Compose plugin installed
-- Nightly `pg_dump` to off-server storage (e.g. Backblaze B2 via `restic`); **test a restore once**
+- Nightly `pg_dump` to off-server storage (Cloudflare R2 via `restic`, decided 2026-10-25); **test a restore once**
 - Uptime monitor (UptimeRobot / Better Stack free tier)
 
 ### Deploy (GitHub Actions)
@@ -305,7 +305,7 @@ Store SSH key and host as GitHub secrets.
 3. **Terminology mapping assistant (with AI)** — see section 7
 4. **Retail management app** (existing Django app: orders, quotations, inventory, products, customers, vendors; multi-user, employees only) — add a public demo mode with seeded fake data and a "reset demo" button; later optional AI layer (vendor invoice ingestion, ask-your-data)
 
-5. **dbt Orchestrator (Snowflake-native)** — visual DAG builder, trigger and monitor for dbt jobs on Snowflake; see section 7.4
+5. **dbt Orchestrator (Snowflake-native)** — shipped first as **tetherOps** for dbt Cloud at `tetherops.ariv24.com` (separate repo `dbt-orchestrator`, invite-only demo; listed on Projects and Tools since 2026-10-31). Original idea: visual DAG builder, trigger and monitor for dbt jobs on Snowflake; see section 7.4
 
 **Supporting tools (build after flagships)**
 5. HL7 v2 message viewer/parser (client-side)

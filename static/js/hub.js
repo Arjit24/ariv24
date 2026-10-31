@@ -60,19 +60,30 @@
     }
   })();
 
-  // XrefCodes project: each step runs, then turns green, then the SQL lights up.
-  var flow = document.getElementById("xflow"), sql = document.getElementById("xsql");
-  if (flow && sql) (async function () {
-    var pause = watch(flow), steps = flow.querySelectorAll("li");
-    function step(n) { // steps before n are done, step n is running
-      steps.forEach(function (s, i) { s.classList.toggle("done", i < n); s.classList.toggle("run", i === n); });
-      sql.classList.toggle("on", n >= steps.length);
-    }
-    await pause(); await sleep(1800);
-    for (;;) {
-      for (var n = 0; n <= steps.length; n++) { await pause(); step(n); await sleep(n < steps.length ? 1100 : 4000); }
-    }
-  })();
+  // Step demos (XrefCodes, tetherOps): each step runs, then turns green, then the output lights up.
+  // A step marked data-retry fails first, shows its retry tag, then runs again.
+  document.querySelectorAll(".flow").forEach(function (flow) {
+    var out = flow.parentElement.querySelector(".sql");
+    if (!out) return;
+    (async function () {
+      var pause = watch(flow), steps = flow.querySelectorAll("li");
+      function step(n) { // steps before n are done, step n is running
+        steps.forEach(function (s, i) { s.classList.toggle("done", i < n); s.classList.toggle("run", i === n); s.classList.remove("fail"); });
+        out.classList.toggle("on", n >= steps.length);
+      }
+      await pause(); await sleep(1800);
+      for (;;) {
+        for (var n = 0; n <= steps.length; n++) {
+          await pause(); step(n);
+          if (n < steps.length && steps[n].hasAttribute("data-retry")) {
+            await sleep(1100); steps[n].classList.remove("run"); steps[n].classList.add("fail");
+            await sleep(1500); steps[n].classList.remove("fail"); steps[n].classList.add("run");
+          }
+          await sleep(n < steps.length ? 1100 : 4000);
+        }
+      }
+    })();
+  });
 
   // Retail project: documents post to the ledger one by one and move the stock count.
   var ledger = document.getElementById("rledger"), qty = document.getElementById("rqty");
