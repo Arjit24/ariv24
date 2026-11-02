@@ -11,6 +11,34 @@
     });
   });
 
+  // Home board: opening an app tile widens it within its row and narrows its partner. One open at a time;
+  // clicking the narrow partner or pressing Escape closes it.
+  var appTiles = document.querySelectorAll("[data-app-tile]");
+  function setOpen(tile, open) {
+    var row = tile.closest("[data-row]"), kids = Array.prototype.slice.call(row.children);
+    tile.classList.toggle("open", open);
+    tile.querySelector(".expand").setAttribute("aria-expanded", String(open));
+    tile.querySelector(".app-more").hidden = !open;
+    kids.forEach(function (k) { k.classList.toggle("squeezed", open && k !== tile); });
+    if (open) row.dataset.open = String(kids.indexOf(tile)); else delete row.dataset.open;
+  }
+  function closeAll(except) {
+    appTiles.forEach(function (t) { if (t !== except && t.classList.contains("open")) setOpen(t, false); });
+  }
+  appTiles.forEach(function (tile) {
+    function toggle() { var open = !tile.classList.contains("open"); closeAll(tile); setOpen(tile, open); }
+    tile.querySelector(".expand").addEventListener("click", function (e) { e.stopPropagation(); toggle(); });
+    tile.addEventListener("click", function (e) {
+      if (e.target.closest("a, button") || String(window.getSelection())) return;
+      if (tile.classList.contains("open")) return; // clicks inside an open tile don't close it
+      toggle();
+    });
+  });
+  document.querySelectorAll("[data-row] > .tile:not([data-app-tile])").forEach(function (t) {
+    t.addEventListener("click", function (e) { if (t.classList.contains("squeezed") && !e.target.closest("a")) closeAll(); });
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeAll(); });
+
   // The tetherOps replay shows the finished night; without motion, keep its log scrolled to the end.
   document.querySelectorAll("[data-log]").forEach(function (log) { log.scrollTop = log.scrollHeight; });
 

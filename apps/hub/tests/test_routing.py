@@ -54,7 +54,7 @@ def test_home_links_to_projects_page(client):
 @pytest.mark.parametrize(
     "path, markers",
     [
-        ("/", ['class="tile t-tether"', 'class="tile t-hybrid"', 'class="tile t-retail"']),
+        ("/", ['id="xref-title"', 'id="tether-title"', 'id="hybrid-title"', 'id="retail-title"']),
         ("/projects/", ['id="tetherops"', 'id="hybrid"', 'id="retail"']),
         ("/tools/", [f'<h3><a class="cover" href="https://{h}' for h in TOOL_HOSTS]),
     ],

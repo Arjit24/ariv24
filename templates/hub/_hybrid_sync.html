@@ -1,6 +1,6 @@
 {% comment %}tetherOps Hybrid: the app on your machine sends a status snapshot to the website every 30 seconds.
    The packet loops in CSS; hub.js resets the "synced" counter each time it lands. Pass full=True for the Projects page version.{% endcomment %}
-<div class="sync{% if full %} full{% endif %}" data-sync aria-hidden="true">
+<div class="sync-wrap" data-sync aria-hidden="true"><div class="sync{% if full %} full{% endif %}">
   <div class="sync-side">
     <p class="sync-label">Your machine</p>
     <div class="sync-box">
@@ -32,4 +32,4 @@
     <div><dt>Never sent</dt><dd>dbt Cloud token, logs, warehouse data</dd></div>
   </dl>
   {% endif %}
-</div>
+</div></div>

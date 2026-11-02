@@ -187,7 +187,7 @@ Any SMTP provider works; Resend's free plan (3,000 emails a month) is enough.
    CONTACT_TO_EMAIL=arjit.24@gmail.com
    ```
 
-5. `docker compose up -d` to restart with the new settings, then send yourself a message from
+5. `docker compose up -d --force-recreate web` to restart with the new settings, then send yourself a message from
    https://ariv24.com/contact/. If it fails, `docker compose logs web | grep "Contact email"` shows
    the error type (never the message text).
 

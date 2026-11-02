@@ -1,147 +1,156 @@
 {% extends "hub/base_hub.html" %}
 {% load static %}
 {% block title %}Ariv24 · Data tools and the systems around them{% endblock %}
-{% block description %}Healthcare code search and other data tools built with Django.{% endblock %}
+{% block description %}Healthcare code search, dbt Cloud orchestration and other data tools built end to end.{% endblock %}
 {% block head %}<link rel="stylesheet" href="{% static 'css/hub.css' %}">{% endblock %}
 
 {% block content %}
-{% with arrow='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>' %}
-<div class="bento">
+{% with arrow='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>' plus='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>' %}
+{% comment %}Three rows of two tiles with uneven widths. Opening an app tile widens it within its row to show
+   details, and its partner narrows; hub.js sets data-open on the row. Without JavaScript the details stay hidden
+   and the visit links still work.{% endcomment %}
+<div class="board">
 
-  <section class="tile t-hero" style="--i:0" aria-labelledby="hero-title">
-    <div>
+  <div class="row" data-row>
+    <section class="tile t-intro" style="--i:0" aria-labelledby="hero-title">
+      <span class="intro-mark" aria-hidden="true">{% include "_brand_mark.html" %}</span>
       <h1 id="hero-title">Building data tools and the systems around them.</h1>
-      <p class="lede">{% if site_owner.name %}Hi, I’m {{ site_owner.name }}. {% endif %}I make software for working with healthcare codes, data pipelines and day-to-day business workflows.</p>
-      <div class="actions">
+      <p class="lede squeeze-hide">{% if site_owner.name %}Hi, I’m {{ site_owner.name }}. {% endif %}Software for healthcare codes, data pipelines and day-to-day business work, built end to end.</p>
+      <div class="actions squeeze-hide">
         <a class="btn primary" href="{% url 'hub:projects' %}">Explore projects</a>
         <a class="btn" href="{% url 'hub:contact' %}">Get in touch</a>
       </div>
-    </div>
-  </section>
+      <div class="stack-mini squeeze-hide" aria-label="Built with">{% include "hub/_stack_icons.html" %}</div>
+    </section>
 
-  <section class="tile t-xref" style="--i:1">
-    <div class="tile-head">
+    <article class="tile app" style="--i:1" data-app-tile aria-labelledby="xref-title">
+      <div class="app-top">
+        <span class="app-meta"><span class="num">01</span><span class="badge build"><span class="dot"></span>Beta</span></span>
+        <button class="expand" type="button" aria-expanded="false" aria-controls="xref-more" aria-label="XrefCodes details">{{ plus|safe }}</button>
+      </div>
       <div class="app-id">
         <img class="app-logo" src="{% static 'img/xrefcodes-logo.svg' %}" alt="" width="36" height="36">
-        <div>
-          <h2><a class="cover" href="https://xrefcodes.com">XrefCodes</a></h2>
-          <p>Search healthcare codes and build value sets.</p>
+        <div><h2 id="xref-title">XrefCodes</h2><p class="squeeze-hide">Search healthcare codes, build value sets, generate SQL.</p></div>
+      </div>
+      <div class="app-demo squeeze-hide">
+        <div class="mock" aria-hidden="true">
+          <div class="search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <span><span id="xq">E11.9</span><span class="caret"></span></span>
+          </div>
+          <ul class="results show" id="xr">
+            <li><code>E11.9</code><span>Type 2 diabetes mellitus without complications</span></li>
+            <li><code>E11.65</code><span>Type 2 diabetes mellitus with hyperglycemia</span></li>
+            <li><code>E11.21</code><span>Type 2 diabetes mellitus with diabetic nephropathy</span></li>
+          </ul>
         </div>
       </div>
-      <span class="badge build"><span class="dot"></span>Beta</span>
-    </div>
-    <div class="mock" aria-hidden="true">
-      <div class="search">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <span><span id="xq">E11.9</span><span class="caret"></span></span>
+      <div class="app-more" id="xref-more" hidden>
+        <ul class="facts">
+          <li><b>Every code system</b>ICD-10-CM, ICD-10-PCS, LOINC, HCPCS, NDC, CVX and more, with the source release beside each result.</li>
+          <li><b>Value sets and cohorts</b>Browse 12,000+ VSAC value sets or build your own, then describe a cohort in plain rules.</li>
+          <li><b>SQL for your warehouse</b>A dbt project or plain SQL in seven dialects. It never holds patient data.</li>
+        </ul>
+        <a class="text-link" href="{% url 'hub:projects' %}#xrefcodes">Full write-up <span aria-hidden="true">→</span></a>
       </div>
-      <ul class="results show" id="xr">
-        <li><code>E11.9</code><span>Type 2 diabetes mellitus without complications</span></li>
-        <li><code>E11.65</code><span>Type 2 diabetes mellitus with hyperglycemia</span></li>
-        <li><code>E11.21</code><span>Type 2 diabetes mellitus with diabetic nephropathy</span></li>
-      </ul>
-    </div>
-  </section>
+      <a class="visit squeeze-hide" href="https://xrefcodes.com">xrefcodes.com {{ arrow|safe }}</a>
+    </article>
+  </div>
 
-  <section class="tile t-tether" style="--i:2">
-    <div class="tile-head">
+  <div class="row flip" data-row>
+    <article class="tile app" style="--i:2" data-app-tile aria-labelledby="tether-title">
+      <div class="app-top">
+        <span class="app-meta"><span class="num">02</span><span class="badge live"><span class="dot"></span>Live · invite only</span></span>
+        <button class="expand" type="button" aria-expanded="false" aria-controls="tether-more" aria-label="tetherOps details">{{ plus|safe }}</button>
+      </div>
       <div class="app-id">
         {% include "hub/_tetherops_icon.html" with size=36 %}
-        <div>
-          <h2><a class="cover" href="https://tetherops.ariv24.com">tetherOps</a></h2>
-          <p>dbt Cloud jobs as pipelines that re-run only what failed.</p>
-        </div>
+        <div><h2 id="tether-title">tetherOps</h2><p class="squeeze-hide">dbt Cloud jobs as pipelines that re-run only what failed.</p></div>
       </div>
-      <span class="badge live"><span class="dot"></span>Invite only</span>
-    </div>
-    {% include "hub/_tether_replay.html" %}
-  </section>
+      <div class="app-demo squeeze-hide">{% include "hub/_tether_replay.html" %}</div>
+      <div class="app-more" id="tether-more" hidden>
+        <ul class="facts">
+          <li><b>Stages and joins</b>Jobs in a stage run in parallel; pipelines wait for all or any of their parents.</li>
+          <li><b>Smart Retry</b>Re-runs the failed models and their children with <code>dbt build --select</code>, then resumes.</li>
+          <li><b>Ready for live pipelines</b>Alerts, SLAs, auto retry, run insights, YAML pipelines as code, SSO and an audit log.</li>
+        </ul>
+        <a class="text-link" href="{% url 'hub:projects' %}#tetherops">Full write-up <span aria-hidden="true">→</span></a>
+      </div>
+      <a class="visit squeeze-hide" href="https://tetherops.ariv24.com">tetherops.ariv24.com {{ arrow|safe }}</a>
+    </article>
 
-  <section class="tile t-hybrid" style="--i:3">
-    <div class="tile-head">
+    <article class="tile app" style="--i:3" data-app-tile aria-labelledby="hybrid-title">
+      <div class="app-top">
+        <span class="app-meta"><span class="num">03</span><span class="badge build"><span class="dot"></span>Beta</span></span>
+        <button class="expand" type="button" aria-expanded="false" aria-controls="hybrid-more" aria-label="tetherOps Hybrid details">{{ plus|safe }}</button>
+      </div>
       <div class="app-id">
         {% include "hub/_tetherops_icon.html" with size=36 hybrid=True %}
-        <div>
-          <h2><a class="cover" href="https://hybrid.tetherops.ariv24.com">tetherOps Hybrid</a></h2>
-          <p>Runs on your machine; your team follows along online.</p>
+        <div><h2 id="hybrid-title">tetherOps Hybrid</h2><p class="squeeze-hide">Runs on your machine; your team follows along online.</p></div>
+      </div>
+      <div class="app-demo squeeze-hide">{% include "hub/_hybrid_sync.html" %}</div>
+      <div class="app-more" id="hybrid-more" hidden>
+        <ul class="facts">
+          <li><b>Only outbound</b>The app opens every connection, so you open no ports.</li>
+          <li><b>A dashboard for the team</b>Running now, recent failures, success rates and durations per pipeline; pause and retry from there.</li>
+          <li><b>Your key stays put</b>The dbt Cloud token, logs and warehouse data never leave your machine.</li>
+        </ul>
+        <a class="text-link" href="{% url 'hub:projects' %}#hybrid">Full write-up <span aria-hidden="true">→</span></a>
+      </div>
+      <a class="visit squeeze-hide" href="https://hybrid.tetherops.ariv24.com">hybrid.tetherops.ariv24.com {{ arrow|safe }}</a>
+    </article>
+  </div>
+
+  <div class="row" data-row>
+    <article class="tile app" style="--i:4" data-app-tile aria-labelledby="retail-title">
+      <div class="app-top">
+        <span class="app-meta"><span class="num">04</span><span class="badge live"><span class="dot"></span>Live</span></span>
+        <button class="expand" type="button" aria-expanded="false" aria-controls="retail-more" aria-label="Retail Manager details">{{ plus|safe }}</button>
+      </div>
+      <div class="app-id">
+        {% include "hub/_retail_icon.html" %}
+        <div><h2 id="retail-title">Retail Manager</h2><p class="squeeze-hide">Quotes, orders and stock for small businesses.</p></div>
+      </div>
+      <div class="app-demo squeeze-hide">
+        <div class="bars" aria-hidden="true">
+          <i style="--h:0.32; --d:0"></i><i style="--h:0.45; --d:1"></i><i style="--h:0.38; --d:2"></i><i style="--h:0.52; --d:3"></i><i style="--h:0.47; --d:4"></i><i style="--h:0.6; --d:5"></i><i style="--h:0.55; --d:6"></i>
+          <i style="--h:0.68; --d:7"></i><i style="--h:0.62; --d:8"></i><i style="--h:0.74; --d:9"></i><i style="--h:0.7; --d:10"></i><i style="--h:0.84; --d:11"></i><i style="--h:0.78; --d:12"></i><i style="--h:0.95; --d:13"></i>
         </div>
       </div>
-      <span class="badge build"><span class="dot"></span>Beta</span>
-    </div>
-    {% include "hub/_hybrid_sync.html" %}
-  </section>
-
-  <section class="tile t-retail" style="--i:4">
-    <div class="tile-head">
-      {% include "hub/_retail_icon.html" %}
-      <span class="badge live"><span class="dot"></span>Live</span>
-    </div>
-    <div>
-      <h2><a class="cover" href="https://ae24.online">Retail Manager</a></h2>
-      <p>Quotes, orders and stock.</p>
-    </div>
-    <div class="bars" aria-hidden="true">
-      <i style="--h:0.38; --d:0"></i><i style="--h:0.52; --d:1"></i><i style="--h:0.47; --d:2"></i><i style="--h:0.6; --d:3"></i><i style="--h:0.55; --d:4"></i><i style="--h:0.74; --d:5"></i><i style="--h:0.7; --d:6"></i><i style="--h:0.95; --d:7"></i>
-    </div>
-  </section>
-
-  <section class="tile t-projects" style="--i:5">
-    <div class="tile-head"><h2>Projects</h2><a class="badge" href="{% url 'hub:projects' %}">All projects</a></div>
-    <ul class="list proj-list">
-      <li><a href="{% url 'hub:projects' %}#xrefcodes">{% include "hub/_xref_icon.html" with size=32 %}<span><b>XrefCodes</b><small>Code sets to value sets, cohorts and SQL</small></span>{{ arrow|safe }}</a></li>
-      <li><a href="{% url 'hub:projects' %}#tetherops">{% include "hub/_tetherops_icon.html" with size=32 %}<span><b>tetherOps</b><small>dbt Cloud jobs as pipelines, with Smart Retry</small></span>{{ arrow|safe }}</a></li>
-      <li><a href="{% url 'hub:projects' %}#hybrid">{% include "hub/_tetherops_icon.html" with size=32 hybrid=True %}<span><b>tetherOps Hybrid</b><small>The app on your machine, the dashboard online</small></span>{{ arrow|safe }}</a></li>
-      <li><a href="{% url 'hub:projects' %}#retail">{% include "hub/_retail_icon.html" with size=32 %}<span><b>Retail Manager</b><small>Quotes, invoices and stock for small businesses</small></span>{{ arrow|safe }}</a></li>
-    </ul>
-  </section>
-
-  <section class="tile t-notes" style="--i:6">
-    <div class="tile-head"><h2>Notes</h2><a class="badge" href="{% url 'hub:notes' %}">All notes</a></div>
-    <ul class="list">
-      {% for note in notes|slice:":3" %}
-      <li><a href="{% url 'hub:notes' %}"><span>{{ note.title }}</span><small>Soon</small></a></li>
-      {% endfor %}
-    </ul>
-  </section>
-
-  <section class="tile t-links" style="--i:7">
-    <div class="tile-head"><h2>Elsewhere</h2></div>
-    <ul class="list">
-      {% if site_owner.github %}<li><a href="{{ site_owner.github }}" rel="me noopener"><span>GitHub</span>{{ arrow|safe }}</a></li>{% endif %}
-      {% if site_owner.linkedin %}<li><a href="{{ site_owner.linkedin }}" rel="me noopener"><span>LinkedIn</span>{{ arrow|safe }}</a></li>{% endif %}
-      {% if site_owner.email %}<li><a href="mailto:{{ site_owner.email }}"><span>Email</span>{{ arrow|safe }}</a></li>{% endif %}
-      <li><a href="{% url 'hub:about' %}"><span>About</span>{{ arrow|safe }}</a></li>
-      <li><a href="{% url 'hub:contact' %}"><span>Contact</span>{{ arrow|safe }}</a></li>
-    </ul>
-  </section>
-
-  <section class="tile t-stack" style="--i:8">
-    <div class="tile-head"><h2>Stack</h2></div>
-    {% for row in "lr" %}
-    <div class="marquee{% if row == 'r' %} rev{% endif %}">
-      <div class="track">
-        {% for set in "ab" %}
-        <div class="chipset"{% if row == 'r' or not forloop.first %} aria-hidden="true"{% endif %}>
-          {% include "hub/_stack_icons.html" %}
-        </div>
-        {% endfor %}
+      <div class="app-more" id="retail-more" hidden>
+        <ul class="facts">
+          <li><b>Sell and buy in one flow</b>Quotations, sales invoices, purchase orders and vendor invoices, with tax rules per document.</li>
+          <li><b>Stock you can trust</b>Tracked by location; every sale is checked against stock before it is saved.</li>
+          <li><b>A workspace per business</b>Each business gets its own database schema and its own staff accounts.</li>
+        </ul>
+        <a class="text-link" href="{% url 'hub:projects' %}#retail">Full write-up <span aria-hidden="true">→</span></a>
       </div>
-    </div>
-    {% endfor %}
-  </section>
+      <a class="visit squeeze-hide" href="https://ae24.online">ae24.online {{ arrow|safe }}</a>
+    </article>
+
+    <section class="tile t-more" style="--i:5" aria-label="Notes and contact">
+      <div class="more-col squeeze-hide">
+        <div class="more-head"><h2>Notes</h2><a class="text-link" href="{% url 'hub:notes' %}">All <span aria-hidden="true">→</span></a></div>
+        <ul class="more-list">
+          {% for note in notes|slice:":3" %}
+          <li><a href="{% url 'hub:notes' %}"><span><small>{{ note.site }}</small>{{ note.title }}</span><em>Soon</em></a></li>
+          {% endfor %}
+        </ul>
+      </div>
+      <div class="more-col">
+        <div class="more-head"><h2>Say hello</h2></div>
+        <ul class="more-list">
+          <li><a href="{% url 'hub:contact' %}"><span><small>Contact</small>Send a message</span>{{ arrow|safe }}</a></li>
+          {% if site_owner.email %}<li class="squeeze-hide"><a href="mailto:{{ site_owner.email }}"><span><small>Email</small>{{ site_owner.email }}</span>{{ arrow|safe }}</a></li>{% endif %}
+          {% if site_owner.github %}<li class="squeeze-hide"><a href="{{ site_owner.github }}" rel="me noopener"><span><small>Code</small>GitHub</span>{{ arrow|safe }}</a></li>{% endif %}
+          {% if site_owner.linkedin %}<li class="squeeze-hide"><a href="{{ site_owner.linkedin }}" rel="me noopener"><span><small>Work history</small>LinkedIn</span>{{ arrow|safe }}</a></li>{% endif %}
+          <li class="squeeze-hide"><a href="{% url 'hub:tools' %}"><span><small>Launch board</small>Tools</span>{{ arrow|safe }}</a></li>
+        </ul>
+      </div>
+    </section>
+  </div>
 
 </div>
-
-<section class="tile cta" style="--i:9" aria-labelledby="cta-title">
-  <div>
-    <h2 id="cta-title">Working on something similar?</h2>
-    <p>I’m happy to talk about healthcare data, warehouse pipelines and internal tools.</p>
-  </div>
-  <div class="actions">
-    <a class="btn primary" href="{% url 'hub:contact' %}">Get in touch</a>
-    <a class="btn" href="{% url 'hub:about' %}">About me</a>
-  </div>
-</section>
 {% endwith %}
 {% endblock %}
 
