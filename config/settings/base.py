@@ -90,14 +90,19 @@ SITE_OWNER = {
     "linkedin": "",
 }
 
-# Contact form: each message is emailed to CONTACT_TO_EMAIL and never stored. The form only shows
-# once EMAIL_HOST is set; until then the contact page lists the email address alone.
+# Contact form: each message is emailed to the owner and never stored. Two ways to send, in order:
+# the Cloudflare Worker in deploy/contact-worker (CONTACT_WORKER_URL), or an SMTP server
+# (EMAIL_HOST). With neither, the contact page shows only the email address.
 CONTACT_TO_EMAIL = os.environ.get("CONTACT_TO_EMAIL", "arjit.24@gmail.com")
 DEFAULT_FROM_EMAIL = os.environ.get("DEFAULT_FROM_EMAIL", "Ariv24 <contact@ariv24.com>")
+CONTACT_WORKER_URL = os.environ.get("CONTACT_WORKER_URL", "")
+CONTACT_WORKER_SECRET = os.environ.get("CONTACT_WORKER_SECRET", "")
 EMAIL_HOST = os.environ.get("EMAIL_HOST", "")
 EMAIL_PORT = int(os.environ.get("EMAIL_PORT", "587"))
 EMAIL_HOST_USER = os.environ.get("EMAIL_HOST_USER", "")
 EMAIL_HOST_PASSWORD = os.environ.get("EMAIL_HOST_PASSWORD", "")
 EMAIL_USE_TLS = os.environ.get("EMAIL_USE_TLS", "1") == "1"
 EMAIL_TIMEOUT = 10
-CONTACT_FORM_ENABLED = bool(EMAIL_HOST)
+if CONTACT_WORKER_URL:
+    EMAIL_BACKEND = "apps.hub.mail.WorkerEmailBackend"
+CONTACT_FORM_ENABLED = bool(CONTACT_WORKER_URL or EMAIL_HOST)

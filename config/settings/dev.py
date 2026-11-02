@@ -11,7 +11,7 @@ STORAGES["staticfiles"] = {
 # runserver serves static files itself; STATIC_ROOT does not exist under the dev bind mount.
 MIDDLEWARE = [m for m in MIDDLEWARE if m != "whitenoise.middleware.WhiteNoiseMiddleware"]
 
-# Without an SMTP server, show the contact form anyway and print messages to the console.
-if not EMAIL_HOST:
+# Without a way to send, show the contact form anyway and print messages to the console.
+if not CONTACT_FORM_ENABLED:
     EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
     CONTACT_FORM_ENABLED = True

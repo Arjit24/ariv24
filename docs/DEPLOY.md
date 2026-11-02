@@ -155,41 +155,49 @@ Check later runs with `tail backup.log` and `restic snapshots`.
 
 ## 7. Email: contact@ariv24.com and the contact form
 
-Two separate jobs: **receiving** mail sent to `contact@ariv24.com`, and **sending** the contact form's
-messages from the server. The form emails each message to `CONTACT_TO_EMAIL` (default
-`arjit.24@gmail.com`) with the visitor's address as Reply-To, and stores nothing. Until `EMAIL_HOST` is
-set, the contact page shows only the email address.
+Everything runs on Cloudflare: Email Routing **receives** mail sent to `contact@ariv24.com`, and a small
+Worker (`deploy/contact-worker`) **sends** the contact form's messages. The app posts each message to the
+Worker with a shared secret; the Worker emails it to `arjit.24@gmail.com` with the visitor's address as
+Reply-To. Nothing is stored. Until `CONTACT_WORKER_URL` is set, the contact page shows only the email address.
 
-### 7.1 Receive: forward contact@ariv24.com to Gmail (Cloudflare Email Routing)
+### 7.1 Email Routing (Cloudflare dashboard)
 
-1. Cloudflare dashboard → ariv24.com → **Email → Email Routing** → Get started.
-2. Add the destination `arjit.24@gmail.com` and click the link in the verification email.
-3. Create the address `contact` → send to `arjit.24@gmail.com`.
-4. Let Cloudflare add its MX and SPF records when it asks (the domain has no other mail).
+1. ariv24.com → **Email → Email Routing** → Get started, and let Cloudflare add its MX and SPF records.
+2. **Destination addresses** → add `arjit.24@gmail.com` and click the link in the verification email.
+3. **Routing rules** → create the custom address `contact` → send to `arjit.24@gmail.com`.
 
-### 7.2 Send: an SMTP relay for the form (Resend)
+The Worker can only send to a verified destination, which keeps it from being used to mail anyone else.
 
-Any SMTP provider works; Resend's free plan (3,000 emails a month) is enough.
+### 7.2 Deploy the Worker (on your Mac)
 
-1. Sign up at resend.com → **Domains → Add domain** `ariv24.com`.
-2. Add the DNS records it lists at Cloudflare, **DNS only**. They go on `send.ariv24.com` and
-   `resend._domainkey`, so they don't clash with the Email Routing records. Wait until Resend shows
-   the domain as verified.
-3. **API Keys → Create** with "Sending access" for `ariv24.com`. Copy the key.
-4. On the server, as `ariv24`, add to `/srv/ariv24/app/.env`:
+```bash
+cd deploy/contact-worker
+npx wrangler login                      # opens the browser once
+openssl rand -hex 32                    # the shared secret; copy it
+npx wrangler secret put CONTACT_SECRET  # paste the secret
+npx wrangler deploy                     # prints the URL: https://ariv24-contact.<subdomain>.workers.dev
+```
 
-   ```bash
-   EMAIL_HOST=smtp.resend.com
-   EMAIL_PORT=587
-   EMAIL_HOST_USER=resend
-   EMAIL_HOST_PASSWORD=re_...            # the API key
-   DEFAULT_FROM_EMAIL=Ariv24 <contact@ariv24.com>
-   CONTACT_TO_EMAIL=arjit.24@gmail.com
-   ```
+To change the destination later, verify the new address in Email Routing, edit `destination_address` and
+`TO_ADDRESS` in `wrangler.toml`, and deploy again.
 
-5. `docker compose up -d --force-recreate web` to restart with the new settings, then send yourself a message from
-   https://ariv24.com/contact/. If it fails, `docker compose logs web | grep "Contact email"` shows
-   the error type (never the message text).
+### 7.3 Turn the form on (server)
+
+As `ariv24`, in `/srv/ariv24/app`, add two lines to `.env` with your editor:
+
+```bash
+CONTACT_WORKER_URL=https://ariv24-contact.<subdomain>.workers.dev
+CONTACT_WORKER_SECRET=<the same secret>
+```
+
+Then `docker compose up -d --force-recreate web`, and send yourself a message from
+https://ariv24.com/contact/ (the first one may land in spam). If it fails,
+`docker compose logs web | grep "Contact email"` shows the error type, never the message text. An
+`HTTPError` with 401 means the two secrets differ; 502 means Email Routing refused the send (check that
+the destination is verified).
+
+Any SMTP server works instead of the Worker: set `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_HOST_USER` and
+`EMAIL_HOST_PASSWORD`, and leave `CONTACT_WORKER_URL` unset.
 
 ## 8. Monitoring and analytics
 

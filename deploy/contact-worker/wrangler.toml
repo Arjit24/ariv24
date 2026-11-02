@@ -1,0 +1,16 @@
+# Contact form relay: deploy with `npx wrangler deploy` from this folder. Setup in docs/DEPLOY.md section 7.
+name = "ariv24-contact"
+main = "src/index.js"
+compatibility_date = "2025-09-01"
+workers_dev = true
+
+# Email Routing must be enabled on ariv24.com and TO_ADDRESS verified there as a destination.
+send_email = [
+  { name = "SEND", destination_address = "arjit.24@gmail.com" },
+]
+
+[vars]
+FROM_ADDRESS = "contact@ariv24.com"
+TO_ADDRESS = "arjit.24@gmail.com"
+
+# Secret, set once with `npx wrangler secret put CONTACT_SECRET` (same value as CONTACT_WORKER_SECRET in .env).
