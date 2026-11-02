@@ -1,8 +1,7 @@
 // Brand mark: loops the [ // ] -> </> -> chart morph slowly.
-// The animation lives in templates/_brand_mark.html (SMIL, begin="indefinite"); reduced-motion users see the still mark.
+// The animation lives in templates/_brand_mark.html (SMIL, begin="indefinite"). It plays even with
+// reduced motion on: it is small and slow, and the owner wants it always visible.
 (function () {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
   document.querySelectorAll("svg.mark animate").forEach(function (a) {
     if (a.beginElement) a.beginElement();
   });
