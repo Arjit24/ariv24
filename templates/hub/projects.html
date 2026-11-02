@@ -1,7 +1,7 @@
 {% extends "hub/base_hub.html" %}
 {% load static %}
 {% block title %}Projects · Ariv24{% endblock %}
-{% block description %}XrefCodes, tetherOps and Retail Manager: what they do and how they work.{% endblock %}
+{% block description %}XrefCodes, tetherOps, tetherOps Hybrid and Retail Manager: what they do and how they work.{% endblock %}
 {% block head %}<link rel="stylesheet" href="{% static 'css/hub.css' %}">{% endblock %}
 
 {% block content %}
@@ -9,7 +9,7 @@
   <header class="section-head reveal">
     <p class="eyebrow">Projects</p>
     <h1 id="projects-title">What I’m building</h1>
-    <p>Three working apps, each built end to end, from the data model to the screens people use.</p>
+    <p>Working apps, each built end to end, from the data model to the screens people use.</p>
   </header>
 
   <article class="project reveal" id="xrefcodes" aria-labelledby="xref-title">
@@ -78,7 +78,36 @@
     </div>
   </article>
 
-  <article class="project reveal" id="retail" aria-labelledby="retail-title">
+  <article class="project reveal" id="hybrid" aria-labelledby="hybrid-title">
+    <div class="project-copy">
+      <div class="app-id">
+        {% include "hub/_tetherops_icon.html" with size=48 hybrid=True %}
+        <div>
+          <h3 id="hybrid-title">tetherOps Hybrid</h3>
+          <span class="badge build"><span class="dot"></span>Beta</span>
+        </div>
+      </div>
+      <p class="project-lede">tetherOps in two parts: an app on your own computer or server runs the pipelines and keeps your dbt Cloud key, and a website where your whole team follows every run.</p>
+      <ul class="features">
+        <li><strong>Only outbound.</strong> The app opens every connection, so you open no ports. Every 30 seconds it sends pipeline names, statuses, timings and error summaries.</li>
+        <li><strong>A dashboard for the team.</strong> What’s running now, failures in the last 24 hours, 7-day success rates and p50/p95 durations per pipeline.</li>
+        <li><strong>Pause and retry from the website.</strong> Operators can pause a schedule or retry a failed run; the app picks it up within seconds.</li>
+        <li><strong>Keeps running on its own.</strong> Schedules never depend on the website. Workspaces, roles and sign-in live there; install is one line per workspace.</li>
+      </ul>
+      <p class="note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        Your dbt Cloud token, logs and warehouse data never leave your machine.
+      </p>
+      <div class="chips"><span class="tech">Python</span><span class="tech">FastAPI</span><span class="tech">SQLModel</span><span class="tech">PostgreSQL</span><span class="tech">uv</span></div>
+      <div class="actions"><a class="btn primary" href="https://hybrid.tetherops.ariv24.com">Visit hybrid.tetherops.ariv24.com</a></div>
+    </div>
+    <div class="project-visual">
+      <p class="visual-label">How Hybrid syncs</p>
+      {% include "hub/_hybrid_sync.html" with full=True %}
+    </div>
+  </article>
+
+  <article class="project flip reveal" id="retail" aria-labelledby="retail-title">
     <div class="project-copy">
       <div class="app-id">
         {% include "hub/_retail_icon.html" with size=48 %}

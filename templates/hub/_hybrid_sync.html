@@ -1,0 +1,35 @@
+{% comment %}tetherOps Hybrid: the app on your machine sends a status snapshot to the website every 30 seconds.
+   The packet loops in CSS; hub.js resets the "synced" counter each time it lands. Pass full=True for the Projects page version.{% endcomment %}
+<div class="sync{% if full %} full{% endif %}" data-sync aria-hidden="true">
+  <div class="sync-side">
+    <p class="sync-label">Your machine</p>
+    <div class="sync-box">
+      <b>tetherOps app</b>
+      <ul>
+        <li><i class="ok"></i>Nightly close</li>
+        <li><i class="run"></i>Hourly orders</li>
+        {% if full %}<li><i class="ok"></i>Finance marts</li>{% endif %}
+      </ul>
+      <span class="sync-foot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>dbt Cloud key stays here</span>
+    </div>
+  </div>
+  <div class="sync-link"><span class="sync-packet" data-sync-packet></span><small>every 30 s</small></div>
+  <div class="sync-side">
+    <p class="sync-label">tetherOps website</p>
+    <div class="sync-box">
+      <b>Team dashboard</b>
+      <ul>
+        <li><i class="ok"></i>Nightly close<em>99%</em></li>
+        <li><i class="run"></i>Hourly orders<em>running</em></li>
+        {% if full %}<li><i class="ok"></i>Finance marts<em>100%</em></li>{% endif %}
+      </ul>
+      <span class="sync-foot"><span>synced <b data-sync-ago>2</b>s ago</span></span>
+    </div>
+  </div>
+  {% if full %}
+  <dl class="sync-facts">
+    <div><dt>Sent</dt><dd>Pipeline names, statuses, timings, error summaries</dd></div>
+    <div><dt>Never sent</dt><dd>dbt Cloud token, logs, warehouse data</dd></div>
+  </dl>
+  {% endif %}
+</div>

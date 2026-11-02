@@ -115,6 +115,13 @@
     (async function () { await pause(); await sleep(800); if (!gen) play(); })();
   });
 
+  // Hybrid sync: the "synced Ns ago" counter climbs each second and resets when the packet lands.
+  document.querySelectorAll("[data-sync]").forEach(function (root) {
+    var ago = root.querySelector("[data-sync-ago]"), packet = root.querySelector("[data-sync-packet]"), n = 0;
+    packet.addEventListener("animationiteration", function () { n = 0; ago.textContent = "0"; });
+    setInterval(function () { n++; ago.textContent = String(n); }, 1000);
+  });
+
   // Retail project: documents post to the ledger one by one and move the stock count.
   var ledger = document.getElementById("rledger"), qty = document.getElementById("rqty");
   if (ledger && qty) (async function () {

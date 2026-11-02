@@ -22,7 +22,7 @@
 
       <div class="board-title">
         <h2>All tools</h2>
-        <span>3 tools</span>
+        <span>4 tools</span>
       </div>
 
       <ul class="app-list">
@@ -48,6 +48,19 @@
               <li class="badge live"><span class="dot"></span>Live · invite only</li>
               <li class="tag">Data pipelines</li>
               <li class="tag">dbt Cloud</li>
+            </ul>
+          </div>
+          <span class="row-tile" aria-hidden="true">{{ arrow|safe }}<small>Visit</small></span>
+        </li>
+        <li class="app-row" data-app>
+          {% include "hub/_tetherops_icon.html" with size=44 hybrid=True %}
+          <div class="app-body">
+            <h3><a class="cover" href="https://hybrid.tetherops.ariv24.com">tetherOps Hybrid</a></h3>
+            <p>The same orchestrator as an app on your own machine, which keeps your dbt Cloud key. Your team follows every run on the website.</p>
+            <ul class="meta">
+              <li class="badge build"><span class="dot"></span>Beta</li>
+              <li class="tag">Data pipelines</li>
+              <li class="tag">Desktop app + web</li>
             </ul>
           </div>
           <span class="row-tile" aria-hidden="true">{{ arrow|safe }}<small>Visit</small></span>
@@ -79,23 +92,73 @@
     </div>
 
     <aside class="board-rail" aria-label="More">
-      <section class="promo" aria-labelledby="promo-title">
-        <div class="promo-art" aria-hidden="true">
-          <div class="promo-window">
-            {% include "hub/_xref_icon.html" with size=28 %}
-            <div class="promo-lines"><i></i><i></i></div>
-            <code>E11.9</code>
+      <section class="promo" aria-roledescription="carousel" aria-label="Featured tools" data-carousel>
+        <div class="slides">
+          <div class="slide on" role="group" aria-roledescription="slide" aria-label="1 of 4">
+            <div class="promo-art" aria-hidden="true">
+              <div class="promo-window">
+                {% include "hub/_xref_icon.html" with size=28 %}
+                <div class="promo-lines"><i></i><i></i></div>
+                <code>E11.9</code>
+              </div>
+            </div>
+            <h2>Try XrefCodes</h2>
+            <p>Search healthcare codes, build value sets and cohorts, and generate the SQL for your own warehouse.</p>
+            <a class="btn" href="https://xrefcodes.com">Visit xrefcodes.com</a>
+          </div>
+          <div class="slide" role="group" aria-roledescription="slide" aria-label="2 of 4">
+            <div class="promo-art" aria-hidden="true">
+              <div class="promo-window">
+                {% include "hub/_tetherops_icon.html" with size=28 %}
+                <div class="promo-lines"><i></i><i></i></div>
+                <code class="ok">1 retry</code>
+              </div>
+            </div>
+            <h2>Try tetherOps</h2>
+            <p>Chain dbt Cloud jobs into scheduled pipelines, and re-run only what failed. Access is by invitation.</p>
+            <a class="btn" href="https://tetherops.ariv24.com">Request a demo</a>
+          </div>
+          <div class="slide" role="group" aria-roledescription="slide" aria-label="3 of 4">
+            <div class="promo-art" aria-hidden="true">
+              <div class="promo-window">
+                {% include "hub/_tetherops_icon.html" with size=28 hybrid=True %}
+                <div class="promo-lines"><i></i><i></i></div>
+                <code>synced</code>
+              </div>
+            </div>
+            <h2>Try tetherOps Hybrid</h2>
+            <p>Run your pipelines from an app on your own machine, and follow every run with your team online.</p>
+            <a class="btn" href="https://hybrid.tetherops.ariv24.com">Visit Hybrid</a>
+          </div>
+          <div class="slide" role="group" aria-roledescription="slide" aria-label="4 of 4">
+            <div class="promo-art" aria-hidden="true">
+              <div class="promo-window">
+                {% include "hub/_retail_icon.html" with size=28 %}
+                <div class="promo-lines"><i></i><i></i></div>
+                <code class="ok">+24</code>
+              </div>
+            </div>
+            <h2>Try Retail Manager</h2>
+            <p>Quotations, purchase orders, invoices and stock across locations, for small businesses.</p>
+            <a class="btn" href="https://ae24.online">Visit ae24.online</a>
           </div>
         </div>
-        <h2 id="promo-title">Try XrefCodes</h2>
-        <p>Search healthcare codes, build value sets and cohorts, and generate the SQL for your own warehouse.</p>
-        <a class="btn" href="https://xrefcodes.com">Visit xrefcodes.com</a>
+        <div class="slide-dots" hidden>
+          <button type="button" aria-label="Show XrefCodes" aria-current="true"></button>
+          <button type="button" aria-label="Show tetherOps"></button>
+          <button type="button" aria-label="Show tetherOps Hybrid"></button>
+          <button type="button" aria-label="Show Retail Manager"></button>
+        </div>
       </section>
 
       <section class="rail-block" aria-labelledby="privacy-title">
         <p class="eyebrow" id="privacy-title">Privacy</p>
-        <p class="rail-strong">No patient data. No tracking of what you type.</p>
-        <p class="rail-muted">None of these apps store health information or run analytics on what you enter.</p>
+        <dl class="rail-privacy">
+          <div><dt>XrefCodes</dt><dd>Never holds patient data. Schemas are uploaded as names and types only.</dd></div>
+          <div><dt>tetherOps</dt><dd>Stores run metadata, never warehouse data.</dd></div>
+          <div><dt>tetherOps Hybrid</dt><dd>Your dbt Cloud key, logs and data stay on your machine; the website only gets run names, statuses and timings.</dd></div>
+          <div><dt>Retail Manager</dt><dd>Each business’s data is kept in its own database schema.</dd></div>
+        </dl>
       </section>
 
       <section class="rail-block" aria-labelledby="elsewhere-title">

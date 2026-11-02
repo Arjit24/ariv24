@@ -1,6 +1,7 @@
 import pytest
 
 HUB_PAGES = ["/", "/projects/", "/tools/", "/notes/", "/about/", "/contact/"]
+TOOL_HOSTS = ["tetherops.ariv24.com", "hybrid.tetherops.ariv24.com", "ae24.online"]
 
 
 @pytest.mark.parametrize("path", HUB_PAGES)
@@ -46,24 +47,27 @@ def test_home_links_to_projects_page(client):
     assert 'href="https://tetherops.ariv24.com"' in content
     assert "img/xrefcodes-logo.svg" in content
     assert "data-replay" in content
+    assert 'href="https://hybrid.tetherops.ariv24.com"' in content
+    assert "data-sync" in content
 
 
 @pytest.mark.parametrize(
     "path, markers",
     [
-        ("/", ['class="tile t-tether"', 'class="tile t-retail"']),
-        ("/projects/", ['id="tetherops"', 'id="retail"']),
-        ("/tools/", ["https://tetherops.ariv24.com", "https://ae24.online"]),
+        ("/", ['class="tile t-tether"', 'class="tile t-hybrid"', 'class="tile t-retail"']),
+        ("/projects/", ['id="tetherops"', 'id="hybrid"', 'id="retail"']),
+        ("/tools/", [f'<h3><a class="cover" href="https://{h}' for h in TOOL_HOSTS]),
     ],
 )
-def test_tetherops_listed_before_retail(client, path, markers):
+def test_apps_listed_in_order(client, path, markers):
     content = client.get(path, HTTP_HOST="localhost").content.decode()
-    assert content.index(markers[0]) < content.index(markers[1])
+    positions = [content.index(m) for m in markers]
+    assert positions == sorted(positions)
 
 
 def test_projects_page_has_a_section_per_app(client):
     content = client.get("/projects/", HTTP_HOST="localhost").content.decode()
-    for anchor in ["xrefcodes", "retail", "tetherops"]:
+    for anchor in ["xrefcodes", "retail", "tetherops", "hybrid"]:
         assert f'id="{anchor}"' in content
     assert "data-replay-btn" in content
     assert 'href="https://tetherops.ariv24.com"' in content
@@ -84,6 +88,8 @@ def test_header_has_projects_tools_notes_about(client):
     assert '<a href="/tools/" class="keep" aria-current="page">Tools</a>' in content
     for name in ["XrefCodes", "Retail Manager", "tetherOps"]:
         assert name in content
+    assert 'href="https://hybrid.tetherops.ariv24.com">tetherOps Hybrid</a>' in content
+    assert "4 tools" in content
 
 
 def test_old_apps_url_redirects_to_tools(client):

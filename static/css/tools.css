@@ -72,10 +72,29 @@
 .promo h2 { margin: 0; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
 .promo p { margin: 6px 0 14px; font-size: 13.5px; color: var(--muted); }
 .promo .btn { height: 34px; font-size: 13px; }
+.promo-window code.ok { color: var(--ok); }
+/* Featured tools: slides share one grid cell and cross-fade; tools.js rotates them */
+.slides { display: grid; }
+.slide { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity 0.5s, transform 0.5s, visibility 0.5s; transform: translateY(6px); }
+.slide.on { opacity: 1; visibility: visible; transform: none; }
+.slide-dots { display: flex; gap: 6px; margin-top: 14px; }
+.slide-dots button { position: relative; width: 18px; height: 4px; padding: 0; border: 0; border-radius: var(--r-pill); background: var(--border-strong); cursor: pointer; overflow: hidden; transition: width 0.3s; }
+.slide-dots button::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--text); transform: scaleX(0); transform-origin: left; }
+.slide-dots button[aria-current="true"] { width: 32px; }
+.slide-dots button[aria-current="true"]::after { transform: scaleX(1); }
+.slide-dots button::before { content: ""; position: absolute; inset: -8px -2px; } /* bigger tap target */
+@media (prefers-reduced-motion: no-preference) {
+  .promo[data-playing] .slide-dots button[aria-current="true"]::after { animation: dot-fill var(--slide-ms, 5000ms) linear both; }
+  @keyframes dot-fill { from { transform: scaleX(0); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .slide { transition: none; transform: none; }
+}
 
 .rail-block .eyebrow { margin-bottom: 8px; font-size: 11px; }
-.rail-strong { margin: 0; font-size: 14px; font-weight: 500; }
-.rail-muted { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+.rail-privacy { display: grid; gap: 10px; margin: 0; }
+.rail-privacy dt { font-size: 13.5px; font-weight: 500; }
+.rail-privacy dd { margin: 1px 0 0; font-size: 13px; color: var(--muted); }
 .rail-links { list-style: none; margin: 0; padding: 0; }
 .rail-links a { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--border); }
 .rail-links li:first-child a { border-top: 0; padding-top: 2px; }

@@ -153,7 +153,45 @@ asks for confirmation):
 
 Check later runs with `tail backup.log` and `restic snapshots`.
 
-## 7. Monitoring and analytics
+## 7. Email: contact@ariv24.com and the contact form
+
+Two separate jobs: **receiving** mail sent to `contact@ariv24.com`, and **sending** the contact form's
+messages from the server. The form emails each message to `CONTACT_TO_EMAIL` (default
+`arjit.24@gmail.com`) with the visitor's address as Reply-To, and stores nothing. Until `EMAIL_HOST` is
+set, the contact page shows only the email address.
+
+### 7.1 Receive: forward contact@ariv24.com to Gmail (Cloudflare Email Routing)
+
+1. Cloudflare dashboard → ariv24.com → **Email → Email Routing** → Get started.
+2. Add the destination `arjit.24@gmail.com` and click the link in the verification email.
+3. Create the address `contact` → send to `arjit.24@gmail.com`.
+4. Let Cloudflare add its MX and SPF records when it asks (the domain has no other mail).
+
+### 7.2 Send: an SMTP relay for the form (Resend)
+
+Any SMTP provider works; Resend's free plan (3,000 emails a month) is enough.
+
+1. Sign up at resend.com → **Domains → Add domain** `ariv24.com`.
+2. Add the DNS records it lists at Cloudflare, **DNS only**. They go on `send.ariv24.com` and
+   `resend._domainkey`, so they don't clash with the Email Routing records. Wait until Resend shows
+   the domain as verified.
+3. **API Keys → Create** with "Sending access" for `ariv24.com`. Copy the key.
+4. On the server, as `ariv24`, add to `/srv/ariv24/app/.env`:
+
+   ```bash
+   EMAIL_HOST=smtp.resend.com
+   EMAIL_PORT=587
+   EMAIL_HOST_USER=resend
+   EMAIL_HOST_PASSWORD=re_...            # the API key
+   DEFAULT_FROM_EMAIL=Ariv24 <contact@ariv24.com>
+   CONTACT_TO_EMAIL=arjit.24@gmail.com
+   ```
+
+5. `docker compose up -d` to restart with the new settings, then send yourself a message from
+   https://ariv24.com/contact/. If it fails, `docker compose logs web | grep "Contact email"` shows
+   the error type (never the message text).
+
+## 8. Monitoring and analytics
 
 - Uptime: UptimeRobot or Better Stack (free) → keyword check on `https://ariv24.com/healthz` expecting `ok`.
 - Analytics: Umami or Plausible (privacy-friendly; never capture user-entered content). Decide later.

@@ -7,7 +7,7 @@
   <p class="lead">Write-ups on how these tools are built and run. The first ones are being written.</p>
   <ul class="note-list">
     {% for note in notes %}
-    <li><div><b>{{ note.title }}</b><span>{{ note.summary }}</span></div><span class="badge">Soon</span></li>
+    <li><div><small class="note-site">{{ note.site }}</small><b>{{ note.title }}</b><span>{{ note.summary }}</span></div><span class="badge">Soon</span></li>
     {% endfor %}
   </ul>
 </section>

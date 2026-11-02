@@ -57,41 +57,54 @@
     {% include "hub/_tether_replay.html" %}
   </section>
 
-  <section class="tile t-retail" style="--i:3">
+  <section class="tile t-hybrid" style="--i:3">
     <div class="tile-head">
       <div class="app-id">
-        {% include "hub/_retail_icon.html" %}
+        {% include "hub/_tetherops_icon.html" with size=36 hybrid=True %}
         <div>
-          <h2><a class="cover" href="https://ae24.online">Retail Manager</a></h2>
-          <p>Quotes, orders, inventory and vendors in one workflow.</p>
+          <h2><a class="cover" href="https://hybrid.tetherops.ariv24.com">tetherOps Hybrid</a></h2>
+          <p>Runs on your machine; your team follows along online.</p>
         </div>
       </div>
+      <span class="badge build"><span class="dot"></span>Beta</span>
+    </div>
+    {% include "hub/_hybrid_sync.html" %}
+  </section>
+
+  <section class="tile t-retail" style="--i:4">
+    <div class="tile-head">
+      {% include "hub/_retail_icon.html" %}
+      <span class="badge live"><span class="dot"></span>Live</span>
+    </div>
+    <div>
+      <h2><a class="cover" href="https://ae24.online">Retail Manager</a></h2>
+      <p>Quotes, orders and stock.</p>
     </div>
     <div class="bars" aria-hidden="true">
-      <i style="--h:0.32; --d:0"></i><i style="--h:0.45; --d:1"></i><i style="--h:0.38; --d:2"></i><i style="--h:0.52; --d:3"></i><i style="--h:0.47; --d:4"></i><i style="--h:0.6; --d:5"></i><i style="--h:0.55; --d:6"></i>
-      <i style="--h:0.68; --d:7"></i><i style="--h:0.62; --d:8"></i><i style="--h:0.74; --d:9"></i><i style="--h:0.7; --d:10"></i><i style="--h:0.84; --d:11"></i><i style="--h:0.78; --d:12"></i><i style="--h:0.95; --d:13"></i>
+      <i style="--h:0.38; --d:0"></i><i style="--h:0.52; --d:1"></i><i style="--h:0.47; --d:2"></i><i style="--h:0.6; --d:3"></i><i style="--h:0.55; --d:4"></i><i style="--h:0.74; --d:5"></i><i style="--h:0.7; --d:6"></i><i style="--h:0.95; --d:7"></i>
     </div>
   </section>
 
-  <section class="tile t-projects" style="--i:4">
+  <section class="tile t-projects" style="--i:5">
     <div class="tile-head"><h2>Projects</h2><a class="badge" href="{% url 'hub:projects' %}">All projects</a></div>
     <ul class="list proj-list">
       <li><a href="{% url 'hub:projects' %}#xrefcodes">{% include "hub/_xref_icon.html" with size=32 %}<span><b>XrefCodes</b><small>Code sets to value sets, cohorts and SQL</small></span>{{ arrow|safe }}</a></li>
       <li><a href="{% url 'hub:projects' %}#tetherops">{% include "hub/_tetherops_icon.html" with size=32 %}<span><b>tetherOps</b><small>dbt Cloud jobs as pipelines, with Smart Retry</small></span>{{ arrow|safe }}</a></li>
+      <li><a href="{% url 'hub:projects' %}#hybrid">{% include "hub/_tetherops_icon.html" with size=32 hybrid=True %}<span><b>tetherOps Hybrid</b><small>The app on your machine, the dashboard online</small></span>{{ arrow|safe }}</a></li>
       <li><a href="{% url 'hub:projects' %}#retail">{% include "hub/_retail_icon.html" with size=32 %}<span><b>Retail Manager</b><small>Quotes, invoices and stock for small businesses</small></span>{{ arrow|safe }}</a></li>
     </ul>
   </section>
 
-  <section class="tile t-notes" style="--i:5">
+  <section class="tile t-notes" style="--i:6">
     <div class="tile-head"><h2>Notes</h2><a class="badge" href="{% url 'hub:notes' %}">All notes</a></div>
     <ul class="list">
-      {% for note in notes %}
+      {% for note in notes|slice:":3" %}
       <li><a href="{% url 'hub:notes' %}"><span>{{ note.title }}</span><small>Soon</small></a></li>
       {% endfor %}
     </ul>
   </section>
 
-  <section class="tile t-links" style="--i:6">
+  <section class="tile t-links" style="--i:7">
     <div class="tile-head"><h2>Elsewhere</h2></div>
     <ul class="list">
       {% if site_owner.github %}<li><a href="{{ site_owner.github }}" rel="me noopener"><span>GitHub</span>{{ arrow|safe }}</a></li>{% endif %}
@@ -102,7 +115,7 @@
     </ul>
   </section>
 
-  <section class="tile t-stack" style="--i:7">
+  <section class="tile t-stack" style="--i:8">
     <div class="tile-head"><h2>Stack</h2></div>
     {% for row in "lr" %}
     <div class="marquee{% if row == 'r' %} rev{% endif %}">
@@ -119,7 +132,7 @@
 
 </div>
 
-<section class="tile cta" style="--i:8" aria-labelledby="cta-title">
+<section class="tile cta" style="--i:9" aria-labelledby="cta-title">
   <div>
     <h2 id="cta-title">Working on something similar?</h2>
     <p>I’m happy to talk about healthcare data, warehouse pipelines and internal tools.</p>

@@ -85,7 +85,19 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 # Public identity shown on the hub. Empty values are hidden in templates.
 SITE_OWNER = {
     "name": "",
-    "email": "",
+    "email": "contact@ariv24.com",
     "github": "",
     "linkedin": "",
 }
+
+# Contact form: each message is emailed to CONTACT_TO_EMAIL and never stored. The form only shows
+# once EMAIL_HOST is set; until then the contact page lists the email address alone.
+CONTACT_TO_EMAIL = os.environ.get("CONTACT_TO_EMAIL", "arjit.24@gmail.com")
+DEFAULT_FROM_EMAIL = os.environ.get("DEFAULT_FROM_EMAIL", "Ariv24 <contact@ariv24.com>")
+EMAIL_HOST = os.environ.get("EMAIL_HOST", "")
+EMAIL_PORT = int(os.environ.get("EMAIL_PORT", "587"))
+EMAIL_HOST_USER = os.environ.get("EMAIL_HOST_USER", "")
+EMAIL_HOST_PASSWORD = os.environ.get("EMAIL_HOST_PASSWORD", "")
+EMAIL_USE_TLS = os.environ.get("EMAIL_USE_TLS", "1") == "1"
+EMAIL_TIMEOUT = 10
+CONTACT_FORM_ENABLED = bool(EMAIL_HOST)

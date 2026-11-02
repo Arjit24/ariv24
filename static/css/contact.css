@@ -1,0 +1,35 @@
+/* Contact page: ways to reach me beside the message form. */
+.contact { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(24px, 5vw, 64px); align-items: start; }
+.contact-ways { list-style: none; margin: 28px 0 0; padding: 0; max-width: 420px; }
+.contact-ways li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid var(--border); font-size: 14px; }
+.contact-ways li:last-child { border-bottom: 1px solid var(--border); }
+.contact-ways span { color: var(--faint); }
+.contact-ways a { font-weight: 500; }
+.contact-ways a:hover { color: var(--accent); }
+
+.contact-card { display: grid; gap: 16px; }
+.contact-card h2 { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.02em; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.field { display: grid; gap: 6px; font-size: 13px; font-weight: 500; }
+.field input, .field textarea {
+  width: 100%; padding: 9px 12px; font: inherit; font-size: 14px; font-weight: 400; color: var(--text);
+  background: var(--bg); border: 1px solid var(--border-strong); border-radius: 9px; transition: border-color 0.15s, box-shadow 0.15s;
+}
+.field textarea { resize: vertical; min-height: 140px; }
+.field input:focus, .field textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--run-bg); }
+.field [aria-invalid="true"] { border-color: #e5484d; }
+.field small { font-weight: 400; color: #e5484d; }
+.form-error { margin: 0; padding: 10px 12px; font-size: 13.5px; color: #e5484d; background: color-mix(in srgb, #e5484d 8%, transparent); border-radius: 9px; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.contact-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.contact-foot p { margin: 0; font-size: 13px; color: var(--faint); }
+.contact-done p { margin: 0; color: var(--muted); }
+.contact-done .btn { justify-self: start; }
+
+@media (max-width: 860px) {
+  .contact { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .field-row { grid-template-columns: 1fr; }
+  .contact-card { padding: 20px; }
+}
