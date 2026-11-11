@@ -130,10 +130,10 @@
 
     <section class="tile t-more" style="--i:5" aria-label="Notes and contact">
       <div class="more-col squeeze-hide">
-        <div class="more-head"><h2>Notes</h2><a class="text-link" href="{% url 'hub:notes' %}">All <span aria-hidden="true">→</span></a></div>
+        <div class="more-head"><h2>Notes</h2><a class="text-link" href="{% url 'notes:list' %}">All <span aria-hidden="true">→</span></a></div>
         <ul class="more-list">
           {% for note in notes|slice:":3" %}
-          <li><a href="{% url 'hub:notes' %}"><span><small>{{ note.site }}</small>{{ note.title }}</span><em>Soon</em></a></li>
+          <li><a href="{% if note.is_live %}{{ note.get_absolute_url }}{% else %}{% url 'notes:list' %}{% endif %}"><span><small>{{ note.site }}</small>{{ note.title }}</span>{% if note.is_live %}{{ arrow|safe }}{% else %}<em>Soon</em>{% endif %}</a></li>
           {% endfor %}
         </ul>
       </div>

@@ -1,4 +1,9 @@
+from io import StringIO
+
 import pytest
+from django.core.management import call_command
+
+pytestmark = pytest.mark.django_db
 
 HUB_PAGES = ["/", "/projects/", "/tools/", "/notes/", "/about/", "/contact/"]
 TOOL_HOSTS = ["tetherops.ariv24.com", "hybrid.tetherops.ariv24.com", "ae24.online"]
@@ -99,6 +104,7 @@ def test_old_apps_url_redirects_to_tools(client):
 
 
 def test_home_shows_notes_tile(client):
+    call_command("import_notes", stdout=StringIO())
     content = client.get("/", HTTP_HOST="localhost").content.decode()
     assert "How I built XrefCodes" in content
     assert 'href="/notes/"' in content

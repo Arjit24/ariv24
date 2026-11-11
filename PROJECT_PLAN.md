@@ -451,6 +451,7 @@ Evals:
 **Phase 3 — Landing page + hub content**
 - Bento landing page per the design direction above; base layout and shared design tokens
 - Projects pages (xrefcodes first), tools index, minimal `notes` app (Markdown posts in admin, tags, RSS, sitemap, Open Graph tags)
+  - **Notes app built (2026-11-10):** posts are Markdown files in `content/notes/`, imported by `import_notes` on deploy and editable in the admin; tags, RSS at `/notes/feed/`, `/sitemap.xml`, Open Graph tags, staff previews of drafts. Notes are deep dives for a general audience, neutral and technical, with diagrams rather than code
 - About and contact pages
 
 **Phase 4 — dbt Orchestrator (moved up)**

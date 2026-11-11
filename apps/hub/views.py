@@ -7,45 +7,20 @@ from django.shortcuts import redirect
 from django.urls import reverse
 from django.views.generic import FormView, TemplateView
 
+from apps.notes.models import Note
+
 from .forms import ContactForm
 
 logger = logging.getLogger(__name__)
 
 CONTACT_LIMIT = 5  # messages per client IP per hour
 
-# Planned write-ups, shown as "Soon" until the notes app exists.
-PLANNED_NOTES = [
-    {
-        "title": "How I built XrefCodes",
-        "summary": "From official code files to value sets, cohorts and SQL.",
-        "site": "XrefCodes",
-    },
-    {
-        "title": "Re-running only what failed in dbt Cloud",
-        "summary": "How Smart Retry turns run_results.json into a dbt build --select.",
-        "site": "tetherOps",
-    },
-    {
-        "title": "One database schema per business",
-        "summary": "Running Retail Manager for many businesses with django-tenants.",
-        "site": "Retail Manager",
-    },
-    {
-        "title": "Splitting tetherOps into Cloud and Hybrid",
-        "summary": "An app that does the work on your machine, and a website the team watches.",
-        "site": "tetherOps Hybrid",
-    },
-    {
-        "title": "Hosting Django on one small server",
-        "summary": "Docker Compose, Caddy, backups and deploys.",
-        "site": "ariv24.com",
-    },
-]
-
 
 class HomeView(TemplateView):
     template_name = "hub/home.html"
-    extra_context = {"notes": PLANNED_NOTES}
+
+    def get_context_data(self, **kwargs):
+        return super().get_context_data(notes=Note.objects.listed()[:3], **kwargs)
 
 
 class ProjectsView(TemplateView):
@@ -54,11 +29,6 @@ class ProjectsView(TemplateView):
 
 class ToolsView(TemplateView):
     template_name = "hub/tools.html"
-
-
-class NotesView(TemplateView):
-    template_name = "hub/notes.html"
-    extra_context = {"notes": PLANNED_NOTES}
 
 
 class AboutView(TemplateView):

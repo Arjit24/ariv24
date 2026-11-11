@@ -1,0 +1,35 @@
+{% extends "hub/base_hub.html" %}
+{% load static %}
+{% block title %}{% if tag %}{{ tag.name }} · {% endif %}Notes · Ariv24{% endblock %}
+{% block description %}Write-ups on how the Ariv24 tools are built and run.{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="{% static 'notes/notes.css' %}">
+<link rel="alternate" type="application/rss+xml" title="Ariv24 notes" href="{% url 'notes:feed' %}">
+{% endblock %}
+{% block content %}
+<section class="page">
+  {% if tag %}
+  <p class="eyebrow"><a href="{% url 'notes:list' %}">Notes</a> / Tag</p>
+  <h1>{{ tag.name }}</h1>
+  {% else %}
+  <h1>Notes</h1>
+  <p class="lead">Write-ups on how these tools are built and run: the problem each one solves, the decisions behind it, and what it took to get working. <a class="text-link" href="{% url 'notes:feed' %}">RSS</a></p>
+  {% endif %}
+  <ul class="note-list">
+    {% for note in notes %}
+    <li>
+      {% if note.is_live %}
+      <a class="note-row" href="{{ note.get_absolute_url }}">
+        <div><small class="note-site">{{ note.site }}{% if note.site %} · {% endif %}{{ note.published_at|date:"M j, Y" }} · {{ note.reading_minutes }} min read</small><b>{{ note.title }}</b><span>{{ note.summary }}</span></div>
+        <svg class="note-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+      </a>
+      {% else %}
+      <div class="note-row"><div><small class="note-site">{{ note.site }}</small><b>{{ note.title }}</b><span>{{ note.summary }}</span></div><span class="badge">Soon</span></div>
+      {% endif %}
+    </li>
+    {% empty %}
+    <li><div class="note-row"><span>No notes yet.</span></div></li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}
