@@ -11,7 +11,9 @@ Healthcare analytics runs on codes. A diagnosis is an ICD-10-CM code, a lab test
 
 XrefCodes is a tool for that first step, and for the steps that follow it. It loads the official code sets, makes them searchable in plain language, lets you save codes as lists, combine those lists into patient groups and quality measures, and then writes the SQL to find those patients in your own data warehouse. This note explains how it is put together and why it is built the way it is.
 
-## The problem
+## Why XrefCodes exists
+
+### The problem
 
 Code lookups come up constantly in healthcare analytics: for research cohorts, for audits, for queries behind quality measures, and for mapping free text to specific codes when documentation in the electronic medical record is incomplete or only exists as notes.
 
@@ -21,7 +23,7 @@ There is also a knowledge problem. Few people remember codes, and the official f
 
 So the goal was simple to state: **one place to find every code, by plain text, across all the major code systems, always showing which release each result came from.** Everything else in XrefCodes grew from that.
 
-## What it does, end to end
+### What it does, end to end
 
 The product follows the same path an analyst does:
 
@@ -92,9 +94,13 @@ The product follows the same path an analyst does:
 <figcaption>Official files go in at the top; SQL for your own warehouse comes out at the bottom.</figcaption>
 </figure>
 
-The rest of this note follows the same order: getting the data in, making it searchable, following each publisher's terms, building patient groups, and generating SQL.
+The rest of this note follows the same order: bringing in the official sources, finding codes and code lists, turning them into patient groups and SQL, and keeping the data current.
 
-## Gathering the sources
+## Bringing in the official sources
+
+Before anything can be searched, the official files have to be loaded, made to look alike, and kept within each publisher's terms.
+
+### Gathering the sources
 
 There is no single download for "all healthcare codes". Each code system has its own publisher, its own file format, its own release schedule and its own terms of use.
 
@@ -121,7 +127,7 @@ Some sources were straightforward. Others took real work:
 
 Today the database holds a little over half a million SNOMED CT concepts with their hierarchy, about 114,000 LOINC codes, around 99,000 RxNorm concepts, 219,000 NDC packages, every ICD-10 code for the current fiscal year, 12,028 VSAC value sets and 73 eCQMs.
 
-## One shape for every code system
+### One shape for every code system
 
 The sources look nothing alike, but once loaded they share one simple shape. Every code belongs to a code system. Codes are grouped into value sets. Value sets are combined into patient groups. Measures reference value sets in specific roles.
 
@@ -175,7 +181,17 @@ Two decisions in this model matter more than they look.
 
 **Provenance is always visible.** Next to every code, XrefCodes shows its code system, its release, and when that release was loaded. If a newer official release exists, the app says so rather than quietly serving old data. XrefCodes is a reference, not an advisor: it shows what the official sources say, and it does not suggest which code to use for a patient or a bill.
 
-## Search when you don't know the code
+### Following each publisher's terms
+
+Each code set comes with its publisher's terms of use, and they are not all the same. Some are public domain; others are free to use under a licence with conditions such as attribution.
+
+Because every code keeps its own code system, those terms can be applied code by code rather than list by list: on every page, every export, the API and every generated file. Exports cover only what a user has built or searched for, and XrefCodes does not offer bulk downloads of code systems. CPT codes, which are licensed separately by the American Medical Association, are not included in XrefCodes.
+
+## Finding codes and code lists
+
+With every source in one shape, the next problem is finding the right codes quickly, and keeping track of how published lists change from year to year.
+
+### Search when you don't know the code
 
 Search is the part most people use, and it has to handle two very different inputs: an exact code someone copied from a bill or a report, and a loose description typed from memory.
 
@@ -192,7 +208,7 @@ A few other problems only showed up when results were checked against real count
 
 Search runs inside Postgres, with no separate search server. For a project run by one person on one server, that is a deliberate choice: one less thing to operate, back up and pay for.
 
-## Value sets and how they change
+### Value sets and how they change
 
 Value sets are curated code lists, most of them published through the National Library of Medicine's Value Set Authority Center (VSAC) for use in quality measures. XrefCodes loads them all, and users can also build their own, copy a published one as a starting point, and share lists with a team.
 
@@ -200,13 +216,11 @@ Quality measures are reported every year, so the common question is not "what is
 
 The reliable history comes from the annual eCQM release manifests, which record exactly what each value set contained in each reporting year. XrefCodes stores those snapshots separately from the current value sets: about 2,600 of them, with around half a million member rows. Comparing two releases is then a matter of comparing two stored lists. The snapshots are kept apart so that search and the patient group builder only ever see current data.
 
-## Following each publisher's terms
+## From code lists to patients and SQL
 
-Each code set comes with its publisher's terms of use, and they are not all the same. Some are public domain; others are free to use under a licence with conditions such as attribution.
+Code lists describe conditions, tests and treatments; the questions analysts are asked are about patients. This part turns one into the other.
 
-Because every code keeps its own code system, those terms can be applied code by code rather than list by list: on every page, every export, the API and every generated file. Exports cover only what a user has built or searched for, and XrefCodes does not offer bulk downloads of code systems. CPT codes, which are licensed separately by the American Medical Association, are not included in XrefCodes.
-
-## From code lists to patients
+### Patient groups and measures
 
 A code list on its own does not answer a question about patients. "Adults with type 2 diabetes and no diagnosis of pregnancy" needs logic: which lists, combined how, over what time window, for whom.
 
@@ -219,7 +233,7 @@ A measure can start from a published eCQM, in which case XrefCodes fills in its 
 
 One early bug was instructive. The first version resolved "has diabetes AND has hypertension" by intersecting the two code lists, which is almost always empty: no single code means both. The criteria have to be applied to *patients*, each against its own list. That is why the logic lives in generated SQL that runs against patient data, rather than in code-list arithmetic.
 
-## Generating SQL for a warehouse it never sees
+### Generating SQL for a warehouse it never sees
 
 This is where XrefCodes goes beyond a lookup tool, and where its main constraint applies: **it is designed never to hold patient data or connect to anyone's database.** It only works with the *shape* of a warehouse, never its contents.
 
@@ -393,7 +407,9 @@ The weekly check runs in the background worker, never inside a web request. One 
 
 Loading stays a human decision. From the dashboard, an administrator can download and load a release in one step, download it to review first, or reload an API-based source. Every load runs as a background job and starts with a full database backup, and loaders only ever add or update codes, never delete them.
 
-## Principles that held up
+## Principles and where it stands
+
+### Principles that held up
 
 Looking back over the build, a few principles shaped almost every decision:
 
@@ -403,7 +419,7 @@ Looking back over the build, a few principles shaped almost every decision:
 - **Boring infrastructure.** One Django application, one Postgres database, one small server, server-rendered pages. Search stays in Postgres; background jobs use a table in the same database. Every extra service would be one more thing for one person to run.
 - **Test what produces results.** About 600 automated tests cover the patient-group logic, every loader (on sample files, never the live database), the schema parsers and the SQL generator. A bug there is the tool's error, not the source's.
 
-## Where it stands
+### Where it stands
 
 XrefCodes is in a private beta, with access granted on request. Measure support is broad but deliberately labelled unofficial.
 

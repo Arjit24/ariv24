@@ -237,4 +237,4 @@ def test_short_notes_have_no_contents(client):
     make("Short note", body="## Only one\n\nText.\n\n## And two\n")
     content = client.get("/notes/short-note/").content.decode()
     assert "has-toc" not in content
-    assert "On this page" not in content
+    assert "In this article" not in content

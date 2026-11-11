@@ -35,11 +35,11 @@
   </header>
   {% if sections|length >= 3 %}
   <details class="toc-top">
-    <summary>Contents <span>· {{ sections|length }} sections</span></summary>
+    <summary>In this article <span>· {{ sections|length }} sections</span></summary>
     <ol class="toc">{% for anchor, title in sections %}<li><a href="#{{ anchor }}">{{ title }}</a></li>{% endfor %}</ol>
   </details>
-  <nav class="toc-side" aria-label="On this page">
-    <p class="toc-label">On this page</p>
+  <nav class="toc-side" aria-label="In this article">
+    <p class="toc-label">In this article</p>
     <ol class="toc">{% for anchor, title in sections %}<li><a href="#{{ anchor }}">{{ title }}</a></li>{% endfor %}</ol>
     <a class="toc-top-link" href="#main">Back to top <span aria-hidden="true">↑</span></a>
   </nav>
