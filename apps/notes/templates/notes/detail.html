@@ -18,6 +18,7 @@
 <link rel="stylesheet" href="{% static 'notes/notes.css' %}">
 <link rel="alternate" type="application/rss+xml" title="Ariv24 notes" href="{% url 'notes:feed' %}">
 {% endblock %}
+{% block scripts %}<script src="{% static 'notes/notes.js' %}" defer></script>{% endblock %}
 {% block content %}
 <article class="note">
   {% if not note.is_live %}<p class="note-preview">Preview: this note is {{ note.get_status_display|lower }} and only staff can see it.</p>{% endif %}

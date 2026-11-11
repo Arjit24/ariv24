@@ -37,7 +37,7 @@
    the light/dark theme. Shapes: .box, .box.accent, .box.ok, .box.ghost. Lines: .edge (add
    marker-end="url(#arrow)"), .edge.dash. Text: .label, .label.small, .label.muted, .label.mono. */
 .prose .diagram { margin: 2em 0; padding: 20px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-tile); }
-.prose .diagram svg { display: block; width: 100%; height: auto; overflow: visible; }
+.prose .diagram svg { display: block; width: 100%; height: auto; margin: 0 auto; overflow: visible; }
 .prose .diagram figcaption { margin-top: 14px; font-size: 13px; line-height: 1.5; color: var(--faint); text-align: center; }
 .diagram .box { fill: var(--bg-2); stroke: var(--border-strong); stroke-width: 1.2; }
 .diagram .box.accent { fill: color-mix(in srgb, var(--accent) 12%, var(--surface)); stroke: var(--accent); }
@@ -51,6 +51,23 @@
 .diagram .label.small { font-size: 12px; font-weight: 400; }
 .diagram .label.muted { fill: var(--muted); font-weight: 400; }
 .diagram .label.mono { font-family: var(--font-mono); font-size: 11.5px; font-weight: 400; fill: var(--muted); }
+
+/* Opt-in, play-once reveal: <figure class="diagram animate"> with rows wrapped in
+   <g class="step" style="--step:N">. notes.js arms it (hides the steps) only when motion is
+   allowed, then plays it once when the diagram scrolls into view. Without JS it stays drawn. */
+.diagram.animate.armed .step { opacity: 0; }
+.diagram.animate.armed.in-view .step {
+  transform-box: fill-box;
+  animation: diagram-step 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--step, 0) * 0.22s);
+}
+@keyframes diagram-step {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .diagram.animate.armed .step { opacity: 1; animation: none; }
+}
 
 @media (max-width: 560px) {
   .note { padding-top: 32px; }

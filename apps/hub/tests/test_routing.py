@@ -106,7 +106,7 @@ def test_old_apps_url_redirects_to_tools(client):
 def test_home_shows_notes_tile(client):
     call_command("import_notes", stdout=StringIO())
     content = client.get("/", HTTP_HOST="localhost").content.decode()
-    assert "How I built XrefCodes" in content
+    assert "Inside XrefCodes" in content
     assert 'href="/notes/"' in content
 
 

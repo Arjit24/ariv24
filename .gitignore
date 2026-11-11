@@ -28,3 +28,6 @@ backup.log
 # Cloudflare Worker (deploy/contact-worker)
 .wrangler/
 node_modules/
+
+# Interview answers and research notes for drafts; kept local, never published
+content/notes/_answers/
