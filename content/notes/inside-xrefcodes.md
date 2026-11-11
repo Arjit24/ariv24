@@ -125,28 +125,46 @@ Today the database holds a little over half a million SNOMED CT concepts with th
 
 The sources look nothing alike, but once loaded they share one simple shape. Every code belongs to a code system. Codes are grouped into value sets. Value sets are combined into patient groups. Measures reference value sets in specific roles.
 
-<figure class="diagram">
+<figure class="diagram animate">
 <svg viewBox="0 0 360 372" style="max-width:360px" role="img" aria-label="Data model: code system, then code, then value set, then patient group, then measure.">
   <defs><marker id="arrow-x2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead" d="M0 0 10 5 0 10z"/></marker></defs>
-  <rect class="box" x="40" y="0" width="280" height="52" rx="10"/>
-  <text class="label" x="180" y="22" text-anchor="middle">Code system</text>
-  <text class="label mono" x="180" y="40" text-anchor="middle">ICD-10-CM, FY2027, loaded on…</text>
-  <path class="edge" d="M180 52V78" marker-end="url(#arrow-x2)"/>
-  <rect class="box" x="40" y="80" width="280" height="52" rx="10"/>
-  <text class="label" x="180" y="102" text-anchor="middle">Code</text>
-  <text class="label mono" x="180" y="120" text-anchor="middle">E11.9 · Type 2 diabetes mellitus</text>
-  <path class="edge" d="M180 132V158" marker-end="url(#arrow-x2)"/>
-  <rect class="box accent" x="40" y="160" width="280" height="52" rx="10"/>
-  <text class="label" x="180" y="182" text-anchor="middle">Value set (code list)</text>
-  <text class="label mono" x="180" y="200" text-anchor="middle">from VSAC, or your own</text>
-  <path class="edge" d="M180 212V238" marker-end="url(#arrow-x2)"/>
-  <rect class="box" x="40" y="240" width="280" height="52" rx="10"/>
-  <text class="label" x="180" y="262" text-anchor="middle">Patient group</text>
-  <text class="label mono" x="180" y="280" text-anchor="middle">groups → has / doesn't have</text>
-  <path class="edge" d="M180 292V318" marker-end="url(#arrow-x2)"/>
-  <rect class="box" x="40" y="320" width="280" height="52" rx="10"/>
-  <text class="label" x="180" y="342" text-anchor="middle">Measure</text>
-  <text class="label mono" x="180" y="360" text-anchor="middle">population · denominator · numerator</text>
+  <g class="step" style="--step:0">
+    <rect class="box" x="40" y="0" width="280" height="52" rx="10"/>
+    <text class="label" x="180" y="22" text-anchor="middle">Code system</text>
+    <text class="label mono" x="180" y="40" text-anchor="middle">ICD-10-CM, FY2027, loaded on…</text>
+  </g>
+  <g class="step" style="--step:1">
+    <path class="edge" d="M180 52V78" marker-end="url(#arrow-x2)"/>
+  </g>
+  <g class="step" style="--step:2">
+    <rect class="box" x="40" y="80" width="280" height="52" rx="10"/>
+    <text class="label" x="180" y="102" text-anchor="middle">Code</text>
+    <text class="label mono" x="180" y="120" text-anchor="middle">E11.9 · Type 2 diabetes mellitus</text>
+  </g>
+  <g class="step" style="--step:3">
+    <path class="edge" d="M180 132V158" marker-end="url(#arrow-x2)"/>
+  </g>
+  <g class="step" style="--step:4">
+    <rect class="box accent" x="40" y="160" width="280" height="52" rx="10"/>
+    <text class="label" x="180" y="182" text-anchor="middle">Value set (code list)</text>
+    <text class="label mono" x="180" y="200" text-anchor="middle">from VSAC, or your own</text>
+  </g>
+  <g class="step" style="--step:5">
+    <path class="edge" d="M180 212V238" marker-end="url(#arrow-x2)"/>
+  </g>
+  <g class="step" style="--step:6">
+    <rect class="box" x="40" y="240" width="280" height="52" rx="10"/>
+    <text class="label" x="180" y="262" text-anchor="middle">Patient group</text>
+    <text class="label mono" x="180" y="280" text-anchor="middle">groups → has / doesn't have</text>
+  </g>
+  <g class="step" style="--step:7">
+    <path class="edge" d="M180 292V318" marker-end="url(#arrow-x2)"/>
+  </g>
+  <g class="step" style="--step:8">
+    <rect class="box" x="40" y="320" width="280" height="52" rx="10"/>
+    <text class="label" x="180" y="342" text-anchor="middle">Measure</text>
+    <text class="label mono" x="180" y="360" text-anchor="middle">population · denominator · numerator</text>
+  </g>
 </svg>
 <figcaption>Every layer keeps a link back to the code system and release it came from.</figcaption>
 </figure>
@@ -213,36 +231,58 @@ The flow has three parts.
 
 **3. Generate.** For any patient group or code list, the user picks a data map, a SQL dialect, and either a dbt project or plain SQL.
 
-<figure class="diagram">
+<figure class="diagram animate">
 <svg viewBox="0 0 480 468" style="max-width:480px" role="img" aria-label="A patient group and a data map feed a code table, then staging models, criterion models, a cohort or measure model, and finally SQL translated to seven dialects.">
   <defs><marker id="arrow-x4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead" d="M0 0 10 5 0 10z"/></marker></defs>
-  <rect class="box" x="40" y="0" width="180" height="56" rx="10"/>
-  <text class="label" x="130" y="24" text-anchor="middle">Patient group</text>
-  <text class="label mono" x="130" y="42" text-anchor="middle">who's in it</text>
-  <rect class="box" x="260" y="0" width="180" height="56" rx="10"/>
-  <text class="label" x="350" y="24" text-anchor="middle">Data map</text>
-  <text class="label mono" x="350" y="42" text-anchor="middle">your tables → domains</text>
-  <path class="edge" d="M130 56 200 94" marker-end="url(#arrow-x4)"/>
-  <path class="edge" d="M350 56 280 94" marker-end="url(#arrow-x4)"/>
-  <rect class="box accent" x="90" y="96" width="300" height="52" rx="10"/>
-  <text class="label" x="240" y="118" text-anchor="middle">Code table</text>
-  <text class="label mono" x="240" y="136" text-anchor="middle">every spelling: E11.9 · E119</text>
-  <path class="edge" d="M240 148V174" marker-end="url(#arrow-x4)"/>
-  <rect class="box" x="90" y="176" width="300" height="52" rx="10"/>
-  <text class="label" x="240" y="198" text-anchor="middle">Staging models</text>
-  <text class="label mono" x="240" y="216" text-anchor="middle">your tables, one shape</text>
-  <path class="edge" d="M240 228V254" marker-end="url(#arrow-x4)"/>
-  <rect class="box" x="90" y="256" width="300" height="52" rx="10"/>
-  <text class="label" x="240" y="278" text-anchor="middle">Criterion models</text>
-  <text class="label mono" x="240" y="296" text-anchor="middle">patients matching each rule</text>
-  <path class="edge" d="M240 308V334" marker-end="url(#arrow-x4)"/>
-  <rect class="box" x="90" y="336" width="300" height="52" rx="10"/>
-  <text class="label" x="240" y="358" text-anchor="middle">Cohort or measure model</text>
-  <text class="label mono" x="240" y="376" text-anchor="middle">logic · populations · rate</text>
-  <path class="edge" d="M240 388V414" marker-end="url(#arrow-x4)"/>
-  <rect class="box ok" x="90" y="416" width="300" height="52" rx="10"/>
-  <text class="label" x="240" y="438" text-anchor="middle">Translated per dialect</text>
-  <text class="label mono" x="240" y="456" text-anchor="middle">Postgres · Snowflake · BigQuery · …</text>
+  <g class="step" style="--step:0">
+    <rect class="box" x="40" y="0" width="180" height="56" rx="10"/>
+    <text class="label" x="130" y="24" text-anchor="middle">Patient group</text>
+    <text class="label mono" x="130" y="42" text-anchor="middle">who's in it</text>
+    <rect class="box" x="260" y="0" width="180" height="56" rx="10"/>
+    <text class="label" x="350" y="24" text-anchor="middle">Data map</text>
+    <text class="label mono" x="350" y="42" text-anchor="middle">your tables → domains</text>
+  </g>
+  <g class="step" style="--step:1">
+    <path class="edge" d="M130 56 200 94" marker-end="url(#arrow-x4)"/>
+    <path class="edge" d="M350 56 280 94" marker-end="url(#arrow-x4)"/>
+  </g>
+  <g class="step" style="--step:2">
+    <rect class="box accent" x="90" y="96" width="300" height="52" rx="10"/>
+    <text class="label" x="240" y="118" text-anchor="middle">Code table</text>
+    <text class="label mono" x="240" y="136" text-anchor="middle">every spelling: E11.9 · E119</text>
+  </g>
+  <g class="step" style="--step:3">
+    <path class="edge" d="M240 148V174" marker-end="url(#arrow-x4)"/>
+  </g>
+  <g class="step" style="--step:4">
+    <rect class="box" x="90" y="176" width="300" height="52" rx="10"/>
+    <text class="label" x="240" y="198" text-anchor="middle">Staging models</text>
+    <text class="label mono" x="240" y="216" text-anchor="middle">your tables, one shape</text>
+  </g>
+  <g class="step" style="--step:5">
+    <path class="edge" d="M240 228V254" marker-end="url(#arrow-x4)"/>
+  </g>
+  <g class="step" style="--step:6">
+    <rect class="box" x="90" y="256" width="300" height="52" rx="10"/>
+    <text class="label" x="240" y="278" text-anchor="middle">Criterion models</text>
+    <text class="label mono" x="240" y="296" text-anchor="middle">patients matching each rule</text>
+  </g>
+  <g class="step" style="--step:7">
+    <path class="edge" d="M240 308V334" marker-end="url(#arrow-x4)"/>
+  </g>
+  <g class="step" style="--step:8">
+    <rect class="box" x="90" y="336" width="300" height="52" rx="10"/>
+    <text class="label" x="240" y="358" text-anchor="middle">Cohort or measure model</text>
+    <text class="label mono" x="240" y="376" text-anchor="middle">logic · populations · rate</text>
+  </g>
+  <g class="step" style="--step:9">
+    <path class="edge" d="M240 388V414" marker-end="url(#arrow-x4)"/>
+  </g>
+  <g class="step" style="--step:10">
+    <rect class="box ok" x="90" y="416" width="300" height="52" rx="10"/>
+    <text class="label" x="240" y="438" text-anchor="middle">Translated per dialect</text>
+    <text class="label mono" x="240" y="456" text-anchor="middle">Postgres · Snowflake · BigQuery · …</text>
+  </g>
 </svg>
 <figcaption>The generated project is layered the way a data engineer would write it by hand, with each step commented.</figcaption>
 </figure>
@@ -262,52 +302,74 @@ A code search tool is only as good as its last load, so updating has to be routi
 
 The difficulty is that every publisher announces releases differently. Some offer an API that reports the latest version. Some only publish a web page that links to the newest file. Some release on a known schedule and are checked by hand. So each source has its own small check, and each check falls into one of three kinds.
 
-<figure class="diagram">
+<figure class="diagram animate">
 <svg viewBox="0 0 480 492" style="max-width:480px" role="img" aria-label="A weekly release check asks each source in one of three ways: a release API, a publisher web page, or a known schedule. Results are saved as a status per source. A newly available release emails the administrators, and the data sources dashboard starts a background job that backs up the database and then loads the release.">
   <defs><marker id="arrow-x5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead" d="M0 0 10 5 0 10z"/></marker></defs>
-  <rect class="box accent" x="90" y="0" width="300" height="52" rx="10"/>
-  <text class="label" x="240" y="22" text-anchor="middle">Release check, every 7 days</text>
-  <text class="label mono" x="240" y="40" text-anchor="middle">or "Check now" in the admin</text>
-  <path class="edge" d="M160 52 74 90" marker-end="url(#arrow-x5)"/>
-  <path class="edge" d="M240 52V90" marker-end="url(#arrow-x5)"/>
-  <path class="edge" d="M320 52 406 90" marker-end="url(#arrow-x5)"/>
-  <rect class="box" x="0" y="92" width="148" height="110" rx="10"/>
-  <text class="label" x="74" y="116" text-anchor="middle">Release API</text>
-  <text class="label mono" x="74" y="138" text-anchor="middle">SNOMED CT</text>
-  <text class="label mono" x="74" y="154" text-anchor="middle">SNOMED → ICD map</text>
-  <text class="label mono" x="74" y="170" text-anchor="middle">RxNorm</text>
-  <text class="label mono" x="74" y="186" text-anchor="middle">eCQM update</text>
-  <rect class="box" x="166" y="92" width="148" height="110" rx="10"/>
-  <text class="label" x="240" y="116" text-anchor="middle">Publisher page</text>
-  <text class="label mono" x="240" y="138" text-anchor="middle">ICD-10-CM</text>
-  <text class="label mono" x="240" y="154" text-anchor="middle">ICD-10-PCS</text>
-  <text class="label mono" x="240" y="170" text-anchor="middle">HCPCS</text>
-  <text class="label mono" x="240" y="186" text-anchor="middle">CVX</text>
-  <rect class="box ghost" x="332" y="92" width="148" height="110" rx="10"/>
-  <text class="label" x="406" y="116" text-anchor="middle">Schedule</text>
-  <text class="label mono" x="406" y="138" text-anchor="middle">LOINC</text>
-  <text class="label mono" x="406" y="154" text-anchor="middle">UDS manual</text>
-  <text class="label mono" x="406" y="170" text-anchor="middle">NDC (30 days)</text>
-  <text class="label mono" x="406" y="186" text-anchor="middle">VSAC (90 days)</text>
-  <path class="edge" d="M74 202 160 240" marker-end="url(#arrow-x5)"/>
-  <path class="edge" d="M240 202V240" marker-end="url(#arrow-x5)"/>
-  <path class="edge" d="M406 202 320 240" marker-end="url(#arrow-x5)"/>
-  <rect class="box" x="60" y="242" width="360" height="56" rx="10"/>
-  <text class="label" x="240" y="266" text-anchor="middle">Status per source: loaded vs latest</text>
-  <text class="label mono" x="240" y="284" text-anchor="middle">a failed check keeps its last result</text>
-  <path class="edge" d="M180 298 110 336" marker-end="url(#arrow-x5)"/>
-  <path class="edge" d="M300 298 370 336" marker-end="url(#arrow-x5)"/>
-  <rect class="box" x="0" y="338" width="220" height="56" rx="10"/>
-  <text class="label" x="110" y="362" text-anchor="middle">Email to administrators</text>
-  <text class="label mono" x="110" y="380" text-anchor="middle">only when newly out of date</text>
-  <path class="edge dash" d="M220 366H258" marker-end="url(#arrow-x5)"/>
-  <rect class="box" x="260" y="338" width="220" height="56" rx="10"/>
-  <text class="label" x="370" y="362" text-anchor="middle">Data sources dashboard</text>
-  <text class="label mono" x="370" y="380" text-anchor="middle">Download &amp; load · Reload</text>
-  <path class="edge" d="M370 394V432" marker-end="url(#arrow-x5)"/>
-  <rect class="box ok" x="260" y="434" width="220" height="56" rx="10"/>
-  <text class="label" x="370" y="458" text-anchor="middle">Background job</text>
-  <text class="label mono" x="370" y="476" text-anchor="middle">back up → load → log</text>
+  <g class="step" style="--step:0">
+    <rect class="box accent" x="90" y="0" width="300" height="52" rx="10"/>
+    <text class="label" x="240" y="22" text-anchor="middle">Release check, every 7 days</text>
+    <text class="label mono" x="240" y="40" text-anchor="middle">or "Check now" in the admin</text>
+  </g>
+  <g class="step" style="--step:1">
+    <path class="edge" d="M160 52 74 90" marker-end="url(#arrow-x5)"/>
+    <path class="edge" d="M240 52V90" marker-end="url(#arrow-x5)"/>
+    <path class="edge" d="M320 52 406 90" marker-end="url(#arrow-x5)"/>
+  </g>
+  <g class="step" style="--step:2">
+    <rect class="box" x="0" y="92" width="148" height="110" rx="10"/>
+    <text class="label" x="74" y="116" text-anchor="middle">Release API</text>
+    <text class="label mono" x="74" y="138" text-anchor="middle">SNOMED CT</text>
+    <text class="label mono" x="74" y="154" text-anchor="middle">SNOMED → ICD map</text>
+    <text class="label mono" x="74" y="170" text-anchor="middle">RxNorm</text>
+    <text class="label mono" x="74" y="186" text-anchor="middle">eCQM update</text>
+    <rect class="box" x="166" y="92" width="148" height="110" rx="10"/>
+    <text class="label" x="240" y="116" text-anchor="middle">Publisher page</text>
+    <text class="label mono" x="240" y="138" text-anchor="middle">ICD-10-CM</text>
+    <text class="label mono" x="240" y="154" text-anchor="middle">ICD-10-PCS</text>
+    <text class="label mono" x="240" y="170" text-anchor="middle">HCPCS</text>
+    <text class="label mono" x="240" y="186" text-anchor="middle">CVX</text>
+    <rect class="box ghost" x="332" y="92" width="148" height="110" rx="10"/>
+    <text class="label" x="406" y="116" text-anchor="middle">Schedule</text>
+    <text class="label mono" x="406" y="138" text-anchor="middle">LOINC</text>
+    <text class="label mono" x="406" y="154" text-anchor="middle">UDS manual</text>
+    <text class="label mono" x="406" y="170" text-anchor="middle">NDC (30 days)</text>
+    <text class="label mono" x="406" y="186" text-anchor="middle">VSAC (90 days)</text>
+  </g>
+  <g class="step" style="--step:3">
+    <path class="edge" d="M74 202 160 240" marker-end="url(#arrow-x5)"/>
+    <path class="edge" d="M240 202V240" marker-end="url(#arrow-x5)"/>
+    <path class="edge" d="M406 202 320 240" marker-end="url(#arrow-x5)"/>
+  </g>
+  <g class="step" style="--step:4">
+    <rect class="box" x="60" y="242" width="360" height="56" rx="10"/>
+    <text class="label" x="240" y="266" text-anchor="middle">Status per source: loaded vs latest</text>
+    <text class="label mono" x="240" y="284" text-anchor="middle">a failed check keeps its last result</text>
+  </g>
+  <g class="step" style="--step:5">
+    <path class="edge" d="M180 298 110 336" marker-end="url(#arrow-x5)"/>
+    <path class="edge" d="M300 298 370 336" marker-end="url(#arrow-x5)"/>
+  </g>
+  <g class="step" style="--step:6">
+    <rect class="box" x="0" y="338" width="220" height="56" rx="10"/>
+    <text class="label" x="110" y="362" text-anchor="middle">Email to administrators</text>
+    <text class="label mono" x="110" y="380" text-anchor="middle">only when newly out of date</text>
+  </g>
+  <g class="step" style="--step:7">
+    <path class="edge dash" d="M220 366H258" marker-end="url(#arrow-x5)"/>
+  </g>
+  <g class="step" style="--step:8">
+    <rect class="box" x="260" y="338" width="220" height="56" rx="10"/>
+    <text class="label" x="370" y="362" text-anchor="middle">Data sources dashboard</text>
+    <text class="label mono" x="370" y="380" text-anchor="middle">Download &amp; load · Reload</text>
+  </g>
+  <g class="step" style="--step:9">
+    <path class="edge" d="M370 394V432" marker-end="url(#arrow-x5)"/>
+  </g>
+  <g class="step" style="--step:10">
+    <rect class="box ok" x="260" y="434" width="220" height="56" rx="10"/>
+    <text class="label" x="370" y="458" text-anchor="middle">Background job</text>
+    <text class="label mono" x="370" y="476" text-anchor="middle">back up → load → log</text>
+  </g>
 </svg>
 <figcaption>Every source is checked the most direct way its publisher allows. A person always decides when to load.</figcaption>
 </figure>

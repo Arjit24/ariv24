@@ -53,36 +53,16 @@
 .diagram .label.mono { font-family: var(--font-mono); font-size: 11.5px; font-weight: 400; fill: var(--muted); }
 
 /* Opt-in flow highlight: <figure class="diagram animate"> with rows wrapped in
-   <g class="step" style="--step:N">, top to bottom. The diagram is always fully drawn; a glow
-   travels down the arrows and lights each box in turn, then pauses and repeats. notes.js adds a
-   moving .flow copy of each arrow and runs it only while the diagram is on screen. It stays
-   still without JavaScript or when the reader asks for reduced motion. */
-.diagram.animate { --flow-cycle: 5s; --flow-gap: 0.35s; }
+   <g class="step" style="--step:N">, top to bottom. The diagram is always fully drawn; notes.js
+   adds a .flow copy of each arrow and runs a glow down the steps in a continuous loop while the
+   diagram is on screen. Nothing moves without JavaScript or with reduced motion. */
 .diagram .flow {
   fill: none; stroke: var(--accent); stroke-width: 2.6; stroke-linecap: round;
   stroke-dasharray: 0.22 2; stroke-dashoffset: 0.22; opacity: 0;
   filter: drop-shadow(0 0 3px var(--accent));
 }
-.diagram.animate.playing .flow {
-  animation: diagram-flow var(--flow-cycle) linear infinite;
-  animation-delay: calc(var(--step, 0) * var(--flow-gap));
-}
-.diagram.animate.playing .step .box {
-  animation: diagram-glow var(--flow-cycle) ease-out infinite;
-  animation-delay: calc(var(--step, 0) * var(--flow-gap));
-}
-@keyframes diagram-flow {
-  0% { stroke-dashoffset: 0.22; opacity: 1; }
-  9% { stroke-dashoffset: -1; opacity: 1; }
-  9.01%, 100% { stroke-dashoffset: -1; opacity: 0; }
-}
-@keyframes diagram-glow {
-  0%, 16%, 100% { stroke-width: 1.2; filter: none; }
-  3% { stroke-width: 2; filter: drop-shadow(0 0 7px color-mix(in srgb, var(--accent) 60%, transparent)); }
-}
 @media (prefers-reduced-motion: reduce) {
   .diagram .flow { display: none; }
-  .diagram.animate.playing .step .box { animation: none; }
 }
 
 @media (max-width: 560px) {
