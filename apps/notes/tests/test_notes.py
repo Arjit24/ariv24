@@ -220,3 +220,21 @@ def test_home_tile_shows_notes(client):
     content = client.get("/").content.decode()
     assert 'href="/notes/live-note/"' in content
     assert "Coming note" in content
+
+
+def test_note_sections_build_the_contents(client):
+    body = "Intro.\n\n## One & two\n\nText.\n\n### Not listed\n\n## Three\n\nText.\n\n## Four\n"
+    note = make("Long note", body=body)
+    assert note.sections == [("one-two", "One & two"), ("three", "Three"), ("four", "Four")]
+
+    content = client.get("/notes/long-note/").content.decode()
+    assert 'class="note has-toc"' in content
+    assert "3 sections" in content
+    assert content.count('<a href="#three">Three</a>') == 2  # mobile box and sidebar
+
+
+def test_short_notes_have_no_contents(client):
+    make("Short note", body="## Only one\n\nText.\n\n## And two\n")
+    content = client.get("/notes/short-note/").content.decode()
+    assert "has-toc" not in content
+    assert "On this page" not in content

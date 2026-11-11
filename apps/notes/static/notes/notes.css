@@ -10,6 +10,49 @@
 .note-foot .note-list { margin-top: 12px; }
 .note-foot > p { margin: 28px 0 0; font-size: 14px; color: var(--muted); }
 
+/* Contents: numbered, built from the note's sections. A box under the title on narrow screens;
+   a sticky sidebar that tracks the current section on wide ones. */
+.toc { list-style: none; margin: 0; padding: 0; counter-reset: toc; }
+.toc li { counter-increment: toc; }
+.toc a { display: flex; gap: 10px; padding: 5px 0; font-size: 14px; line-height: 1.4; color: var(--muted); transition: color 0.15s; }
+.toc a::before { content: counter(toc, decimal-leading-zero); flex: none; padding-top: 1px; font-family: var(--font-mono); font-size: 11.5px; color: var(--faint); }
+.toc a:hover, .toc a[aria-current] { color: var(--text); }
+.toc a[aria-current]::before { color: var(--accent); }
+.toc-top { margin-top: 28px; border: 1px solid var(--border); border-radius: var(--r-inner); background: var(--surface); }
+.toc-top summary { padding: 12px 16px; cursor: pointer; font-size: 14px; font-weight: 500; list-style-position: inside; }
+.toc-top summary span { font-weight: 400; color: var(--faint); }
+.toc-top .toc { padding: 0 16px 12px; }
+.toc-side { display: none; }
+.toc-label { margin: 0 0 10px; font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); }
+.toc-side .toc { border-left: 1px solid var(--border); }
+.toc-side .toc a { margin-left: -1px; padding: 6px 0 6px 14px; border-left: 1px solid transparent; font-size: 13.5px; }
+.toc-side .toc a[aria-current] { border-left-color: var(--accent); }
+.toc-top-link { display: inline-block; margin-top: 16px; font-size: 13px; color: var(--faint); }
+.toc-top-link:hover { color: var(--text); }
+
+/* Numbered sections, matching the contents */
+.has-toc .prose { counter-reset: section; }
+.has-toc .prose h2 { counter-increment: section; }
+.has-toc .prose h2::before {
+  content: counter(section, decimal-leading-zero);
+  display: block; margin-bottom: 6px;
+  font-family: var(--font-mono); font-size: 12px; font-weight: 400; letter-spacing: 0.06em; color: var(--accent);
+}
+.has-toc .prose h2:not(:first-of-type) { padding-top: 2.2em; border-top: 1px solid var(--border); }
+
+@media (min-width: 1080px) {
+  .note.has-toc {
+    max-width: none; display: grid; column-gap: 64px; justify-content: start;
+    grid-template-columns: minmax(0, 720px) 230px;
+  }
+  .note.has-toc > * { grid-column: 1; }
+  .note.has-toc > .toc-side {
+    display: block; grid-column: 2; grid-row: 1 / span 6; align-self: start;
+    position: sticky; top: 88px; max-height: calc(100vh - 112px); overflow-y: auto;
+  }
+  .note.has-toc > .toc-top { display: none; }
+}
+
 /* Prose */
 .prose { margin-top: 40px; font-size: 16.5px; line-height: 1.72; }
 .prose > :first-child { margin-top: 0; }

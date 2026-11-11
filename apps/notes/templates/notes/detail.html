@@ -20,7 +20,8 @@
 {% endblock %}
 {% block scripts %}<script src="{% static 'notes/notes.js' %}" defer></script>{% endblock %}
 {% block content %}
-<article class="note">
+{% with sections=note.sections %}
+<article class="note{% if sections|length >= 3 %} has-toc{% endif %}">
   {% if not note.is_live %}<p class="note-preview">Preview: this note is {{ note.get_status_display|lower }} and only staff can see it.</p>{% endif %}
   <header class="note-head">
     <p class="eyebrow"><a href="{% url 'notes:list' %}">Notes</a>{% if note.site %} / {{ note.site }}{% endif %}</p>
@@ -32,6 +33,17 @@
       {% for tag in note.tags.all %}<a class="badge" href="{{ tag.get_absolute_url }}">{{ tag.name }}</a>{% endfor %}
     </p>
   </header>
+  {% if sections|length >= 3 %}
+  <details class="toc-top">
+    <summary>Contents <span>· {{ sections|length }} sections</span></summary>
+    <ol class="toc">{% for anchor, title in sections %}<li><a href="#{{ anchor }}">{{ title }}</a></li>{% endfor %}</ol>
+  </details>
+  <nav class="toc-side" aria-label="On this page">
+    <p class="toc-label">On this page</p>
+    <ol class="toc">{% for anchor, title in sections %}<li><a href="#{{ anchor }}">{{ title }}</a></li>{% endfor %}</ol>
+    <a class="toc-top-link" href="#main">Back to top <span aria-hidden="true">↑</span></a>
+  </nav>
+  {% endif %}
   <div class="prose">
     {{ note.body_html|safe }}
   </div>
@@ -50,4 +62,5 @@
     <p><a class="text-link" href="{% url 'notes:list' %}"><span aria-hidden="true">←</span> All notes</a> · <a class="text-link" href="{% url 'hub:contact' %}">Questions? Get in touch</a></p>
   </footer>
 </article>
+{% endwith %}
 {% endblock %}

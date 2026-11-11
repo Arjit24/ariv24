@@ -1,13 +1,16 @@
 import math
 import re
+from html import unescape
 
 from django.db import models
 from django.urls import reverse
 from django.utils import timezone
+from django.utils.html import strip_tags
 
 from .markdown import render_markdown
 
 WORDS_PER_MINUTE = 220
+SECTION_RE = re.compile(r'<h2 id="([^"]+)">(.*?)</h2>', re.S)
 
 
 class Tag(models.Model):
@@ -92,6 +95,14 @@ class Note(models.Model):
 
     def get_absolute_url(self):
         return reverse("notes:detail", args=[self.slug])
+
+    @property
+    def sections(self):
+        """(anchor, title) for each top-level section, in order, for the page's contents."""
+        return [
+            (anchor, unescape(strip_tags(title)).strip())
+            for anchor, title in SECTION_RE.findall(self.body_html)
+        ]
 
     @property
     def is_live(self):
