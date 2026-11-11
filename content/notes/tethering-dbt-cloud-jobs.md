@@ -3,7 +3,8 @@ title: Tethering dbt Cloud jobs: refreshing downstream projects in order
 summary: Why dbt Cloud jobs need an orchestrator, how tetherOps chains them across projects, and how it recovers when one breaks.
 site: tetherOps
 tags: dbt, Orchestration
-status: upcoming
+status: published
+published: 2026-11-10
 position: 2
 ---
 A dbt project rarely lives alone. One team builds a data mart, and other teams build on top of it: reports, forecasts, exports to partners. Each of those is often its own dbt project, with its own jobs in dbt Cloud. The data is only right if they refresh in the right order, and only after the data they read from has finished refreshing.
