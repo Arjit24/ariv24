@@ -78,6 +78,22 @@ def test_force_and_dry_run(tmp_path):
     assert "updated a-note" in import_notes(str(tmp_path), "--force")
 
 
+def test_prune_deletes_notes_whose_file_is_gone(tmp_path, settings):
+    settings.BASE_DIR = tmp_path
+    folder = tmp_path / "content" / "notes"
+    folder.mkdir(parents=True)
+    (folder / "kept.md").write_text(NOTE_FILE)
+    (folder / "renamed.md").write_text(NOTE_FILE)
+    import_notes()
+    make("Written in admin")
+    (folder / "renamed.md").unlink()
+
+    assert "deleted renamed" in import_notes("--prune")
+    assert sorted(Note.objects.values_list("slug", flat=True)) == ["kept", "written-in-admin"]
+    with pytest.raises(CommandError):
+        import_notes(str(folder), "--prune")
+
+
 def test_files_starting_with_underscore_are_skipped(tmp_path):
     (tmp_path / "_template.md").write_text(NOTE_FILE)
     import_notes(str(tmp_path))

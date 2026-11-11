@@ -67,15 +67,30 @@ class Command(BaseCommand):
         parser.add_argument("paths", nargs="*", help="Files or folders (default: content/notes)")
         parser.add_argument("--force", action="store_true", help="Re-import unchanged files.")
         parser.add_argument("--dry-run", action="store_true", help="Report without saving.")
+        parser.add_argument(
+            "--prune",
+            action="store_true",
+            help="Delete notes imported from a file that no longer exists (admin-only notes stay).",
+        )
 
     def handle(self, *args, **options):
+        if options["prune"] and options["paths"]:
+            raise CommandError("--prune only works on the whole content/notes folder.")
         files = self.collect(options["paths"] or [settings.BASE_DIR / "content" / "notes"])
         counts = {"created": 0, "updated": 0, "unchanged": 0}
         with transaction.atomic():
+            seen = set()
             for path in files:
                 result, slug = self.import_file(path, options["force"])
+                seen.add(slug)
                 counts[result] += 1
                 self.stdout.write(f"{result} {slug}")
+            if options["prune"]:
+                # Only notes that came from a file carry a source_hash.
+                gone = Note.objects.exclude(source_hash="").exclude(slug__in=seen)
+                for slug in gone.values_list("slug", flat=True):
+                    self.stdout.write(f"deleted {slug}")
+                counts["deleted"] = gone.delete()[1].get("notes.Note", 0)
             if options["dry_run"]:
                 transaction.set_rollback(True)
         summary = ", ".join(f"{n} {k}" for k, n in counts.items())

@@ -65,7 +65,7 @@ jobs:
             git pull --ff-only
             docker compose up -d --build
             docker compose exec -T web python manage.py migrate --noinput
-            docker compose exec -T web python manage.py import_notes
+            docker compose exec -T web python manage.py import_notes --prune
             docker image prune -f
           '
       - name: Health check

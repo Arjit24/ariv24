@@ -11,8 +11,9 @@ The full roadmap is in `PROJECT_PLAN.md`; update it as decisions are made.
 - Settings: `config/settings/{base,dev,prod}.py`. Secrets come from env vars only.
 - Stack: Python 3.12, Django 5.2, Postgres 16, gunicorn + WhiteNoise, Docker Compose on a shared Netcup VPS (HTTPS via the shared Caddy in `/srv/proxy`; see `docs/DEPLOY.md`).
 - Shared design tokens in `static/css/tokens.css` (light/dark), used by both sites.
-- Notes (`apps/notes`): Markdown files in `content/notes/` are the source; `manage.py import_notes`
-  loads them (it runs on every deploy) and only overwrites a note when its file changes. Status is
+- Notes (`apps/notes`): Markdown files in `content/notes/` are the source; `manage.py import_notes --prune`
+  loads them on every deploy, only overwrites a note when its file changes, and deletes notes whose
+  file was removed (notes written only in the admin are kept). Status is
   `draft`, `upcoming` (listed as Soon) or `published`. Diagrams are inline SVG using the classes in
   `apps/notes/static/notes/notes.css`; copy `content/notes/_template.md` to start one.
 
