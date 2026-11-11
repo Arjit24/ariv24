@@ -117,9 +117,10 @@ def test_bad_files_are_rejected(tmp_path, text):
         import_notes(str(tmp_path))
 
 
-def test_repository_notes_import():
+def test_repository_notes_import(settings):
     import_notes()
-    assert Note.objects.filter(status=Note.Status.UPCOMING).count() >= 5
+    files = [p for p in (settings.BASE_DIR / "content" / "notes").glob("*.md") if p.name[0] != "_"]
+    assert Note.objects.count() == len(files) >= 5
 
 
 # Model

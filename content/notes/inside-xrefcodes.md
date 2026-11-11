@@ -3,7 +3,8 @@ title: Inside XrefCodes: from official code sets to warehouse SQL
 summary: How a plain-text code search grew into value sets, patient groups and generated SQL.
 site: XrefCodes
 tags: Healthcare data, Django, SQL
-status: upcoming
+status: published
+published: 2026-11-10
 position: 1
 ---
 Healthcare analytics runs on codes. A diagnosis is an ICD-10-CM code, a lab test is a LOINC code, a drug is an RxNorm concept or an NDC, a vaccine is a CVX code. Almost every question an analytics team is asked — how many patients with diabetes had an HbA1c test last year, which encounters should count toward a quality measure, what a free-text note actually describes — starts with finding the right set of codes.
