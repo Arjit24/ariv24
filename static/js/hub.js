@@ -1,43 +1,8 @@
-// Hub pages: tile spotlight, scroll reveal and the small project demos.
+// Hub pages: the small demos of each tool on the home and projects pages.
 (function () {
+  document.documentElement.classList.add("js"); // demo styles that hide rows mid-loop apply only with scripting on
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var observe = "IntersectionObserver" in window;
-
-  document.querySelectorAll(".tile").forEach(function (t) {
-    t.addEventListener("pointermove", function (e) {
-      var r = t.getBoundingClientRect();
-      t.style.setProperty("--mx", (e.clientX - r.left) + "px");
-      t.style.setProperty("--my", (e.clientY - r.top) + "px");
-    });
-  });
-
-  // Home board: opening an app tile widens it within its row and narrows its partner. One open at a time;
-  // clicking the narrow partner or pressing Escape closes it.
-  var appTiles = document.querySelectorAll("[data-app-tile]");
-  function setOpen(tile, open) {
-    var row = tile.closest("[data-row]"), kids = Array.prototype.slice.call(row.children);
-    tile.classList.toggle("open", open);
-    tile.querySelector(".expand").setAttribute("aria-expanded", String(open));
-    tile.querySelector(".app-more").hidden = !open;
-    kids.forEach(function (k) { k.classList.toggle("squeezed", open && k !== tile); });
-    if (open) row.dataset.open = String(kids.indexOf(tile)); else delete row.dataset.open;
-  }
-  function closeAll(except) {
-    appTiles.forEach(function (t) { if (t !== except && t.classList.contains("open")) setOpen(t, false); });
-  }
-  appTiles.forEach(function (tile) {
-    function toggle() { var open = !tile.classList.contains("open"); closeAll(tile); setOpen(tile, open); }
-    tile.querySelector(".expand").addEventListener("click", function (e) { e.stopPropagation(); toggle(); });
-    tile.addEventListener("click", function (e) {
-      if (e.target.closest("a, button") || String(window.getSelection())) return;
-      if (tile.classList.contains("open")) return; // clicks inside an open tile don't close it
-      toggle();
-    });
-  });
-  document.querySelectorAll("[data-row] > .tile:not([data-app-tile])").forEach(function (t) {
-    t.addEventListener("click", function (e) { if (t.classList.contains("squeezed") && !e.target.closest("a")) closeAll(); });
-  });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeAll(); });
 
   // The tetherOps replay shows the finished night; without motion, keep its log scrolled to the end.
   document.querySelectorAll("[data-log]").forEach(function (log) { log.scrollTop = log.scrollHeight; });
@@ -45,28 +10,34 @@
   // Every demo below loops; the static markup already shows its final state.
   if (reduce) return;
 
-  // Projects fade up once as they scroll in.
-  var reveals = document.querySelectorAll(".reveal");
-  if (observe && reveals.length) {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
-    }, { rootMargin: "0px 0px -10% 0px" });
-    reveals.forEach(function (el) { io.observe(el); });
-    document.documentElement.classList.add("reveal-on");
-  }
-
   var sleep = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
-  // Returns a pause() that waits while el is off-screen.
+
+  // One "Pause demos" button per demo panel; any of them pauses or resumes every demo on the page.
+  var held = false, toggles = [];
+  function setHeld(on) {
+    held = on;
+    document.documentElement.classList.toggle("demos-paused", on);
+    toggles.forEach(function (b) { b.setAttribute("aria-pressed", String(on)); b.textContent = on ? "Play demos" : "Pause demos"; });
+  }
+  document.querySelectorAll(".tool-demo, .project-visual").forEach(function (box) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "demo-pause";
+    b.addEventListener("click", function () { setHeld(!held); });
+    box.appendChild(b); toggles.push(b);
+  });
+  setHeld(false);
+
+  // Returns a pause() that waits while el is off-screen or the demos are paused.
   function watch(el) {
     var visible = true;
     if (observe) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }).observe(el);
-    return async function () { while (!visible) await sleep(300); };
+    return async function () { while (!visible || held) await sleep(300); };
   }
 
   // XrefCodes tile: types a query, shows results, repeats.
   var q = document.getElementById("xq"), list = document.getElementById("xr");
   if (q && list) (async function () {
-    var pause = watch(list.closest(".tile"));
+    var pause = watch(list.closest(".mock"));
     var demos = [
       { q: "E11.9", rows: [["E11.9", "Type 2 diabetes mellitus without complications"], ["E11.65", "Type 2 diabetes mellitus with hyperglycemia"], ["E11.21", "Type 2 diabetes mellitus with diabetic nephropathy"]] },
       { q: "I10", rows: [["I10", "Essential (primary) hypertension"], ["I11.9", "Hypertensive heart disease without heart failure"], ["I12.9", "Hypertensive chronic kidney disease, stage 1-4 or unspecified"]] },
@@ -147,7 +118,7 @@
   document.querySelectorAll("[data-sync]").forEach(function (root) {
     var ago = root.querySelector("[data-sync-ago]"), packet = root.querySelector("[data-sync-packet]"), n = 0;
     packet.addEventListener("animationiteration", function () { n = 0; ago.textContent = "0"; });
-    setInterval(function () { n++; ago.textContent = String(n); }, 1000);
+    setInterval(function () { if (held) return; n++; ago.textContent = String(n); }, 1000);
   });
 
   // Retail project: documents post to the ledger one by one and move the stock count.

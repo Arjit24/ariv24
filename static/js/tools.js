@@ -1,6 +1,7 @@
 // Tools page: filter the list as you type, and rotate the featured tools in the rail.
 // Runs in the browser only; nothing is sent anywhere.
 (function () {
+  document.documentElement.classList.add("js"); // the rail stacks its slides until this runs
   var input = document.getElementById("app-filter");
   if (!input) return;
   var rows = document.querySelectorAll("[data-app]"), empty = document.getElementById("app-empty");

@@ -10,7 +10,10 @@ The full roadmap is in `PROJECT_PLAN.md`; update it as decisions are made.
   everything else → `config/urls_hub.py`. A new tool domain = one entry in `HOSTS`.
 - Settings: `config/settings/{base,dev,prod}.py`. Secrets come from env vars only.
 - Stack: Python 3.12, Django 5.2, Postgres 16, gunicorn + WhiteNoise, Docker Compose on a shared Netcup VPS (HTTPS via the shared Caddy in `/srv/proxy`; see `docs/DEPLOY.md`).
-- Shared design tokens in `static/css/tokens.css` (light/dark), used by both sites.
+- Design tokens: xrefcodes.com uses `static/css/tokens.css` + `base.css`; the hub (ariv24.com and notes) uses its own
+  `static/css/hub/tokens.css` + `hub/base.css` (Hallmark's Ink theme in Geist: plain black on white, a hueless dark mode,
+  hairlines, one teal that means live or open). Home is a one-screen bento (`home.html` + `css/home.css`). `base_hub.html` swaps them in through the `styles` block.
+  The hub tokens also define the older names (`--text`, `--border`, `--accent`…) so notes diagrams keep working.
 - Notes (`apps/notes`): Markdown files in `content/notes/` are the source; `manage.py import_notes --prune`
   loads them on every deploy, only overwrites a note when its file changes, and deletes notes whose
   file was removed (notes written only in the admin are kept). Status is

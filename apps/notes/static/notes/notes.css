@@ -1,32 +1,34 @@
+/* Hallmark · page: notes · theme: Console · system in hub/base.css; the older token names map onto it in hub/tokens.css */
+
 /* Notes: the article page, its prose, and the diagram conventions note bodies use. */
-.note { max-width: 720px; padding: 48px 0 64px; }
-.note-head h1 { margin: 0 0 12px; font-size: clamp(2rem, 1.4rem + 2.4vw, 2.75rem); line-height: 1.08; font-weight: 600; letter-spacing: -0.035em; }
-.note-head .eyebrow a:hover { color: var(--text); }
-.note-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 20px 0 0; font-size: 13px; color: var(--faint); }
+.note { max-width: 720px; padding: var(--space-2xl) 0; }
+.note-head { display: grid; gap: var(--space-md); }
+.note-head h1 { text-wrap: balance; max-width: 24ch; font-size: clamp(1.875rem, 1.4vw + 1.25rem, 2.5rem); line-height: 1.08; }
+.note-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs) var(--space-md); margin: var(--space-xs) 0 0; font-size: var(--text-sm); color: var(--muted); }
 .note-meta .badge:hover { color: var(--text); border-color: var(--border-strong); }
-.note-preview { margin: 0 0 24px; padding: 10px 14px; border: 1px dashed var(--accent); border-radius: var(--r-inner); font-size: 13px; color: var(--muted); }
+.note-preview { margin: 0 0 24px; padding: 12px 16px; border: 1px dashed var(--accent); border-radius: var(--r-inner); font-size: 13px; color: var(--muted); }
 .note-foot { margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--border); }
-.note-foot h2 { margin: 0; font-size: 16px; font-weight: 600; }
+.note-foot h2 { font-size: var(--text-lg); }
 .note-foot .note-list { margin-top: 12px; }
-.note-foot > p { margin: 28px 0 0; font-size: 14px; color: var(--muted); }
+.note-foot > p { display: flex; flex-wrap: wrap; gap: var(--space-sm) var(--space-lg); margin: var(--space-xl) 0 0; }
 
 /* Contents: numbered, built from the note's sections. A box under the title on narrow screens;
    a sticky sidebar that tracks the current section on wide ones. */
 .toc { list-style: none; margin: 0; padding: 0; counter-reset: toc; }
 .toc li { counter-increment: toc; }
-.toc a { display: flex; gap: 10px; padding: 5px 0; font-size: 14px; line-height: 1.4; color: var(--muted); transition: color 0.15s; }
-.toc a::before { content: counter(toc, decimal-leading-zero); flex: none; padding-top: 1px; font-family: var(--font-mono); font-size: 11.5px; color: var(--faint); }
+.toc a { display: flex; gap: 12px; padding: 4px 0; font-size: 14px; line-height: 1.4; color: var(--muted); transition: color 0.15s; }
+.toc a::before { content: counter(toc, decimal-leading-zero); flex: none; padding-top: 1px; font-family: var(--font-mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .toc a:hover, .toc a[aria-current] { color: var(--text); }
-.toc a[aria-current]::before { color: var(--accent); }
+.toc a[aria-current]::before { color: var(--color-accent); }
 .toc-top { margin-top: 28px; border: 1px solid var(--border); border-radius: var(--r-inner); background: var(--surface); }
 .toc-top summary { padding: 12px 16px; cursor: pointer; font-size: 14px; font-weight: 500; list-style-position: inside; }
 .toc-top summary span { font-weight: 400; color: var(--faint); }
 .toc-top .toc { padding: 0 16px 12px; }
 .toc-side { display: none; }
-.toc-label { margin: 0 0 10px; font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); }
+.toc-label { margin: 0 0 12px; font-size: var(--text-sm); font-weight: 500; color: var(--color-ink-2); }
 .toc-side .toc { border-left: 1px solid var(--border); }
-.toc-side .toc a { margin-left: -1px; padding: 6px 0 6px 14px; border-left: 1px solid transparent; font-size: 13.5px; }
-.toc-side .toc a[aria-current] { border-left-color: var(--accent); }
+.toc-side .toc a { margin-left: -1px; padding: 8px 0 8px 16px; border-left: 1px solid transparent; font-size: 13.5px; }
+.toc-side .toc a[aria-current] { border-left-color: var(--color-accent); }
 .toc-top-link { display: inline-block; margin-top: 16px; font-size: 13px; color: var(--faint); }
 .toc-top-link:hover { color: var(--text); }
 
@@ -35,8 +37,8 @@
 .has-toc .prose h2 { counter-increment: section; }
 .has-toc .prose h2::before {
   content: counter(section, decimal-leading-zero);
-  display: block; margin-bottom: 6px;
-  font-family: var(--font-mono); font-size: 12px; font-weight: 400; letter-spacing: 0.06em; color: var(--accent);
+  display: block; margin-bottom: 8px;
+  font-family: var(--font-mono); font-size: 13px; font-weight: 400; letter-spacing: 0; color: var(--muted);
 }
 .has-toc .prose h2:not(:first-of-type) { padding-top: 2.2em; border-top: 1px solid var(--border); }
 
@@ -54,26 +56,27 @@
 }
 
 /* Prose */
-.prose { margin-top: 40px; font-size: 16.5px; line-height: 1.72; }
+.prose { margin-top: var(--space-xl); font-size: 16px; line-height: 1.7; color: var(--color-ink-2); }
 .prose > :first-child { margin-top: 0; }
 .prose p, .prose ul, .prose ol, .prose blockquote, .prose table, .prose figure, .prose pre { margin: 0 0 1.25em; }
-.prose h2 { margin: 2.2em 0 0.6em; font-size: 1.45rem; line-height: 1.25; font-weight: 600; letter-spacing: -0.02em; scroll-margin-top: 72px; }
-.prose h3 { margin: 1.8em 0 0.5em; font-size: 1.125rem; line-height: 1.35; font-weight: 600; scroll-margin-top: 72px; }
-.prose a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
-.prose strong { font-weight: 600; }
+.prose h2 { max-width: none; margin: 2.2em 0 0.6em; font-size: 1.375rem; line-height: 1.25; font-weight: 600; letter-spacing: -0.02em; scroll-margin-top: 88px; }
+.prose h3 { max-width: none; margin: 1.8em 0 0.5em; font-size: 1.125rem; line-height: 1.35; font-weight: 600; letter-spacing: -0.015em; scroll-margin-top: 88px; }
+.prose a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; text-decoration-color: var(--color-rule-2); }
+.prose a:hover { color: var(--color-accent); text-decoration-color: currentColor; }
+.prose strong { font-weight: 500; color: var(--text); }
 .prose ul, .prose ol { padding-left: 1.3em; }
 .prose li { margin: 0.35em 0; }
 .prose li::marker { color: var(--faint); }
-.prose blockquote { padding: 2px 0 2px 18px; border-left: 2px solid var(--accent); color: var(--muted); }
+.prose blockquote { padding: 4px 0 4px 16px; border-left: 2px solid var(--color-accent); color: var(--color-ink-2); }
 .prose hr { margin: 2.5em 0; border: 0; border-top: 1px solid var(--border); }
 .prose code { padding: 0.12em 0.36em; font-size: 0.86em; background: var(--bg-2); border: 1px solid var(--border); border-radius: 6px; }
-.prose pre { padding: 16px 18px; overflow-x: auto; font-size: 13.5px; line-height: 1.6; background: var(--bg-2); border: 1px solid var(--border); border-radius: var(--r-inner); }
+.prose pre { padding: 16px; overflow-x: auto; font-size: 13.5px; line-height: 1.6; background: var(--bg-2); border: 1px solid var(--border); border-radius: var(--r-inner); }
 .prose pre code { padding: 0; font-size: inherit; background: none; border: 0; }
 .prose table { width: 100%; border-collapse: collapse; font-size: 14.5px; display: block; overflow-x: auto; }
-.prose th, .prose td { padding: 9px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
-.prose th { font-weight: 600; color: var(--text); border-bottom-color: var(--border-strong); }
+.prose th, .prose td { padding: 8px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+.prose th { font-weight: 500; color: var(--text); border-bottom-color: var(--border-strong); }
 .prose td { color: var(--muted); }
-.prose .callout { padding: 14px 18px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-inner); font-size: 15px; }
+.prose .callout { padding: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-inner); font-size: 15px; }
 .prose .callout > :last-child { margin-bottom: 0; }
 
 /* Diagrams: inline SVG inside <figure class="diagram">, drawn with these classes so they follow
@@ -81,7 +84,7 @@
    marker-end="url(#arrow)"), .edge.dash. Text: .label, .label.small, .label.muted, .label.mono. */
 .prose .diagram { margin: 2em 0; padding: 20px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-tile); }
 .prose .diagram svg { display: block; width: 100%; height: auto; margin: 0 auto; overflow: visible; }
-.prose .diagram figcaption { margin-top: 14px; font-size: 13px; line-height: 1.5; color: var(--faint); text-align: center; }
+.prose .diagram figcaption { margin-top: 16px; font-size: 13px; line-height: 1.5; color: var(--faint); text-align: center; }
 .diagram .box { fill: var(--bg-2); stroke: var(--border-strong); stroke-width: 1.2; }
 .diagram .box.accent { fill: color-mix(in srgb, var(--accent) 12%, var(--surface)); stroke: var(--accent); }
 .diagram .box.ok { fill: var(--ok-bg); stroke: var(--ok); }
@@ -111,5 +114,5 @@
 @media (max-width: 560px) {
   .note { padding-top: 32px; }
   .prose { font-size: 16px; }
-  .prose .diagram { padding: 14px; margin-left: -4px; margin-right: -4px; }
+  .prose .diagram { padding: 16px; margin-left: -4px; margin-right: -4px; }
 }
