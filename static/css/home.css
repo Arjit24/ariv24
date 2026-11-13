@@ -1,0 +1,104 @@
+/* Hallmark · page: home · shape: Bento Grid (concept D) · theme: Ink · system in hub/base.css */
+
+/* Home: one bento screen. The headline tile leads on five columns over two rows; the work, as a ruled list, sits
+   beside it; a code lookup, the stack, notes, a dark hello tile and elsewhere fill the rest. One gap, mixed spans. */
+.bento {
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap-bento);
+  padding-block: var(--space-md) var(--space-xl);
+}
+.tile {
+  display: flex; flex-direction: column; gap: var(--space-md); min-width: 0; padding: var(--space-lg);
+  background: var(--color-paper-2); color: var(--color-ink); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card);
+}
+.tile h2 { font-size: var(--text-lg); letter-spacing: -0.025em; line-height: 1.2; text-wrap: balance; }
+.tile-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-sm); }
+.more {
+  font-size: var(--text-sm); font-weight: 600; color: var(--color-ink);
+  text-decoration: underline var(--rule-hair) var(--color-rule-2); text-underline-offset: 0.3em;
+  transition: text-decoration-color var(--dur-micro) var(--ease-out);
+}
+.more:hover { text-decoration-color: var(--color-accent); }
+
+.t-profile { grid-column: 1 / 6; grid-row: 1 / 3; justify-content: space-between; padding: var(--space-xl) var(--space-xl) var(--space-lg); background: var(--color-paper); }
+.profile-mark .mark { width: 48px; height: auto; }
+.t-profile h1 { font-size: clamp(2.4rem, 2.6vw + 0.75rem, 3.25rem); line-height: 1; max-width: 14ch; }
+.t-profile .lede { max-width: 38ch; font-size: var(--text-lead); line-height: 1.45; color: var(--color-ink-2); }
+.profile-text { display: grid; gap: var(--space-md); }
+.profile-text .actions { margin-top: var(--space-xs); }
+
+.t-work { grid-column: 6 / 13; grid-row: 1 / 2; }
+.t-peek { grid-column: 6 / 9; grid-row: 2 / 3; }
+.t-stack { grid-column: 9 / 13; grid-row: 2 / 3; }
+.t-notes { grid-column: 1 / 6; grid-row: 3 / 4; }
+.t-hello { grid-column: 6 / 9; grid-row: 3 / 4; background: var(--color-ink); border-color: var(--color-ink); color: var(--color-paper); }
+.t-elsewhere { grid-column: 9 / 13; grid-row: 3 / 4; }
+
+/* The work as a ruled list: icon, name, one line, its host, its state. The name covers the row; the host links out. */
+.shelf { list-style: none; margin: 0; padding: 0; border-top: var(--rule-hair) solid var(--color-ink); }
+.shelf li {
+  position: relative; display: grid; grid-template-columns: 28px minmax(0, 13rem) minmax(0, 1fr) auto; align-items: center; gap: 0 var(--space-md);
+  padding: var(--space-sm) 0; border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+.shelf li:last-child { border-bottom: 0; }
+.shelf .icon, .shelf .app-logo { grid-row: 1 / 3; width: 28px; height: 28px; border-radius: 7px; }
+.shelf .line, .shelf .badge { grid-row: 1 / 3; }
+.shelf h3 { grid-column: 2; grid-row: 1; }
+.shelf .host { grid-column: 2; grid-row: 2; justify-self: start; }
+.shelf h3 { font-size: var(--text-md); font-weight: 600; letter-spacing: -0.015em; max-width: none; }
+.shelf h3 a { transition: color var(--dur-micro) var(--ease-out); }
+.shelf h3 a:focus-visible { outline: none; }
+.shelf li:has(.cover:focus-visible) { outline: 2px solid var(--color-focus); outline-offset: 2px; border-radius: var(--radius-pill); }
+.shelf li:hover h3 a { color: var(--color-accent); }
+.shelf .line { font-size: var(--text-sm); color: var(--color-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.shelf .host {
+  position: relative; z-index: var(--z-raised); font-family: var(--font-outlier); font-size: var(--text-xs); color: var(--color-muted);
+  text-decoration: underline var(--rule-hair) transparent; text-underline-offset: 0.3em; white-space: nowrap;
+  transition: color var(--dur-micro) var(--ease-out), text-decoration-color var(--dur-micro) var(--ease-out);
+}
+.shelf .host:hover { color: var(--color-ink); text-decoration-color: var(--color-accent); }
+
+/* One peek: a single code lookup from XrefCodes */
+.lookup { display: grid; gap: var(--space-xs); margin-top: auto; }
+.lookup .q { display: flex; align-items: center; gap: var(--space-xs); height: 40px; padding: 0 var(--space-sm); background: var(--color-paper); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-pill); font-size: var(--text-sm); }
+.lookup .q small { margin-left: auto; font-size: var(--text-xs); color: var(--color-muted); }
+.lookup abbr { text-decoration: none; }
+.lookup .hit { display: grid; gap: var(--space-3xs); padding: var(--space-sm); background: var(--color-paper); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-pill); }
+.lookup .hit code { font-size: var(--text-sm); font-weight: 500; }
+.lookup .hit span { font-size: var(--text-sm); color: var(--color-ink-2); }
+
+/* Stack: each tool's mark beside its name, three across, in the text colour */
+.stack { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-sm) var(--space-md); margin-top: auto; }
+.stack-item { display: flex; align-items: center; gap: var(--space-xs); min-width: 0; font-size: var(--text-sm); font-weight: 500; color: var(--color-ink-2); }
+.stack-item svg { width: 20px; height: 20px; flex: none; color: var(--color-ink); }
+.stack-item span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Notes and elsewhere: short ruled rows */
+.rows { list-style: none; margin: 0; padding: 0; }
+.rows li + li { border-top: var(--rule-hair) solid var(--color-rule); }
+.rows a { display: grid; gap: var(--space-3xs); padding: var(--space-xs) 0; }
+.rows small { font-size: var(--text-xs); color: var(--color-muted); }
+.rows b { font-weight: 600; letter-spacing: -0.015em; transition: color var(--dur-micro) var(--ease-out); }
+.rows a:hover b { color: var(--color-accent); }
+
+/* Say hello: the one ink tile */
+.t-hello h2 { font-size: var(--text-2xl); letter-spacing: -0.035em; }
+.t-hello p { color: color-mix(in oklab, var(--color-paper) 72%, var(--color-ink)); }
+.t-hello .actions { margin-top: auto; }
+.t-hello .btn { background: var(--color-paper); border-color: var(--color-paper); color: var(--color-ink); }
+.t-hello .btn:hover { background: var(--color-paper-3); }
+.t-hello .mail { font-weight: 600; text-decoration: underline var(--rule-hair) currentColor; text-underline-offset: 0.3em; overflow-wrap: anywhere; }
+
+/* Under 72rem: the headline and the work across, the rest two by two; under 40rem: one column */
+@media (max-width: 72rem) {
+  .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bento > .tile { grid-column: auto; grid-row: auto; }
+  .t-profile, .t-work { grid-column: 1 / -1 !important; }
+  .t-profile { gap: var(--space-xl); }
+}
+@media (max-width: 40rem) {
+  .bento { grid-template-columns: minmax(0, 1fr); }
+  .t-profile { padding: var(--space-lg); }
+  .shelf li { grid-template-columns: 28px minmax(0, 1fr) auto; row-gap: var(--space-3xs); }
+  .shelf .line { grid-column: 2 / -1; grid-row: 3; white-space: normal; }
+  .shelf .badge { grid-column: 3; grid-row: 1; }
+}

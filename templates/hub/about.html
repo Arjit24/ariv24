@@ -1,9 +1,11 @@
 {% extends "hub/base_hub.html" %}
 {% block title %}About · Ariv24{% endblock %}
 {% block content %}
-<section class="page">
-  <h1>About</h1>
-  {# TODO(Phase 3): short bio. #}
-  <p class="lead">{% if site_owner.name %}I’m {{ site_owner.name }}. {% endif %}Ariv24 is where I publish data tools, notes and project write-ups. A full bio is coming soon.</p>
+<section class="page about">
+  <header class="page-head">
+    <h1>About</h1>
+    {# TODO(Phase 3): short bio. #}
+    <p class="lead">{% if site_owner.name %}I’m {{ site_owner.name }}. {% endif %}Ariv24 is where I publish data tools, notes and project write-ups. A full bio is coming soon.</p>
+  </header>
 </section>
 {% endblock %}

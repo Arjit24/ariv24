@@ -1,0 +1,96 @@
+/* Hub design tokens (ariv24.com and its notes): Hallmark's Ink theme, set in the brand's own Geist.
+   Paper is the light colourway, night the dark one; the theme toggle and the OS choose between them.
+   Plain black does the work; one blue, taken from the mark, marks focus, hover and what is open. xrefcodes.com keeps static/css/tokens.css. */
+
+@font-face {
+  font-family: "Geist";
+  src: url("../../fonts/Geist-Variable.woff2") format("woff2");
+  font-weight: 100 900; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Geist Mono";
+  src: url("../../fonts/GeistMono-Variable.woff2") format("woff2");
+  font-weight: 100 900; font-style: normal; font-display: swap;
+}
+
+:root {
+  /* Scale, shared by both colourways */
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
+  --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.75rem); --text-display: clamp(2.5rem, 4.4vw + 1rem, 5rem);
+  --text-section: clamp(2rem, 2.5vw + 1rem, 3.25rem); --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem); --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.3125rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --container: 1360px; --gutter: 40px; --gap-columns: 32px; --gap-bento: 12px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+  --font-display: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; --font-body: var(--font-display);
+  --font-outlier: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --radius-card: 12px; --radius-pill: 10px; --radius-chip: 999px; --rule-hair: 1px;
+  --shadow-card: none;
+  --tracking-display: -0.045em; --display-weight: 600;
+
+  /* Highlight colour: one of Geist's eight named scales, chosen in the header (static/js/accent.js) and kept per visitor.
+     Each sets a hue, a chroma and a lightness for each colourway; blue is the default. */
+  --accent-h: 258; --accent-c: 0.2; --accent-l: 54%; --accent-l-dark: 72%;
+  --swatch-gray: oklch(40% 0 0); --swatch-blue: oklch(58% 0.2 258); --swatch-red: oklch(60% 0.21 25); --swatch-amber: oklch(78% 0.16 75);
+  --swatch-green: oklch(62% 0.17 150); --swatch-teal: oklch(64% 0.12 190); --swatch-purple: oklch(56% 0.2 305); --swatch-pink: oklch(62% 0.2 350);
+
+  /* Paper, the light colourway (Ink) */
+  color-scheme: light;
+  --color-paper: oklch(99.5% 0.003 100); --color-paper-2: oklch(97% 0.004 100); --color-paper-3: oklch(94% 0.006 100);
+  --color-ink: oklch(16% 0 0); --color-ink-2: oklch(28% 0 0); --color-muted: oklch(44% 0 0);
+  --color-rule: oklch(89% 0.004 100); --color-rule-2: oklch(80% 0.004 100);
+  --color-accent: oklch(var(--accent-l) var(--accent-c) var(--accent-h)); --color-accent-ink: oklch(99.5% 0.003 100);
+  --color-accent-soft: oklch(95% calc(var(--accent-c) * 0.18) var(--accent-h)); --color-accent-soft-ink: oklch(36% var(--accent-c) var(--accent-h)); --color-focus: var(--color-accent);
+  --color-cool: var(--color-ink-2); --color-cool-soft: var(--color-paper-3);
+  --color-ok: var(--color-ink); --color-ok-soft: var(--color-paper-3); /* success stays neutral, so a red or green highlight never reads as a status */
+  --color-bad: oklch(52% 0.18 25); --color-bad-soft: oklch(94.5% 0.03 25);
+  /* Pipeline status in the tetherOps demos, fixed whatever the highlight: green success, amber running, red failure */
+  --color-status-ok: oklch(55% 0.15 150); --color-status-run: oklch(68% 0.15 72); --color-status-bad: var(--color-bad); --color-status-bad-soft: var(--color-bad-soft);
+  --color-brand-a: oklch(56% 0.21 258); --color-brand-b: oklch(53% 0.17 305);
+}
+
+/* Night, the dark colourway: the paper turned down to a hueless near-black */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --color-paper: oklch(13% 0 0); --color-paper-2: oklch(16.5% 0 0); --color-paper-3: oklch(20% 0 0);
+    --color-ink: oklch(96% 0 0); --color-ink-2: oklch(84% 0 0); --color-muted: oklch(67% 0 0);
+    --color-rule: oklch(27% 0 0); --color-rule-2: oklch(36% 0 0);
+    --color-accent: oklch(var(--accent-l-dark) var(--accent-c) var(--accent-h)); --color-accent-ink: oklch(15% 0 0); --color-accent-soft: oklch(28% calc(var(--accent-c) * 0.4) var(--accent-h)); --color-accent-soft-ink: oklch(88% calc(var(--accent-c) * 0.4) var(--accent-h)); --color-focus: var(--color-accent);
+    --color-bad: oklch(70% 0.17 25); --color-bad-soft: oklch(26% 0.05 25); --color-status-ok: oklch(74% 0.16 150); --color-status-run: oklch(80% 0.15 78);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-paper: oklch(13% 0 0); --color-paper-2: oklch(16.5% 0 0); --color-paper-3: oklch(20% 0 0);
+  --color-ink: oklch(96% 0 0); --color-ink-2: oklch(84% 0 0); --color-muted: oklch(67% 0 0);
+  --color-rule: oklch(27% 0 0); --color-rule-2: oklch(36% 0 0);
+  --color-accent: oklch(var(--accent-l-dark) var(--accent-c) var(--accent-h)); --color-accent-ink: oklch(15% 0 0); --color-accent-soft: oklch(28% calc(var(--accent-c) * 0.4) var(--accent-h)); --color-accent-soft-ink: oklch(88% calc(var(--accent-c) * 0.4) var(--accent-h)); --color-focus: var(--color-accent);
+  --color-bad: oklch(70% 0.17 25); --color-bad-soft: oklch(26% 0.05 25); --color-status-ok: oklch(74% 0.16 150); --color-status-run: oklch(80% 0.15 78);
+}
+
+/* The eight highlight colours. Gray is pure mono: the highlight is the ink itself. */
+:root[data-accent="blue"] { --accent-h: 258; --accent-c: 0.2; --accent-l: 54%; --accent-l-dark: 72%; }
+:root[data-accent="red"] { --accent-h: 25; --accent-c: 0.2; --accent-l: 55%; --accent-l-dark: 70%; }
+:root[data-accent="amber"] { --accent-h: 70; --accent-c: 0.16; --accent-l: 62%; --accent-l-dark: 80%; }
+:root[data-accent="green"] { --accent-h: 150; --accent-c: 0.16; --accent-l: 54%; --accent-l-dark: 74%; }
+:root[data-accent="teal"] { --accent-h: 190; --accent-c: 0.12; --accent-l: 54%; --accent-l-dark: 76%; }
+:root[data-accent="purple"] { --accent-h: 305; --accent-c: 0.19; --accent-l: 54%; --accent-l-dark: 72%; }
+:root[data-accent="pink"] { --accent-h: 350; --accent-c: 0.19; --accent-l: 57%; --accent-l-dark: 74%; }
+:root[data-accent="gray"] {
+  --color-accent: var(--color-ink); --color-focus: var(--color-ink); --color-accent-ink: var(--color-paper);
+  --color-accent-soft: var(--color-paper-3); --color-accent-soft-ink: var(--color-ink);
+}
+
+/* The older token names, read by the notes stylesheet, its diagrams and the shared app icons. */
+:root {
+  --bg: var(--color-paper); --bg-2: var(--color-paper-3); --surface: var(--color-paper-2);
+  --border: var(--color-rule); --border-strong: var(--color-rule-2);
+  --text: var(--color-ink); --muted: var(--color-muted); --faint: var(--color-muted);
+  --accent: var(--color-cool); --run-bg: var(--color-cool-soft);
+  --ok: var(--color-ok); --ok-bg: var(--color-ok-soft);
+  --warn: var(--color-accent); --danger: var(--color-bad);
+  --font-sans: var(--font-body); --font-mono: var(--font-outlier);
+  --r-tile: var(--radius-card); --r-inner: var(--radius-pill); --r-pill: var(--radius-chip);
+}

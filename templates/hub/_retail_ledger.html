@@ -1,0 +1,13 @@
+{% comment %}Retail Manager: a stock ledger that documents move. The markup is the finished state; hub.js posts the rows one by one.{% endcomment %}
+<div class="ledger" id="rledger" style="--v:.6" aria-hidden="true">
+  <div class="ledger-head">
+    <div><b>Desk lamp</b><span>Main store</span></div>
+    <div class="ledger-qty"><b id="rqty">24</b><span>in stock</span></div>
+  </div>
+  <div class="meter"><i></i></div>
+  <ul class="ledger-rows">
+    <li class="show" data-qty="0"><code>Q-1042</code><span>Quotation sent</span><em>±0</em></li>
+    <li class="show" data-qty="24"><code>PO-118</code><span>Purchase order received</span><em class="in">+24</em></li>
+    <li class="show" data-qty="-3"><code>SI-2051</code><span>Sales invoice, stock checked</span><em class="out">−3</em></li>
+  </ul>
+</div>

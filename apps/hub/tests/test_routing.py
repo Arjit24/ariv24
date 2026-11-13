@@ -51,9 +51,11 @@ def test_home_links_to_projects_page(client):
     assert 'href="https://ae24.online"' in content
     assert 'href="https://tetherops.ariv24.com"' in content
     assert "img/xrefcodes-logo.svg" in content
-    assert "data-replay" in content
     assert 'href="https://hybrid.tetherops.ariv24.com"' in content
-    assert "data-sync" in content
+    # Home is a peek: each tool links to its write-up, and the live demos live on the projects page.
+    for anchor in ["xrefcodes", "tetherops", "hybrid", "retail"]:
+        assert f'href="/projects/#{anchor}"' in content
+    assert "data-replay" not in content
 
 
 @pytest.mark.parametrize(

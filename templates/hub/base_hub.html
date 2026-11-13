@@ -1,8 +1,35 @@
 {% extends "base.html" %}
+{% load static %}
+{% block styles %}
+  <link rel="stylesheet" href="{% static 'css/hub/tokens.css' %}">
+  <link rel="stylesheet" href="{% static 'css/hub/base.css' %}">
+{% endblock %}
 {% block nav %}
   {% url 'hub:projects' as projects_url %}{% url 'hub:tools' as tools_url %}{% url 'notes:list' as notes_url %}{% url 'hub:about' as about_url %}
   <a href="{{ projects_url }}" class="keep"{% if request.path == projects_url %} aria-current="page"{% endif %}>Projects</a>
   <a href="{{ tools_url }}" class="keep"{% if request.path == tools_url %} aria-current="page"{% endif %}>Tools</a>
   <a href="{{ notes_url }}"{% if request.path|slice:":7" == notes_url %} aria-current="{% if request.path == notes_url %}page{% else %}true{% endif %}"{% endif %}>Notes</a>
   <a href="{{ about_url }}"{% if request.path == about_url %} aria-current="page"{% endif %}>About</a>
+  <div class="accent-picker" data-accent-picker hidden>
+    <button class="icon-btn" type="button" data-accent-toggle aria-expanded="false" aria-controls="accent-menu" aria-label="Highlight colour"><i class="swatch-now"></i></button>
+    <div class="accent-menu" id="accent-menu" role="group" aria-label="Highlight colour" hidden><button type="button" data-accent-value="gray" aria-pressed="false" aria-label="Gray"><i></i></button><button type="button" data-accent-value="blue" aria-pressed="false" aria-label="Blue"><i></i></button><button type="button" data-accent-value="red" aria-pressed="false" aria-label="Red"><i></i></button><button type="button" data-accent-value="amber" aria-pressed="false" aria-label="Amber"><i></i></button><button type="button" data-accent-value="green" aria-pressed="false" aria-label="Green"><i></i></button><button type="button" data-accent-value="teal" aria-pressed="false" aria-label="Teal"><i></i></button><button type="button" data-accent-value="purple" aria-pressed="false" aria-label="Purple"><i></i></button><button type="button" data-accent-value="pink" aria-pressed="false" aria-label="Pink"><i></i></button></div>
+  </div>
+{% endblock %}
+{% block chrome_scripts %}<script src="{% static 'js/accent.js' %}" defer></script>{% endblock %}
+{% block footer %}
+  <div class="colophon">
+    <a class="brand" href="/" aria-label="Ariv24 home">{% include "_brand_mark.html" %}ariv24</a>
+    <p>Data tools, notes and write-ups{% if site_owner.name %} by {{ site_owner.name }}{% endif %}. Built with Django, hosted on my own server.</p>
+  </div>
+  <ul class="foot-links" aria-label="Site">
+    <li><a href="{% url 'hub:projects' %}">Projects</a></li>
+    <li><a href="{% url 'hub:tools' %}">Tools</a></li>
+    <li><a href="{% url 'notes:list' %}">Notes</a></li>
+    <li><a href="{% url 'hub:about' %}">About</a></li>
+    <li><a href="{% url 'hub:contact' %}">Contact</a></li>
+    <li><a href="{% url 'notes:feed' %}">RSS feed</a></li>
+    {% if site_owner.github %}<li><a href="{{ site_owner.github }}" rel="me noopener">GitHub</a></li>{% endif %}
+    {% if site_owner.linkedin %}<li><a href="{{ site_owner.linkedin }}" rel="me noopener">LinkedIn</a></li>{% endif %}
+  </ul>
+  <p class="legal">&copy; {% now "Y" %} Ariv24</p>
 {% endblock %}

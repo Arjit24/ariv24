@@ -7,23 +7,22 @@
 {% block content %}
 {% with arrow='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>' %}
 <section class="apps-page" aria-labelledby="apps-title">
-  <header class="apps-head">
+  <header class="page-head">
     <h1 id="apps-title">Tools</h1>
     <p class="lead">Tools I’ve built for healthcare data and day-to-day business work.</p>
   </header>
 
-  <div class="board">
+  <div class="board panels">
     <div class="board-main">
+      <div class="board-title">
+        <h2>All tools</h2>
+        <span>4 tools</span>
+      </div>
       <label class="filter" for="app-filter" hidden>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <span class="sr-only">Filter tools</span>
         <input id="app-filter" type="search" placeholder="Filter tools" autocomplete="off">
       </label>
-
-      <div class="board-title">
-        <h2>All tools</h2>
-        <span>4 tools</span>
-      </div>
 
       <ul class="app-list">
         <li class="app-row" data-app>
@@ -32,12 +31,13 @@
             <h3><a class="cover" href="https://xrefcodes.com">XrefCodes</a></h3>
             <p>Search healthcare codes, build value sets and cohorts, and generate the SQL for your warehouse.</p>
             <ul class="meta">
-              <li class="badge build"><span class="dot"></span>Beta</li>
+              <li class="badge build">Beta</li>
               <li class="tag">Healthcare data</li>
               <li class="tag">Web app</li>
             </ul>
           </div>
-          <span class="row-tile" aria-hidden="true">{{ arrow|safe }}<small>Visit</small></span>
+          <code class="host">xrefcodes.com</code>
+          <span class="row-tile" aria-hidden="true">{{ arrow|safe }}</span>
         </li>
         <li class="app-row" data-app>
           {% include "hub/_tetherops_icon.html" with size=44 %}
@@ -45,12 +45,13 @@
             <h3><a class="cover" href="https://tetherops.ariv24.com">tetherOps</a></h3>
             <p>Chain dbt Cloud jobs into scheduled pipelines, and re-run only what failed.</p>
             <ul class="meta">
-              <li class="badge live"><span class="dot"></span>Live · invite only</li>
+              <li class="badge live">Live, invite only</li>
               <li class="tag">Data pipelines</li>
               <li class="tag">dbt Cloud</li>
             </ul>
           </div>
-          <span class="row-tile" aria-hidden="true">{{ arrow|safe }}<small>Visit</small></span>
+          <code class="host">tetherops.ariv24.com</code>
+          <span class="row-tile" aria-hidden="true">{{ arrow|safe }}</span>
         </li>
         <li class="app-row" data-app>
           {% include "hub/_tetherops_icon.html" with size=44 hybrid=True %}
@@ -58,12 +59,13 @@
             <h3><a class="cover" href="https://hybrid.tetherops.ariv24.com">tetherOps Hybrid</a></h3>
             <p>The same orchestrator as an app on your own machine, which keeps your dbt Cloud key. Your team follows every run on the website.</p>
             <ul class="meta">
-              <li class="badge build"><span class="dot"></span>Beta</li>
+              <li class="badge build">Beta</li>
               <li class="tag">Data pipelines</li>
               <li class="tag">Desktop app + web</li>
             </ul>
           </div>
-          <span class="row-tile" aria-hidden="true">{{ arrow|safe }}<small>Visit</small></span>
+          <code class="host">hybrid.tetherops.ariv24.com</code>
+          <span class="row-tile" aria-hidden="true">{{ arrow|safe }}</span>
         </li>
         <li class="app-row" data-app>
           {% include "hub/_retail_icon.html" with size=44 %}
@@ -71,12 +73,13 @@
             <h3><a class="cover" href="https://ae24.online">Retail Manager</a></h3>
             <p>Quotations, purchase orders, invoices and stock across locations, for small businesses.</p>
             <ul class="meta">
-              <li class="badge live"><span class="dot"></span>Live</li>
+              <li class="badge live">Live</li>
               <li class="tag">Business ops</li>
               <li class="tag">Multi-tenant</li>
             </ul>
           </div>
-          <span class="row-tile" aria-hidden="true">{{ arrow|safe }}<small>Visit</small></span>
+          <code class="host">ae24.online</code>
+          <span class="row-tile" aria-hidden="true">{{ arrow|safe }}</span>
         </li>
       </ul>
       <p class="app-empty" id="app-empty" hidden>No tools match that filter.</p>
@@ -87,7 +90,7 @@
           <h3><a class="cover" href="{% url 'hub:contact' %}">Got a workflow that needs a tool?</a></h3>
           <p>Tell me about it.</p>
         </div>
-        <span class="row-tile" aria-hidden="true">{{ arrow|safe }}<small>Contact</small></span>
+        <span class="row-tile" aria-hidden="true">{{ arrow|safe }}</span>
       </div>
     </div>
 
@@ -95,49 +98,25 @@
       <section class="promo" aria-roledescription="carousel" aria-label="Featured tools" data-carousel>
         <div class="slides">
           <div class="slide on" role="group" aria-roledescription="slide" aria-label="1 of 4">
-            <div class="promo-art" aria-hidden="true">
-              <div class="promo-window">
-                {% include "hub/_xref_icon.html" with size=28 %}
-                <div class="promo-lines"><i></i><i></i></div>
-                <code>E11.9</code>
-              </div>
-            </div>
+            <div class="promo-art" aria-hidden="true">{% include "hub/_xref_icon.html" with size=28 %}<code>E11.9</code></div>
             <h2>Try XrefCodes</h2>
             <p>Search healthcare codes, build value sets and cohorts, and generate the SQL for your own warehouse.</p>
             <a class="btn" href="https://xrefcodes.com">Visit xrefcodes.com</a>
           </div>
           <div class="slide" role="group" aria-roledescription="slide" aria-label="2 of 4">
-            <div class="promo-art" aria-hidden="true">
-              <div class="promo-window">
-                {% include "hub/_tetherops_icon.html" with size=28 %}
-                <div class="promo-lines"><i></i><i></i></div>
-                <code class="ok">1 retry</code>
-              </div>
-            </div>
+            <div class="promo-art" aria-hidden="true">{% include "hub/_tetherops_icon.html" with size=28 %}<code class="ok">1 retry</code></div>
             <h2>Try tetherOps</h2>
             <p>Chain dbt Cloud jobs into scheduled pipelines, and re-run only what failed. Access is by invitation.</p>
             <a class="btn" href="https://tetherops.ariv24.com">Request a demo</a>
           </div>
           <div class="slide" role="group" aria-roledescription="slide" aria-label="3 of 4">
-            <div class="promo-art" aria-hidden="true">
-              <div class="promo-window">
-                {% include "hub/_tetherops_icon.html" with size=28 hybrid=True %}
-                <div class="promo-lines"><i></i><i></i></div>
-                <code>synced</code>
-              </div>
-            </div>
+            <div class="promo-art" aria-hidden="true">{% include "hub/_tetherops_icon.html" with size=28 hybrid=True %}<code>synced</code></div>
             <h2>Try tetherOps Hybrid</h2>
             <p>Run your pipelines from an app on your own machine, and follow every run with your team online.</p>
             <a class="btn" href="https://hybrid.tetherops.ariv24.com">Visit Hybrid</a>
           </div>
           <div class="slide" role="group" aria-roledescription="slide" aria-label="4 of 4">
-            <div class="promo-art" aria-hidden="true">
-              <div class="promo-window">
-                {% include "hub/_retail_icon.html" with size=28 %}
-                <div class="promo-lines"><i></i><i></i></div>
-                <code class="ok">+24</code>
-              </div>
-            </div>
+            <div class="promo-art" aria-hidden="true">{% include "hub/_retail_icon.html" with size=28 %}<code class="ok">+24</code></div>
             <h2>Try Retail Manager</h2>
             <p>Quotations, purchase orders, invoices and stock across locations, for small businesses.</p>
             <a class="btn" href="https://ae24.online">Visit ae24.online</a>
@@ -152,7 +131,7 @@
       </section>
 
       <section class="rail-block" aria-labelledby="privacy-title">
-        <p class="eyebrow" id="privacy-title">Privacy</p>
+        <h2 id="privacy-title">Privacy</h2>
         <dl class="rail-privacy">
           <div><dt>XrefCodes</dt><dd>Never holds patient data. Schemas are uploaded as names and types only.</dd></div>
           <div><dt>tetherOps</dt><dd>Stores run metadata, never warehouse data.</dd></div>
@@ -162,7 +141,7 @@
       </section>
 
       <section class="rail-block" aria-labelledby="elsewhere-title">
-        <p class="eyebrow" id="elsewhere-title">Elsewhere</p>
+        <h2 id="elsewhere-title">Elsewhere</h2>
         <ul class="rail-links">
           <li><a href="{% url 'hub:about' %}"><span><b>About</b><small>Who builds these</small></span>{{ arrow|safe }}</a></li>
           <li><a href="{% url 'hub:contact' %}"><span><b>Contact</b><small>Questions, ideas, work</small></span>{{ arrow|safe }}</a></li>

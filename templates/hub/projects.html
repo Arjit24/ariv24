@@ -5,21 +5,19 @@
 {% block head %}<link rel="stylesheet" href="{% static 'css/hub.css' %}">{% endblock %}
 
 {% block content %}
-<section class="projects projects-page" id="projects" aria-labelledby="projects-title">
-  <header class="section-head reveal">
-    <p class="eyebrow">Projects</p>
+{% with lock='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>' %}
+<section class="projects" id="projects" aria-labelledby="projects-title">
+  <header class="page-head">
     <h1 id="projects-title">What I’m building</h1>
-    <p>Working apps, each built end to end, from the data model to the screens people use.</p>
+    <p class="lead">Working apps, each built end to end, from the data model to the screens people use.</p>
   </header>
 
-  <article class="project reveal" id="xrefcodes" aria-labelledby="xref-title">
+  <article class="project panels r-6-6" id="xrefcodes" aria-labelledby="xref-title">
     <div class="project-copy">
       <div class="app-id">
         <img class="app-logo" src="{% static 'img/xrefcodes-logo.svg' %}" alt="" width="48" height="48">
-        <div>
-          <h3 id="xref-title">XrefCodes</h3>
-          <span class="badge build"><span class="dot"></span>Beta</span>
-        </div>
+        <h2 id="xref-title">XrefCodes</h2>
+        <span class="badge build">Beta</span>
       </div>
       <p class="project-lede">Turns official healthcare code sets into value sets, cohorts and quality measures, then writes the SQL to find those patients in your own data warehouse.</p>
       <ul class="features">
@@ -28,36 +26,33 @@
         <li><strong>Describe a cohort in plain rules.</strong> Patients or encounters that have, or don’t have, codes from your lists, with age ranges and measure-style numerators.</li>
         <li><strong>Generate the SQL.</strong> Map your warehouse schema once, then export a dbt project or plain SQL in seven dialects.</li>
       </ul>
-      <p class="note">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
-        Never holds patient data or connects to your database. Schemas are uploaded as names and types only.
-      </p>
-      <div class="chips"><span class="tech">Python</span><span class="tech">Django</span><span class="tech">PostgreSQL</span><span class="tech">dbt</span><span class="tech">REST API</span></div>
-      <div class="actions"><a class="btn primary" href="https://xrefcodes.com">Visit xrefcodes.com</a></div>
+      <p class="note">{{ lock|safe }}Never holds patient data or connects to your database. Schemas are uploaded as names and types only.</p>
+      <p class="built">Built with Python, Django, PostgreSQL, dbt and a REST API.</p>
+      <div class="actions"><a class="btn" href="https://xrefcodes.com">Visit xrefcodes.com</a></div>
     </div>
     <div class="project-visual" aria-hidden="true">
-      <p class="visual-label">How it works</p>
-      <ol class="flow" id="xflow">
-        <li class="done"><span class="step-dot"></span><div><b>Find codes</b><span><code>E11.9</code> <code>E11.65</code> <code>E11.21</code></span></div></li>
-        <li class="done"><span class="step-dot"></span><div><b>Save a value set</b><span>Type 2 diabetes · 3 codes</span></div></li>
-        <li class="done"><span class="step-dot"></span><div><b>Build a cohort</b><span>Has type 2 diabetes · age 18–75</span></div></li>
-        <li class="done"><span class="step-dot"></span><div><b>Generate SQL</b><span>dbt project or plain SQL · 7 dialects</span></div></li>
-      </ol>
-      <pre class="sql on" id="xsql"><code><span class="k">select distinct</span> d.patient_id
+      <div class="panel-bar"><b>How it works</b><span>Type 2 diabetes</span></div>
+      <div class="visual-body">
+        <ol class="flow" id="xflow">
+          <li class="done"><span class="step-dot"></span><div><b>Find codes</b><span><code>E11.9</code> <code>E11.65</code> <code>E11.21</code></span></div></li>
+          <li class="done"><span class="step-dot"></span><div><b>Save a value set</b><span>Type 2 diabetes, 3 codes</span></div></li>
+          <li class="done"><span class="step-dot"></span><div><b>Build a cohort</b><span>Has type 2 diabetes, age 18 to 75</span></div></li>
+          <li class="done"><span class="step-dot"></span><div><b>Generate SQL</b><span>dbt project or plain SQL, 7 dialects</span></div></li>
+        </ol>
+        <pre class="sql on" id="xsql"><code><span class="k">select distinct</span> d.patient_id
 <span class="k">from</span> diagnoses d
 <span class="k">join</span> value_set_codes v <span class="k">on</span> v.code = d.code
 <span class="k">where</span> v.value_set = <span class="s">'type_2_diabetes'</span></code></pre>
+      </div>
     </div>
   </article>
 
-  <article class="project flip reveal" id="tetherops" aria-labelledby="tetherops-title">
+  <article class="project panels r-5-7" id="tetherops" aria-labelledby="tetherops-title">
     <div class="project-copy">
       <div class="app-id">
         {% include "hub/_tetherops_icon.html" with size=48 %}
-        <div>
-          <h3 id="tetherops-title">tetherOps</h3>
-          <span class="badge live"><span class="dot"></span>Live · invite only</span>
-        </div>
+        <h2 id="tetherops-title">tetherOps</h2>
+        <span class="badge live">Live, invite only</span>
       </div>
       <p class="project-lede">An orchestrator for dbt Cloud jobs: it chains them into multi-stage pipelines, runs them on schedule or when their parents finish, and when a model breaks, re-runs only what failed.</p>
       <ul class="features">
@@ -66,26 +61,21 @@
         <li><strong>Smart Retry.</strong> Re-runs the failed models and their children with <code>dbt build --select</code>, then resumes the pipeline.</li>
         <li><strong>Ready for live pipelines.</strong> Alerts, SLAs, auto retry, run insights, an opt-in AI failure explainer, YAML pipelines as code, SSO and an audit log.</li>
       </ul>
-      <p class="note">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
-        Talks only to the dbt Cloud API and stores run metadata, never warehouse data. The API token is never written to disk.
-      </p>
-      <div class="chips"><span class="tech">Python</span><span class="tech">FastAPI</span><span class="tech">SQLModel</span><span class="tech">SQLite</span><span class="tech">dbt Cloud API</span></div>
-      <div class="actions"><a class="btn primary" href="https://tetherops.ariv24.com">Visit tetherops.ariv24.com</a></div>
+      <p class="note">{{ lock|safe }}Talks only to the dbt Cloud API and stores run metadata, never warehouse data. The API token is never written to disk.</p>
+      <p class="built">Built with Python, FastAPI, SQLModel, SQLite and the dbt Cloud API.</p>
+      <div class="actions"><a class="btn" href="https://tetherops.ariv24.com">Visit tetherops.ariv24.com</a></div>
     </div>
     <div class="project-visual">
       {% include "hub/_tether_replay.html" with bar=True %}
     </div>
   </article>
 
-  <article class="project reveal" id="hybrid" aria-labelledby="hybrid-title">
+  <article class="project panels r-6-6" id="hybrid" aria-labelledby="hybrid-title">
     <div class="project-copy">
       <div class="app-id">
         {% include "hub/_tetherops_icon.html" with size=48 hybrid=True %}
-        <div>
-          <h3 id="hybrid-title">tetherOps Hybrid</h3>
-          <span class="badge build"><span class="dot"></span>Beta</span>
-        </div>
+        <h2 id="hybrid-title">tetherOps Hybrid</h2>
+        <span class="badge build">Beta</span>
       </div>
       <p class="project-lede">tetherOps in two parts: an app on your own computer or server runs the pipelines and keeps your dbt Cloud key, and a website where your whole team follows every run.</p>
       <ul class="features">
@@ -94,27 +84,22 @@
         <li><strong>Pause and retry from the website.</strong> Operators can pause a schedule or retry a failed run; the app picks it up within seconds.</li>
         <li><strong>Keeps running on its own.</strong> Schedules never depend on the website. Workspaces, roles and sign-in live there; install is one line per workspace.</li>
       </ul>
-      <p class="note">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
-        Your dbt Cloud token, logs and warehouse data never leave your machine.
-      </p>
-      <div class="chips"><span class="tech">Python</span><span class="tech">FastAPI</span><span class="tech">SQLModel</span><span class="tech">PostgreSQL</span><span class="tech">uv</span></div>
-      <div class="actions"><a class="btn primary" href="https://hybrid.tetherops.ariv24.com">Visit hybrid.tetherops.ariv24.com</a></div>
+      <p class="note">{{ lock|safe }}Your dbt Cloud token, logs and warehouse data never leave your machine.</p>
+      <p class="built">Built with Python, FastAPI, SQLModel, PostgreSQL and uv.</p>
+      <div class="actions"><a class="btn" href="https://hybrid.tetherops.ariv24.com">Visit Hybrid</a></div>
     </div>
     <div class="project-visual">
-      <p class="visual-label">How Hybrid syncs</p>
-      {% include "hub/_hybrid_sync.html" with full=True %}
+      <div class="panel-bar"><b>How Hybrid syncs</b><span>every 30 s</span></div>
+      <div class="visual-body">{% include "hub/_hybrid_sync.html" with full=True %}</div>
     </div>
   </article>
 
-  <article class="project flip reveal" id="retail" aria-labelledby="retail-title">
+  <article class="project panels r-5-7" id="retail" aria-labelledby="retail-title">
     <div class="project-copy">
       <div class="app-id">
         {% include "hub/_retail_icon.html" with size=48 %}
-        <div>
-          <h3 id="retail-title">Retail Manager</h3>
-          <span class="badge live"><span class="dot"></span>Live</span>
-        </div>
+        <h2 id="retail-title">Retail Manager</h2>
+        <span class="badge live">Live</span>
       </div>
       <p class="project-lede">A multi-user app for small businesses: quotations, purchase orders, sales and vendor invoices, and stock across locations, in one place.</p>
       <ul class="features">
@@ -122,41 +107,28 @@
         <li><strong>Stock you can trust.</strong> Inventory is tracked by location, and every sale is checked against stock before it is saved.</li>
         <li><strong>A workspace per business.</strong> Each business gets its own database schema, with accounts for each employee.</li>
       </ul>
-      <p class="note">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-        Live at ae24.online; a public demo with sample data is planned.
-      </p>
-      <div class="chips"><span class="tech">Python</span><span class="tech">Django</span><span class="tech">django-tenants</span><span class="tech">PostgreSQL</span></div>
-      <div class="actions"><a class="btn primary" href="https://ae24.online">Visit ae24.online</a></div>
+      <p class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Live at ae24.online; a public demo with sample data is planned.</p>
+      <p class="built">Built with Python, Django, django-tenants and PostgreSQL.</p>
+      <div class="actions"><a class="btn" href="https://ae24.online">Visit ae24.online</a></div>
     </div>
-    <div class="project-visual" aria-hidden="true">
-      <p class="visual-label">Stock ledger</p>
-      <div class="ledger" id="rledger" style="--v:.6">
-        <div class="ledger-head">
-          <div><b>Desk lamp</b><span>Main store</span></div>
-          <div class="ledger-qty"><b id="rqty">24</b><span>in stock</span></div>
-        </div>
-        <div class="meter"><i></i></div>
-        <ul class="ledger-rows">
-          <li class="show" data-qty="0"><code>Q-1042</code><span>Quotation sent</span><em>±0</em></li>
-          <li class="show" data-qty="24"><code>PO-118</code><span>Purchase order received</span><em class="in">+24</em></li>
-          <li class="show" data-qty="-3"><code>SI-2051</code><span>Sales invoice, stock checked</span><em class="out">−3</em></li>
-        </ul>
-      </div>
+    <div class="project-visual">
+      <div class="panel-bar"><b>Stock ledger</b><span>Main store</span></div>
+      <div class="visual-body">{% include "hub/_retail_ledger.html" %}</div>
     </div>
   </article>
 </section>
 
-<section class="tile cta" style="--i:0" aria-labelledby="cta-title">
+<section class="cta band" aria-labelledby="cta-title">
   <div>
     <h2 id="cta-title">Working on something similar?</h2>
-    <p>I’m happy to talk about healthcare data, warehouse pipelines and internal tools.</p>
+    <p class="lead">I’m happy to talk about healthcare data, warehouse pipelines and internal tools.</p>
   </div>
   <div class="actions">
     <a class="btn primary" href="{% url 'hub:contact' %}">Get in touch</a>
     <a class="btn" href="{% url 'hub:about' %}">About me</a>
   </div>
 </section>
+{% endwith %}
 {% endblock %}
 
 {% block scripts %}<script src="{% static 'js/hub.js' %}" defer></script>{% endblock %}
