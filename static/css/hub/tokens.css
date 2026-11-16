@@ -33,6 +33,9 @@
      Each sets a hue, a chroma and a lightness for each colourway; blue is the default. */
   --accent-h: 258; --accent-c: 0.2; --accent-l: 54%; --accent-l-dark: 72%;
   --swatch-gray: oklch(40% 0 0); --swatch-blue: oklch(58% 0.2 258); --swatch-red: oklch(60% 0.21 25); --swatch-amber: oklch(78% 0.16 75);
+  /* Stack logos in their brand colours (Simple Icons); Django's is near-black, so it and SQL use the ink */
+  --brand-python: oklch(51% 0.12 252); --brand-fastapi: oklch(60% 0.11 180); --brand-postgresql: oklch(53% 0.2 265);
+  --brand-snowflake: oklch(72% 0.13 225); --brand-dbt: oklch(67% 0.19 35); --brand-docker: oklch(64% 0.16 245); --brand-caddy: oklch(58% 0.13 240); --brand-django: oklch(40% 0.08 165); --brand-sql: oklch(55% 0.12 290);
   --swatch-green: oklch(62% 0.17 150); --swatch-teal: oklch(64% 0.12 190); --swatch-purple: oklch(56% 0.2 305); --swatch-pink: oklch(62% 0.2 350);
 
   /* Paper, the light colourway (Ink) */
@@ -58,7 +61,7 @@
     --color-ink: oklch(96% 0 0); --color-ink-2: oklch(84% 0 0); --color-muted: oklch(67% 0 0);
     --color-rule: oklch(27% 0 0); --color-rule-2: oklch(36% 0 0);
     --color-accent: oklch(var(--accent-l-dark) var(--accent-c) var(--accent-h)); --color-accent-ink: oklch(15% 0 0); --color-accent-soft: oklch(28% calc(var(--accent-c) * 0.4) var(--accent-h)); --color-accent-soft-ink: oklch(88% calc(var(--accent-c) * 0.4) var(--accent-h)); --color-focus: var(--color-accent);
-    --color-bad: oklch(70% 0.17 25); --color-bad-soft: oklch(26% 0.05 25); --color-status-ok: oklch(74% 0.16 150); --color-status-run: oklch(80% 0.15 78);
+    --color-bad: oklch(70% 0.17 25); --color-bad-soft: oklch(26% 0.05 25); --color-status-ok: oklch(74% 0.16 150); --color-status-run: oklch(80% 0.15 78); --brand-python: oklch(68% 0.12 252); --brand-postgresql: oklch(68% 0.15 265); --brand-django: oklch(72% 0.11 165);
   }
 }
 :root[data-theme="dark"] {
@@ -67,7 +70,7 @@
   --color-ink: oklch(96% 0 0); --color-ink-2: oklch(84% 0 0); --color-muted: oklch(67% 0 0);
   --color-rule: oklch(27% 0 0); --color-rule-2: oklch(36% 0 0);
   --color-accent: oklch(var(--accent-l-dark) var(--accent-c) var(--accent-h)); --color-accent-ink: oklch(15% 0 0); --color-accent-soft: oklch(28% calc(var(--accent-c) * 0.4) var(--accent-h)); --color-accent-soft-ink: oklch(88% calc(var(--accent-c) * 0.4) var(--accent-h)); --color-focus: var(--color-accent);
-  --color-bad: oklch(70% 0.17 25); --color-bad-soft: oklch(26% 0.05 25); --color-status-ok: oklch(74% 0.16 150); --color-status-run: oklch(80% 0.15 78);
+  --color-bad: oklch(70% 0.17 25); --color-bad-soft: oklch(26% 0.05 25); --color-status-ok: oklch(74% 0.16 150); --color-status-run: oklch(80% 0.15 78); --brand-python: oklch(68% 0.12 252); --brand-postgresql: oklch(68% 0.15 265); --brand-django: oklch(72% 0.11 165);
 }
 
 /* The eight highlight colours. Gray is pure mono: the highlight is the ink itself. */
