@@ -1,46 +1,33 @@
-// Home: pointing at, focusing or tapping an app shows its details just under the dock; they fade away after (a second tap opens
-// it). Once there are more apps than fit across, the dock becomes a slow marquee that stops on hover and focus.
+// Home: one app's details are always open under the dock: the first app's to begin with, then whichever app was
+// last pointed at, focused or tapped. A dot under the icon says whose they are. On a touch screen a tap shows an
+// app's details and a tap on the app already shown opens it. Once there are more apps than fit across, the dock
+// becomes a slow marquee that stops on hover and focus.
 // Without this script every app's details show under the dock, one under another.
 (function () {
   var dock = document.querySelector("[data-dock]"), row = document.querySelector("[data-dock-row]");
-  var dets = document.querySelector(".dj-dets");
-  if (!dock || !row || !dets) return;
+  var dets = document.querySelector("[data-dets]");
+  if (!dock || !row || !dets || !row.children.length) return;
   document.documentElement.classList.add("js");
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches, narrow = matchMedia("(max-width: 40rem)").matches;
 
-
-  var wrap = document.querySelector("[data-dock-wrap]"), hideTimer = null;
+  var current = null;
   function show(key) {
-    clearTimeout(hideTimer);
+    if (!key || key === current) return;
+    current = key;
     dets.querySelectorAll("[data-k]").forEach(function (d) { d.classList.toggle("on", d.dataset.k === key); });
-    dets.classList.toggle("open", !!key);
+    row.querySelectorAll(".dj-item").forEach(function (li) { li.classList.toggle("is-on", li.dataset.k === key); });
   }
-  // After the pointer or focus leaves, the details stay two seconds, then dissolve (the slow fade is in page.css).
-  function hideSoon() { clearTimeout(hideTimer); hideTimer = setTimeout(function () { show(null); }, 2000); }
   function wire(li) {
     var a = li.querySelector("a");
     li.addEventListener("mouseenter", function () { show(li.dataset.k); });
-    li.addEventListener("mouseleave", hideSoon);
     li.addEventListener("focusin", function () { show(li.dataset.k); });
     a.addEventListener("click", function (e) {
-      // On touch, the first tap shows the details; the second opens the app.
-      if (matchMedia("(hover: none)").matches && !li.classList.contains("tapped")) {
-        e.preventDefault();
-        row.querySelectorAll(".tapped").forEach(function (t) { t.classList.remove("tapped"); });
-        li.classList.add("tapped"); show(li.dataset.k);
-      }
+      // On touch, a tap on an app that is not the one shown only shows it; the next tap follows the link.
+      if (matchMedia("(hover: none)").matches && li.dataset.k !== current) { e.preventDefault(); show(li.dataset.k); }
     });
   }
   Array.prototype.forEach.call(row.children, wire);
-  // The details go when the pointer or focus leaves the dock and its details, on Escape, or on a tap elsewhere.
-  // Leaving an icon or the details card starts the two seconds; coming back onto the card keeps it.
-  dets.addEventListener("mouseenter", function () { if (dets.classList.contains("open")) clearTimeout(hideTimer); });
-  dets.addEventListener("mouseleave", function () { if (dets.classList.contains("open")) hideSoon(); });
-  wrap.addEventListener("focusout", function (e) { if (!wrap.contains(e.relatedTarget)) hideSoon(); });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") show(null); });
-  document.addEventListener("click", function (e) {
-    if (!wrap.contains(e.target)) { show(null); row.querySelectorAll(".tapped").forEach(function (t) { t.classList.remove("tapped"); }); }
-  });
+  show(row.children[0].dataset.k);
 
   // The marquee: only when the apps overflow the dock, never on narrow screens or under reduced motion.
   var viewport = row.parentElement;

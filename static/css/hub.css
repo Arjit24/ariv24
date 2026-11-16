@@ -2,7 +2,8 @@
 /* Hallmark · dropped the expand buttons and their panels (#xref-more, #tether-more, #hybrid-more, #retail-more) · each tool now shows its three facts beside its demo, so nothing is hidden behind a toggle */
 /* Hallmark · dropped {% if note.is_live %}{{ note.get_absolute_url }}{% else %}{% url 'notes:list' %}{% endif %} · home now writes two links with the same targets, live notes to their page and upcoming ones to /notes/ */
 
-/* Projects: one split per tool, what it does beside the tool at work. hub.js runs the demos. */
+/* Projects: one split per tool, what it does beside the tool at work. Each split sits on the page under a hairline;
+   only the tool at work is a card. hub.js runs the demos. */
 
 /* One split per tool: the copy panel beside the deepest panel holding the tool at work */
 .tool, .project { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); scroll-margin-top: var(--space-3xl); }
@@ -11,6 +12,9 @@
 .r-5-7 { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
 .tool + .tool { margin-top: var(--space-lg); }
 .tool-copy, .project-copy { display: grid; gap: var(--space-md); align-content: start; padding: var(--space-xl); }
+.project { display: grid; gap: var(--space-2xl); padding-block: var(--space-2xl); border-top: var(--rule-hair) solid var(--color-rule); }
+.project > * { min-width: 0; }
+.project-copy { gap: var(--space-lg); padding: 0; }
 .tool .app-id, .project .app-id { flex-wrap: wrap; gap: var(--space-sm) var(--space-md); }
 .tool h2 { font-size: var(--text-2xl); letter-spacing: -0.03em; }
 .tool .lead { font-size: var(--text-lg); }
@@ -19,7 +23,8 @@
 .facts dd { margin: var(--space-3xs) 0 0; max-width: 52ch; color: var(--color-muted); }
 .facts code, .features code { font-size: 0.92em; color: var(--color-cool); }
 .tool-links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md) var(--space-lg); margin-top: var(--space-xs); }
-.tool-demo, .project-visual { position: relative; display: grid; align-content: center; background: var(--color-paper-3); }
+/* One column that may shrink: without it the SQL block's longest line sets the width and the panel is cut off on a phone */
+.tool-demo, .project-visual { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; background: var(--color-paper-3); }
 
 /* Pause demos: added by hub.js to each demo panel, bottom right */
 .demo-pause {
@@ -34,18 +39,24 @@
 .demo-pause[aria-pressed="true"] { color: var(--color-paper); background: var(--color-ink); border-color: var(--color-ink); }
 .demos-paused .sync-packet, .demos-paused .caret { animation-play-state: paused; }
 .tool-demo { padding: var(--space-xl) var(--space-xl) var(--space-3xl); }
-.project-visual { padding-bottom: var(--space-2xl); }
-.project-visual { align-content: start; }
+.project-visual {
+  align-self: start; align-content: start; overflow: hidden; padding-bottom: var(--space-2xl);
+  background: var(--color-paper-2); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card);
+}
+/* Inside the card the pieces step back to the page's paper, so there is one level of box, not two */
+.project-visual .flow li, .project-visual .sql, .project-visual .sync-box, .project-visual .sync-facts div,
+.project-visual .ledger, .project-visual > .replay { background: var(--color-paper); }
+.project-visual .dag { background: var(--color-paper-2); }
 .visual-body { padding: var(--space-xl); }
 .project-visual > .replay { margin: var(--space-xl); }
 
 /* Projects page */
-.projects { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); }
-.projects .page-head { padding-bottom: var(--space-lg); }
-.project h2 { font-size: var(--text-xl); letter-spacing: -0.025em; }
-.project-lede { font-size: var(--text-md); line-height: 1.55; max-width: 56ch; color: var(--color-ink-2); }
-.features { list-style: none; margin: 0; padding: var(--space-lg) 0 0; display: grid; gap: var(--space-sm); border-top: var(--rule-hair) solid var(--color-rule); }
-.features li { max-width: 60ch; font-size: var(--text-sm); color: var(--color-muted); }
+.projects { display: grid; grid-template-columns: minmax(0, 1fr); }
+.projects .page-head { padding-bottom: var(--space-xl); }
+.project h2 { font-size: var(--text-2xl); letter-spacing: -0.035em; }
+.project-lede { font-size: var(--text-lg); line-height: 1.5; max-width: 56ch; color: var(--color-ink); }
+.features { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-md); }
+.features li { max-width: 60ch; font-size: 0.9375rem; line-height: 1.6; color: var(--color-muted); }
 .features strong { font-weight: 500; color: var(--color-ink); }
 .note { display: flex; gap: var(--space-xs); align-items: flex-start; max-width: 60ch; font-size: var(--text-sm); color: var(--color-ink-2); }
 .note svg { width: 16px; height: 16px; flex: none; margin-top: var(--space-3xs); color: var(--color-ok); }
@@ -200,9 +211,10 @@
 /* Under 60rem every split stacks: the copy, then the tool */
 @media (max-width: 60rem) {
   .tool, .project, .r-4-8, .r-5-7, .r-6-6 { grid-template-columns: minmax(0, 1fr); }
+  .project { gap: var(--space-xl); padding-block: var(--space-xl); }
 }
 @media (max-width: 40rem) {
-  .tool-copy, .project-copy, .tool-demo, .visual-body { padding: var(--space-lg); }
+  .tool-copy, .tool-demo, .visual-body { padding: var(--space-lg); }
   .project-visual > .replay { margin: var(--space-md); }
   .tool-demo { padding-bottom: var(--space-3xl); }
   .results li { grid-template-columns: minmax(0, 1fr); gap: var(--space-3xs); }

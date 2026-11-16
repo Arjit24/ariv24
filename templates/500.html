@@ -1,0 +1,31 @@
+{% load static %}<!doctype html>
+{# Django renders this with no request and no context, so it stands alone: no nav, no URL lookups. #}
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="noindex">
+  <title>Something went wrong · Ariv24</title>
+  <link rel="icon" type="image/svg+xml" href="{% static 'img/favicon.svg' %}">
+  <script>
+    try { var t = localStorage.getItem("theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="{% static 'css/hub/tokens.css' %}">
+  <link rel="stylesheet" href="{% static 'css/hub/base.css' %}">
+</head>
+<body>
+  <main class="wrap">
+    <section class="page">
+      <header class="page-head">
+        <p class="crumbs">Error 500</p>
+        <h1>Something went wrong</h1>
+        <p class="lead">The server hit an error. The fault is on this side, not yours; please try again in a moment.</p>
+        <div class="actions">
+          <a class="btn primary" href="/">Back to the home page</a>
+        </div>
+      </header>
+    </section>
+  </main>
+</body>
+</html>

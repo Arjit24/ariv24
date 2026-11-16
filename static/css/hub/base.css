@@ -44,10 +44,11 @@ main { flex: 1; }
 }
 .skip:focus-visible { top: var(--space-sm); }
 
-/* Header: wordmark at one edge, the destinations and the theme switch at the other */
+/* Header: wordmark at one edge, the destinations and the theme switch at the other, on glass the page shows through */
 .site-header {
   position: sticky; top: 0; z-index: var(--z-sticky-nav);
-  background: var(--color-paper); border-bottom: var(--rule-hair) solid var(--color-rule);
+  background: color-mix(in oklab, var(--color-paper) 78%, transparent); border-bottom: var(--rule-hair) solid var(--color-rule);
+  -webkit-backdrop-filter: saturate(1.6) blur(14px); backdrop-filter: saturate(1.6) blur(14px);
 }
 .bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); height: 64px; }
 .brand { display: inline-flex; align-items: center; gap: var(--space-sm); font-size: var(--text-lg); font-weight: 500; letter-spacing: -0.03em; }
@@ -98,23 +99,25 @@ main { flex: 1; }
   .nav a { padding: 0 var(--space-xs); }
 }
 
-/* Footer: one colophon block, then the links */
+/* Footer: two quiet lines. The wordmark and the links, then the colophon sentence and the copyright.
+   The colophon's wordmark and sentence are laid out as items of the footer row (display: contents). */
 main:has(> .band:last-child) + .site-footer { margin-top: 0; }
-.site-footer { margin-top: var(--section-gap-s); border-top: var(--rule-hair) solid var(--color-rule); background: var(--color-paper-3); color: var(--color-ink); }
+.site-footer { margin-top: var(--section-gap-s); border-top: var(--rule-hair) solid var(--color-rule); color: var(--color-ink); }
 .site-footer .wrap {
-  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-xl) var(--gap-columns);
-  padding-block: var(--space-2xl) var(--space-xl);
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs) var(--space-xl);
+  padding-block: var(--space-lg) var(--space-xl);
 }
-.colophon { display: grid; gap: var(--space-md); align-content: start; }
-.colophon .brand { font-size: var(--text-xl); }
-.colophon p { max-width: 48ch; color: var(--color-muted); }
-.foot-links { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2xs) var(--gap-columns); align-content: start; }
-.foot-links a { display: inline-flex; min-height: 40px; align-items: center; color: var(--color-ink-2); }
+.colophon { display: contents; }
+.colophon .brand { order: 1; flex: none; font-size: var(--text-md); }
+.colophon .brand .mark { width: 24px; }
+.foot-links { order: 2; flex: 1 1 60%; list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 var(--space-lg); }
+.foot-links a { display: inline-flex; min-height: 40px; align-items: center; font-size: var(--text-sm); color: var(--color-muted); }
 .foot-links a:hover { color: var(--color-ink); text-decoration: underline var(--rule-hair) var(--color-accent); text-underline-offset: 0.3em; }
-.legal { grid-column: 1 / -1; padding-top: var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule); font-size: var(--text-sm); color: var(--color-muted); }
-@media (max-width: 60rem) {
-  .site-footer .wrap { grid-template-columns: minmax(0, 1fr); }
-  .foot-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.colophon p { order: 3; flex: 1 1 50%; font-size: var(--text-sm); color: var(--color-muted); }
+.legal { order: 4; flex: none; font-size: var(--text-sm); color: var(--color-muted); }
+@media (max-width: 40rem) {
+  .foot-links { flex-basis: 100%; justify-content: flex-start; }
+  .colophon p { flex-basis: 100%; }
 }
 
 /* Controls: an ink primary beside a bordered secondary, both at 10px */
@@ -148,12 +151,7 @@ main:has(> .band:last-child) + .site-footer { margin-top: 0; }
 a.badge:hover { border-color: var(--color-muted); color: var(--color-ink); }
 .badge .dot { display: none; }
 
-/* Hairline panels cut from one surface: siblings meet at 1px seams */
-.panels {
-  display: grid; gap: var(--rule-hair); overflow: hidden;
-  background: var(--color-rule); color: var(--color-ink); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card);
-}
-.panels > * { min-width: 0; background: var(--color-paper-2); color: var(--color-ink); }
+/* The bar across the top of a demo card: what it shows, and a detail */
 .panel-bar {
   display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm);
   min-height: 48px; padding: 0 var(--space-md); border-bottom: var(--rule-hair) solid var(--color-rule);
@@ -184,6 +182,19 @@ a.badge:hover { border-color: var(--color-muted); color: var(--color-ink); }
   @keyframes to-pulse { 0%, 12% { stroke-dashoffset: 22; opacity: 0; } 18%, 70% { opacity: 1; } 78%, 100% { stroke-dashoffset: -100; opacity: 0; } }
   @keyframes to-target { 0%, 72%, 100% { transform: scale(1); opacity: 0.6; } 80% { transform: scale(1.1); opacity: 1; stroke: var(--color-status-ok); } 92% { transform: scale(1); opacity: 0.8; stroke: var(--color-status-ok); } }
   @keyframes to-ring { 0%, 76% { opacity: 0; transform: scale(1); } 80% { opacity: 0.55; } 100% { opacity: 0; transform: scale(1.7); } }
+}
+/* tetherOps Hybrid icon: the tetherOps tether ending in a red beacon, a dot inside a ring, for status broadcast to the
+   team. The beacon is red at rest and the pulse that reaches it is red too; on arrival the dot and ring swell and a
+   ripple leaves the ring. The Hybrid app's own copy is static/img/tetherops-hybrid-icon.svg. */
+.to-logo.hybrid .to-target { stroke: var(--color-hybrid); opacity: 1; }
+.to-logo.hybrid .to-dot { fill: var(--color-hybrid); stroke: none; transform-box: fill-box; transform-origin: center; }
+.to-logo.hybrid .to-pulse, .to-logo.hybrid .to-ring { stroke: var(--color-hybrid); }
+@media (prefers-reduced-motion: no-preference) {
+  .to-logo.hybrid .to-target { animation-name: to-beacon; }
+  .to-logo.hybrid .to-dot { animation: to-beacon 3.6s var(--ease-in-out) infinite; }
+  .to-logo.hybrid .to-ring { animation-name: to-beacon-ring; }
+  @keyframes to-beacon { 0%, 72%, 100% { transform: scale(1); } 80% { transform: scale(1.12); } 92% { transform: scale(1); } }
+  @keyframes to-beacon-ring { 0%, 76% { opacity: 0; transform: scale(1); } 80% { opacity: 0.55; } 100% { opacity: 0; transform: scale(1.5); } }
 }
 
 /* A page head: the title and its one line, left on the columns */
