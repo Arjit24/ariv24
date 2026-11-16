@@ -6,6 +6,7 @@
   align-items: start; padding-block: var(--space-2xl);
 }
 .contact-intro { display: grid; gap: var(--space-lg); }
+.contact-intro h1 { font-size: clamp(2rem, 1.6vw + 1.25rem, 2.75rem); line-height: 1.06; } /* the size every page title uses */
 .contact-intro .lead { max-width: 40ch; }
 .contact-ways { list-style: none; margin: var(--space-md) 0 0; padding: 0; border-top: var(--rule-hair) solid var(--color-rule); }
 .contact-ways li { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: var(--space-md); padding: var(--space-md) 0; border-bottom: var(--rule-hair) solid var(--color-rule); }

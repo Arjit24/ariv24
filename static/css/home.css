@@ -1,11 +1,11 @@
 /* Hallmark · page: home · shape: custom, a desktop (concept J) · genre: modern-minimal · theme: Ink · system in hub/base.css
- * hero: the first screen as a desktop, the headline near the top, the dock under it, the pointed-at app's details under the dock · signature: a dock of the production app icons that magnify under the pointer */
+ * hero: the first screen as a desktop, the headline near the top, the dock under it, one app's details always open under the dock · signature: a dock of the production app icons that magnify under the pointer */
 /* Hallmark · waive 6b · the headline, the dock and the details are centred on the first screen · a desktop with a dock is centred by nature, and the notes and hello below it are left-aligned */
 
 /* Home: the first screen is a desktop. The headline near the top on a faint dot field; the apps in a dock under it,
-   with All apps (the Tools page) at its end; pointing at or focusing an icon magnifies it and its neighbours and shows
-   that app's details under the dock (home-dock.js); then the stack, the latest notes and a way to say hello. Once
-   there are more apps than fit, home-dock.js turns the dock into a slow marquee. */
+   with All apps (the Tools page) at its end; one app's details are always open under the dock, the first until
+   another icon is pointed at or focused (home-dock.js), and a dot under an icon says whose they are; then the stack,
+   the latest notes and a way to say hello. Once there are more apps than fit, home-dock.js turns the dock into a slow marquee. */
 .desk {
   display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center;
   padding-block: var(--space-lg) var(--space-sm);
@@ -30,7 +30,10 @@
 .dj-all { flex: none; padding-left: var(--space-sm); border-left: var(--rule-hair) solid var(--color-rule); border-radius: 0; }
 .dj-icon { display: grid; place-items: center; width: 52px; height: 52px; transform-origin: 50% 100%; transition: transform var(--dur-short) var(--ease-out); }
 .dj-name { max-width: 100%; font-size: var(--text-xs); font-weight: 500; color: var(--color-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: color var(--dur-micro) var(--ease-out); }
-.dj-item:hover .dj-name, .dj-item:focus-within .dj-name, .dj-all:hover .dj-name { color: var(--color-ink); }
+.dj-item:hover .dj-name, .dj-item:focus-within .dj-name, .dj-all:hover .dj-name, .dj-item.is-on .dj-name { color: var(--color-ink); }
+/* A dot under the app whose details are open, like a running app in a dock. Every tile keeps the dot's space. */
+.dj-app::after, .dj-all::after { content: ""; width: 4px; height: 4px; border-radius: 50%; background: transparent; transition: background-color var(--dur-short) var(--ease-out); }
+.dj-item.is-on .dj-app::after { background: var(--color-ink); }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) {
   .dj-item:hover .dj-icon, .dj-item:focus-within .dj-icon, .dj-all:hover .dj-icon { transform: translateY(-8px) scale(1.22); }
   .dj-item:has(+ .dj-item:hover) .dj-icon, .dj-item:hover + .dj-item .dj-icon { transform: translateY(-4px) scale(1.1); }
@@ -45,11 +48,10 @@
 }
 @media (prefers-reduced-motion: reduce) { .dj-viewport { overflow-x: auto; } }
 
-/* The details: they appear under the dock while an app is pointed at or focused, stay two seconds after, then
-   dissolve. Their space stays, so the page below never moves. Without dock.js they all show, one under another. */
+/* The details: one app's are always open under the dock, and pointing at or focusing another app swaps them. They
+   share one grid cell, so the page below never moves. Without home-dock.js they all show, one under another. */
 .dock-wrap { position: relative; display: grid; justify-items: center; width: 100%; }
-.dj-hint { margin-top: var(--space-sm); font-size: var(--text-sm); color: var(--color-muted); }
-.dj-dets { display: grid; gap: var(--space-sm); width: min(760px, 100%); margin-top: var(--space-md); }
+.dj-dets { display: grid; gap: var(--space-sm); width: min(760px, 100%); margin-top: var(--space-lg); }
 .dj-det {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: var(--space-xl); align-items: center; width: 100%;
   padding: var(--space-md) var(--space-lg); text-align: left; background: var(--color-paper); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card);
@@ -59,22 +61,15 @@
 .dj-links { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-lg); }
 .dj-links a { font-size: var(--text-sm); }
 .dj-det-text p { color: var(--color-ink-2); }
-.js .dj-dets { pointer-events: none; }
-.js .dj-dets.open { pointer-events: auto; }
-/* Arriving is quick; leaving is a slow dissolve (opacity, a little blur, a slight sink) once dock.js lets go */
+/* One card swaps for the next with a quick cross-fade, a little blur and a slight rise */
 .js .dj-det {
   grid-area: 1 / 1; opacity: 0; visibility: hidden; filter: blur(6px); transform: translateY(6px) scale(0.985);
-  transition: opacity 1.2s var(--ease-in-out), filter 1.2s var(--ease-in-out), transform 1.2s var(--ease-in-out), visibility 1.2s var(--ease-in-out);
+  transition: opacity var(--dur-short) var(--ease-out), filter var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out), visibility var(--dur-short);
 }
-.js .dj-det.on {
-  opacity: 1; visibility: visible; filter: none; transform: none;
-  transition: opacity var(--dur-short) var(--ease-out), filter var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out), visibility 0s;
-}
-.dj-hint { transition: opacity var(--dur-long) var(--ease-in-out); }
-.js .dock-wrap:has(.dj-dets.open) .dj-hint { opacity: 0; }
+.js .dj-det.on { opacity: 1; visibility: visible; filter: none; transform: none; transition-delay: 0s; }
 
 /* The foot of the desktop: the stack as one still row with a slow wave of light, then notes and a way to say hello */
-.desk-foot { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); width: 100%; margin-top: var(--space-lg); }
+.desk-foot { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); width: 100%; margin-top: var(--space-2xl); }
 .strip { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm) var(--space-lg); }
 .strip-label, .desk-links h2 { flex: none; font-size: var(--text-xs); font-weight: 500; letter-spacing: 0; color: var(--color-muted); }
 .strip .stack { flex: 1; justify-content: space-between; gap: var(--space-sm) var(--space-lg); }
@@ -98,19 +93,17 @@
 .desk-links .more { font-size: var(--text-sm); font-weight: 600; text-decoration: underline var(--rule-hair) var(--color-rule-2); text-underline-offset: 0.3em; }
 .desk-links .more:hover { text-decoration-color: var(--color-accent); }
 
-/* Narrow windows and touch: the dock wraps into a grid; a tap shows the details, a second tap opens the app */
+/* Narrow windows and touch: the dock wraps into a grid; a tap shows an app's details, a tap on the open one opens the app */
 @media (max-width: 40rem) {
   .desk { min-height: 0; }
   .desk-links { grid-template-columns: minmax(0, 1fr); }
-  .dock { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-md) var(--space-xs); width: 100%; padding: var(--space-md) var(--space-sm); border-radius: var(--radius-card); }
+  .dock { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: var(--space-md) var(--space-xs); width: 100%; padding: var(--space-md) var(--space-sm); border-radius: var(--radius-card); }
   .dj-viewport, .dj-row { display: contents; }
   .dj-app, .dj-all { min-width: 0; }
   .dj-name { white-space: normal; text-align: center; line-height: 1.25; }
   .strip { flex-direction: column; align-items: flex-start; }
   .strip .stack { width: 100%; justify-content: flex-start; gap: var(--space-sm) var(--space-md); }
   .dj-all { border-left: 0; padding-left: 0; }
-  /* On a phone the details take space only once an app is tapped */
-  .js .dj-dets:not(.open) { display: none; }
   .dj-det { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); }
 }
 
