@@ -183,6 +183,20 @@ a.badge:hover { border-color: var(--color-muted); color: var(--color-ink); }
   @keyframes to-target { 0%, 72%, 100% { transform: scale(1); opacity: 0.6; } 80% { transform: scale(1.1); opacity: 1; stroke: var(--color-status-ok); } 92% { transform: scale(1); opacity: 0.8; stroke: var(--color-status-ok); } }
   @keyframes to-ring { 0%, 76% { opacity: 0; transform: scale(1); } 80% { opacity: 0.55; } 100% { opacity: 0; transform: scale(1.7); } }
 }
+/* tetherOps Hybrid icon: the tetherOps tether ending in a red beacon, a dot inside a ring, for status broadcast to the
+   team. The beacon is red at rest and the pulse that reaches it is red too; on arrival the dot and ring swell and a
+   ripple leaves the ring. The Hybrid app's own copy is static/img/tetherops-hybrid-icon.svg. */
+.to-logo.hybrid .to-target { stroke: var(--color-hybrid); opacity: 1; }
+.to-logo.hybrid .to-dot { fill: var(--color-hybrid); stroke: none; transform-box: fill-box; transform-origin: center; }
+.to-logo.hybrid .to-pulse, .to-logo.hybrid .to-ring { stroke: var(--color-hybrid); }
+@media (prefers-reduced-motion: no-preference) {
+  .to-logo.hybrid .to-target { animation-name: to-beacon; }
+  .to-logo.hybrid .to-dot { animation: to-beacon 3.6s var(--ease-in-out) infinite; }
+  .to-logo.hybrid .to-ring { animation-name: to-beacon-ring; }
+  @keyframes to-beacon { 0%, 72%, 100% { transform: scale(1); } 80% { transform: scale(1.12); } 92% { transform: scale(1); } }
+  @keyframes to-beacon-ring { 0%, 76% { opacity: 0; transform: scale(1); } 80% { opacity: 0.55; } 100% { opacity: 0; transform: scale(1.5); } }
+}
+
 /* A page head: the title and its one line, left on the columns */
 .page-head { display: grid; gap: var(--space-md); padding-block: var(--space-2xl) var(--space-xl); }
 .page-head h1 { font-size: clamp(2rem, 1.6vw + 1.25rem, 2.75rem); line-height: 1.06; }

@@ -51,6 +51,7 @@
   /* Pipeline status in the tetherOps demos, fixed whatever the highlight: green success, amber running, red failure */
   --color-status-ok: oklch(55% 0.15 150); --color-status-run: oklch(68% 0.15 72); --color-status-bad: var(--color-bad); --color-status-bad-soft: var(--color-bad-soft);
   --color-brand-a: oklch(56% 0.21 258); --color-brand-b: oklch(53% 0.17 305);
+  --color-hybrid: oklch(56% 0.2 25); /* tetherOps Hybrid's red, the beacon in its icon */
 }
 
 /* Night, the dark colourway: the paper turned down to a hueless near-black */
@@ -61,7 +62,7 @@
     --color-ink: oklch(96% 0 0); --color-ink-2: oklch(84% 0 0); --color-muted: oklch(67% 0 0);
     --color-rule: oklch(27% 0 0); --color-rule-2: oklch(36% 0 0);
     --color-accent: oklch(var(--accent-l-dark) var(--accent-c) var(--accent-h)); --color-accent-ink: oklch(15% 0 0); --color-accent-soft: oklch(28% calc(var(--accent-c) * 0.4) var(--accent-h)); --color-accent-soft-ink: oklch(88% calc(var(--accent-c) * 0.4) var(--accent-h)); --color-focus: var(--color-accent);
-    --color-bad: oklch(70% 0.17 25); --color-bad-soft: oklch(26% 0.05 25); --color-status-ok: oklch(74% 0.16 150); --color-status-run: oklch(80% 0.15 78); --brand-python: oklch(68% 0.12 252); --brand-postgresql: oklch(68% 0.15 265); --brand-django: oklch(72% 0.11 165);
+    --color-bad: oklch(70% 0.17 25); --color-bad-soft: oklch(26% 0.05 25); --color-status-ok: oklch(74% 0.16 150); --color-status-run: oklch(80% 0.15 78); --brand-python: oklch(68% 0.12 252); --brand-postgresql: oklch(68% 0.15 265); --brand-django: oklch(72% 0.11 165); --color-hybrid: oklch(70% 0.17 25);
   }
 }
 :root[data-theme="dark"] {
@@ -70,7 +71,7 @@
   --color-ink: oklch(96% 0 0); --color-ink-2: oklch(84% 0 0); --color-muted: oklch(67% 0 0);
   --color-rule: oklch(27% 0 0); --color-rule-2: oklch(36% 0 0);
   --color-accent: oklch(var(--accent-l-dark) var(--accent-c) var(--accent-h)); --color-accent-ink: oklch(15% 0 0); --color-accent-soft: oklch(28% calc(var(--accent-c) * 0.4) var(--accent-h)); --color-accent-soft-ink: oklch(88% calc(var(--accent-c) * 0.4) var(--accent-h)); --color-focus: var(--color-accent);
-  --color-bad: oklch(70% 0.17 25); --color-bad-soft: oklch(26% 0.05 25); --color-status-ok: oklch(74% 0.16 150); --color-status-run: oklch(80% 0.15 78); --brand-python: oklch(68% 0.12 252); --brand-postgresql: oklch(68% 0.15 265); --brand-django: oklch(72% 0.11 165);
+  --color-bad: oklch(70% 0.17 25); --color-bad-soft: oklch(26% 0.05 25); --color-status-ok: oklch(74% 0.16 150); --color-status-run: oklch(80% 0.15 78); --brand-python: oklch(68% 0.12 252); --brand-postgresql: oklch(68% 0.15 265); --brand-django: oklch(72% 0.11 165); --color-hybrid: oklch(70% 0.17 25);
 }
 
 /* The eight highlight colours. Gray is pure mono: the highlight is the ink itself. */
