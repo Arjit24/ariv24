@@ -13,13 +13,14 @@
   var sleep = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
 
   // One "Pause demos" button per demo panel; any of them pauses or resumes every demo on the page.
+  // A panel that only holds a still picture (.still, such as Orvel's screenshot) gets none.
   var held = false, toggles = [];
   function setHeld(on) {
     held = on;
     document.documentElement.classList.toggle("demos-paused", on);
     toggles.forEach(function (b) { b.setAttribute("aria-pressed", String(on)); b.textContent = on ? "Play demos" : "Pause demos"; });
   }
-  document.querySelectorAll(".tool-demo, .project-visual").forEach(function (box) {
+  document.querySelectorAll(".tool-demo, .project-visual:not(.still)").forEach(function (box) {
     var b = document.createElement("button");
     b.type = "button"; b.className = "demo-pause";
     b.addEventListener("click", function () { setHeld(!held); });
@@ -120,22 +121,4 @@
     packet.addEventListener("animationiteration", function () { n = 0; ago.textContent = "0"; });
     setInterval(function () { if (held) return; n++; ago.textContent = String(n); }, 1000);
   });
-
-  // Retail project: documents post to the ledger one by one and move the stock count.
-  var ledger = document.getElementById("rledger"), qty = document.getElementById("rqty");
-  if (ledger && qty) (async function () {
-    var pause = watch(ledger), rows = ledger.querySelectorAll("li"), max = 40;
-    var start = Number(qty.textContent);
-    rows.forEach(function (r) { start -= Number(r.dataset.qty); });
-    function post(n, units) {
-      rows.forEach(function (r, i) { r.classList.toggle("show", i < n); });
-      qty.textContent = units; ledger.style.setProperty("--v", units / max);
-    }
-    await pause(); await sleep(1800);
-    for (;;) {
-      var units = start; post(0, units); await sleep(1200);
-      for (var i = 0; i < rows.length; i++) { await pause(); units += Number(rows[i].dataset.qty); post(i + 1, units); await sleep(1400); }
-      await sleep(3000);
-    }
-  })();
 })();

@@ -129,13 +129,13 @@
 .pv-sync b { display: block; font-weight: 600; }
 .pv-sync small { color: var(--color-muted); }
 .pv-sync .ok { color: var(--color-status-ok); font-weight: 600; }
-.pv-qty { display: flex; justify-content: space-between; align-items: baseline; }
-.pv-qty b { font-family: var(--font-outlier); font-size: var(--text-xl); font-weight: 400; letter-spacing: -0.04em; }
-.pv-row { display: grid; grid-template-columns: 7ch minmax(0, 1fr) auto; gap: var(--space-xs); padding-top: var(--space-2xs); border-top: var(--rule-hair) solid var(--color-rule); }
-.pv-row code { color: var(--color-muted); }
-.pv-row span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.pv-row em { font-style: normal; font-family: var(--font-outlier); }
-.pv-row .in { color: var(--color-status-ok); }
+.pv-mod { display: flex; justify-content: space-between; align-items: center; gap: var(--space-xs); }
+.pv-mod + .pv-mod { padding-top: var(--space-2xs); border-top: var(--rule-hair) solid var(--color-rule); }
+.pv-mod span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pv-mod i { position: relative; width: 22px; height: 12px; flex: none; border-radius: 6px; background: var(--color-paper-3); box-shadow: inset 0 0 0 1px var(--color-rule-2); }
+.pv-mod i::after { content: ""; position: absolute; top: 2px; left: 2px; width: 8px; height: 8px; border-radius: 50%; background: var(--color-muted); }
+.pv-mod i.on { background: var(--color-accent); box-shadow: none; }
+.pv-mod i.on::after { left: 12px; background: var(--color-paper); }
 
 
 /* The stack: each logo in its brand colour beside its name */
