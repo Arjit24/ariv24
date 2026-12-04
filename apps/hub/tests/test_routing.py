@@ -131,6 +131,7 @@ def test_orvel_is_on_home_projects_and_tools(client):
         assert "https://orvel.ariv24.com" in content
         assert "github.com" not in content.lower()
         assert "Retail Manager" not in content
+        assert "ae24.online" not in content
     projects = client.get("/projects/", HTTP_HOST="localhost").content.decode()
     assert 'id="orvel"' in projects
     assert "img/orvel/dashboard" in projects
