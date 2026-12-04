@@ -26,7 +26,7 @@
           <li class="dj-item" data-k="xref"><a class="dj-app" href="https://xrefcodes.com" aria-describedby="det-xref"><span class="dj-icon">{% include "hub/_xref_icon.html" with size=52 %}</span><span class="dj-name">XrefCodes</span></a></li>
           <li class="dj-item" data-k="tether"><a class="dj-app" href="https://tetherops.ariv24.com" aria-describedby="det-tether"><span class="dj-icon">{% include "hub/_tetherops_icon.html" with size=52 %}</span><span class="dj-name">tetherOps</span></a></li>
           <li class="dj-item" data-k="hybrid"><a class="dj-app" href="https://hybrid.tetherops.ariv24.com" aria-describedby="det-hybrid"><span class="dj-icon">{% include "hub/_tetherops_icon.html" with size=52 hybrid=True %}</span><span class="dj-name">tetherOps Hybrid</span></a></li>
-          <li class="dj-item" data-k="retail"><a class="dj-app" href="https://ae24.online" aria-describedby="det-retail"><span class="dj-icon">{% include "hub/_retail_icon.html" with size=52 %}</span><span class="dj-name">Retail Manager</span></a></li>
+          <li class="dj-item" data-k="orvel"><a class="dj-app" href="https://orvel.ariv24.com" aria-describedby="det-orvel"><span class="dj-icon">{% include "hub/_orvel_icon.html" with size=52 %}</span><span class="dj-name">Orvel</span></a></li>
         </ul>
       </div>
       <a class="dj-all" href="{% url 'hub:tools' %}"><span class="dj-icon"><span class="all-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg></span></span><span class="dj-name">All apps</span></a>
@@ -71,16 +71,17 @@
           <div class="pv-box"><small>Team dashboard</small><b>Nightly close</b><span class="ok">Synced just now</span></div>
         </div>
       </div>
-      <div class="dj-det" id="det-retail" data-k="retail">
+      <div class="dj-det" id="det-orvel" data-k="orvel">
         <div class="dj-det-text">
-          <h2 id="retail-title">Retail Manager</h2>
-          <p>Quotes, orders and stock for small businesses.</p>
-          <p class="dj-links"><a class="text-link" href="https://ae24.online">Open ae24.online</a><a class="text-link" href="{% url 'hub:projects' %}#retail">Read the write-up</a></p>
+          <h2 id="orvel-title">Orvel</h2>
+          <p>One app to run a small business, with the data kept by the business.</p>
+          <p class="dj-links"><a class="text-link" href="https://orvel.ariv24.com">Open orvel.ariv24.com</a><a class="text-link" href="{% url 'hub:projects' %}#orvel">Read the write-up</a></p>
         </div>
         <div class="pv pv-box" aria-hidden="true">
-          <div class="pv-qty"><span>Desk lamp, main store</span><b>21</b></div>
-          <div class="pv-row"><code>PO-118</code><span>Purchase order received</span><em class="in">+24</em></div>
-          <div class="pv-row"><code>SI-2051</code><span>Sales invoice</span><em>−3</em></div>
+          <div class="pv-mod"><span>Contacts</span><i class="on"></i></div>
+          <div class="pv-mod"><span>Orders and invoices</span><i class="on"></i></div>
+          <div class="pv-mod"><span>Appointments</span><i class="on"></i></div>
+          <div class="pv-mod"><span>Leave</span><i></i></div>
         </div>
       </div>
     </div>

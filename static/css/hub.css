@@ -45,7 +45,7 @@
 }
 /* Inside the card the pieces step back to the page's paper, so there is one level of box, not two */
 .project-visual .flow li, .project-visual .sql, .project-visual .sync-box, .project-visual .sync-facts div,
-.project-visual .ledger, .project-visual > .replay { background: var(--color-paper); }
+.project-visual > .replay { background: var(--color-paper); }
 .project-visual .dag { background: var(--color-paper-2); }
 .visual-body { padding: var(--space-xl); }
 .project-visual > .replay { margin: var(--space-xl); }
@@ -190,23 +190,9 @@
   .sync-facts { grid-template-columns: 1fr; }
 }
 
-/* Retail Manager: a stock ledger that documents move */
-.ledger { padding: var(--space-lg); background: var(--color-paper-2); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-pill); }
-.ledger-head { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--space-sm); }
-.ledger-head div { display: grid; }
-.ledger-head span { font-size: var(--text-sm); color: var(--color-muted); }
-.ledger-head b { font-weight: 500; }
-.ledger-qty { text-align: right; }
-.ledger-qty b { font-family: var(--font-outlier); font-size: var(--text-3xl); font-weight: 400; line-height: 1; letter-spacing: -0.04em; color: var(--color-ink); font-variant-numeric: tabular-nums slashed-zero; }
-.meter { height: 6px; margin: var(--space-md) 0 var(--space-xs); border-radius: var(--radius-chip); background: var(--color-paper-3); box-shadow: inset 0 0 0 1px var(--color-rule); overflow: hidden; }
-.meter i { display: block; height: 100%; width: 100%; border-radius: inherit; background: var(--color-cool); transform: scaleX(var(--v)); transform-origin: left; transition: transform var(--dur-long) var(--ease-out); }
-.ledger-rows { list-style: none; margin: 0; padding: 0; }
-.ledger-rows li { display: grid; grid-template-columns: 8ch minmax(0, 1fr) auto; gap: var(--space-sm); align-items: baseline; padding-top: var(--space-sm); margin-top: var(--space-sm); border-top: var(--rule-hair) solid var(--color-rule); min-width: 0; }
-.ledger-rows code { font-size: var(--text-sm); color: var(--color-cool); }
-.ledger-rows span { min-width: 0; color: var(--color-ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.ledger-rows em { font-style: normal; font-family: var(--font-outlier); color: var(--color-muted); font-variant-numeric: tabular-nums; }
-.ledger-rows em.in { color: var(--color-ok); }
-.ledger-rows em.out { color: var(--color-ink); }
+/* Orvel: a screenshot of the app with sample data, framed like the other panels */
+.project-visual.still { padding-bottom: 0; }
+.shot { display: block; width: 100%; height: auto; border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-pill); background: var(--color-paper); }
 
 /* Under 60rem every split stacks: the copy, then the tool */
 @media (max-width: 60rem) {
@@ -228,8 +214,6 @@
   .js .results:not(.show) li { opacity: 0; transform: translateY(4px); }
   .results li:nth-child(2) { transition-delay: 40ms; }
   .results li:nth-child(3) { transition-delay: 80ms; }
-  .ledger-rows li { transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out); }
-  .js .ledger-rows li:not(.show) { opacity: 0; transform: translateY(4px); }
   .replay-log li.new { animation: log-in var(--dur-short) var(--ease-out); }
   @keyframes log-in { from { opacity: 0; transform: translateY(4px); } }
   .sync-packet { animation: packet 3s var(--ease-in-out) infinite; }

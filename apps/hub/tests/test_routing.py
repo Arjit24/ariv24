@@ -6,7 +6,7 @@ from django.core.management import call_command
 pytestmark = pytest.mark.django_db
 
 HUB_PAGES = ["/", "/projects/", "/tools/", "/notes/", "/about/", "/contact/"]
-TOOL_HOSTS = ["tetherops.ariv24.com", "hybrid.tetherops.ariv24.com", "ae24.online"]
+TOOL_HOSTS = ["tetherops.ariv24.com", "hybrid.tetherops.ariv24.com", "orvel.ariv24.com"]
 
 
 @pytest.mark.parametrize("path", HUB_PAGES)
@@ -48,12 +48,13 @@ def test_home_links_to_projects_page(client):
     content = client.get("/", HTTP_HOST="localhost").content.decode()
     assert 'href="/projects/"' in content
     assert 'href="https://xrefcodes.com"' in content
-    assert 'href="https://ae24.online"' in content
+    assert 'href="https://orvel.ariv24.com"' in content
+    assert "ae24.online" not in content
     assert 'href="https://tetherops.ariv24.com"' in content
     assert "img/xrefcodes-logo.svg" in content
     assert 'href="https://hybrid.tetherops.ariv24.com"' in content
     # Home is a peek: each tool links to its write-up, and the live demos live on the projects page.
-    for anchor in ["xrefcodes", "tetherops", "hybrid", "retail"]:
+    for anchor in ["xrefcodes", "tetherops", "hybrid", "orvel"]:
         assert f'href="/projects/#{anchor}"' in content
     assert "data-replay" not in content
 
@@ -61,8 +62,8 @@ def test_home_links_to_projects_page(client):
 @pytest.mark.parametrize(
     "path, markers",
     [
-        ("/", ['id="xref-title"', 'id="tether-title"', 'id="hybrid-title"', 'id="retail-title"']),
-        ("/projects/", ['id="tetherops"', 'id="hybrid"', 'id="retail"']),
+        ("/", ['id="xref-title"', 'id="tether-title"', 'id="hybrid-title"', 'id="orvel-title"']),
+        ("/projects/", ['id="tetherops"', 'id="hybrid"', 'id="orvel"']),
         ("/tools/", [f'<h3><a class="cover" href="https://{h}' for h in TOOL_HOSTS]),
     ],
 )
@@ -74,7 +75,7 @@ def test_apps_listed_in_order(client, path, markers):
 
 def test_projects_page_has_a_section_per_app(client):
     content = client.get("/projects/", HTTP_HOST="localhost").content.decode()
-    for anchor in ["xrefcodes", "retail", "tetherops", "hybrid"]:
+    for anchor in ["xrefcodes", "orvel", "tetherops", "hybrid"]:
         assert f'id="{anchor}"' in content
     assert "data-replay-btn" in content
     assert 'href="https://tetherops.ariv24.com"' in content
@@ -93,9 +94,10 @@ def test_header_has_projects_tools_notes_about(client):
 
     content = client.get("/tools/", HTTP_HOST="localhost").content.decode()
     assert '<a href="/tools/" class="keep" aria-current="page">Tools</a>' in content
-    for name in ["XrefCodes", "Retail Manager", "tetherOps"]:
+    for name in ["XrefCodes", "Orvel", "tetherOps"]:
         assert name in content
     assert 'href="https://hybrid.tetherops.ariv24.com">tetherOps Hybrid</a>' in content
+    assert 'href="https://orvel.ariv24.com">Orvel</a>' in content
     assert "4 tools" in content
 
 
@@ -121,3 +123,14 @@ def test_owner_links_hidden_until_set(client, settings):
     settings.SITE_OWNER = {**settings.SITE_OWNER, "github": "https://github.com/example"}
     content = client.get("/", HTTP_HOST="localhost").content.decode()
     assert 'href="https://github.com/example"' in content
+
+
+def test_orvel_is_on_home_projects_and_tools(client):
+    for path in ["/", "/projects/", "/tools/"]:
+        content = client.get(path, HTTP_HOST="localhost").content.decode()
+        assert "https://orvel.ariv24.com" in content
+        assert "github.com" not in content.lower()
+        assert "Retail Manager" not in content
+    projects = client.get("/projects/", HTTP_HOST="localhost").content.decode()
+    assert 'id="orvel"' in projects
+    assert "img/orvel/dashboard" in projects
