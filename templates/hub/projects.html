@@ -1,7 +1,7 @@
 {% extends "hub/base_hub.html" %}
 {% load static %}
 {% block title %}Projects · Ariv24{% endblock %}
-{% block description %}XrefCodes, tetherOps, tetherOps Hybrid and Orvel: what they do and how they work.{% endblock %}
+{% block description %}XrefCodes, tetherOps, tetherOps Hybrid, Orvel and Sudoku Solver: what they do and how they work.{% endblock %}
 {% block head %}<link rel="stylesheet" href="{% static 'css/hub.css' %}">{% endblock %}
 
 {% block content %}
@@ -115,6 +115,38 @@
     <div class="project-visual still">
       <div class="panel-bar"><b>The dashboard</b><span>Sample data</span></div>
       <div class="visual-body"><img class="shot" src="{% static 'img/orvel/dashboard.jpg' %}" width="1400" height="875" loading="lazy" alt="Orvel's dashboard for a sample tea shop: open deals, invoiced this year, money owed, stock, projects, spending, today's appointments and who's off, with a chart of how a sale moves from quote to paid."></div>
+    </div>
+  </article>
+
+  <article class="project r-6-6" id="sudoku" aria-labelledby="sudoku-title">
+    <div class="project-copy">
+      <div class="app-id">
+        {% include "hub/_sudoku_icon.html" with size=48 %}
+        <h2 id="sudoku-title">Sudoku Solver</h2>
+        <span class="badge live">Live</span>
+      </div>
+      <p class="project-lede">Solves any sudoku five different ways, from brute force to Donald Knuth’s Dancing Links, and shows how each method works and what it costs.</p>
+      <ul class="features">
+        <li><strong>Five methods, side by side.</strong> Brute force, smart guessing, logic plus guessing, Dancing Links and logic only. Compare all runs every method on the same puzzle.</li>
+        <li><strong>Watch the search.</strong> Each solve replays square by square, with the number of guesses it needed.</li>
+        <li><strong>How each one works.</strong> Plain steps, an everyday analogy and its Big-O, plus averages over 24 test puzzles.</li>
+        <li><strong>Puzzles to try.</strong> Generate a new puzzle at any level, or load famous ones such as Arto Inkala’s “world’s hardest”.</li>
+      </ul>
+      <p class="note">{{ lock|safe }}Runs entirely in your browser. Puzzles are never sent anywhere.</p>
+      <p class="built">Built with plain HTML, CSS and JavaScript in a single page.</p>
+      <div class="actions"><a class="btn" href="https://sudoku.ariv24.com">Visit sudoku.ariv24.com</a></div>
+    </div>
+    <div class="project-visual still" aria-hidden="true">
+      <div class="panel-bar"><b>The five methods</b><span>Worst case</span></div>
+      <div class="visual-body">
+        <ol class="flow">
+          <li><span class="step-dot"></span><div><b>Brute force</b><span><code>O(n · nᵐ)</code></span></div></li>
+          <li><span class="step-dot"></span><div><b>Smart guessing</b><span><code>O(n² · nᵐ)</code></span></div></li>
+          <li><span class="step-dot"></span><div><b>Logic + guessing</b><span><code>O(n⁴ · nᵐ)</code></span></div></li>
+          <li><span class="step-dot"></span><div><b>Dancing Links</b><span><code>O(n³ · nᵐ)</code></span></div></li>
+          <li><span class="step-dot"></span><div><b>Logic only</b><span><code>O(n⁴)</code></span></div></li>
+        </ol>
+      </div>
     </div>
   </article>
 </section>
