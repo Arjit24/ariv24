@@ -78,7 +78,7 @@ def test_home_links_to_projects_page(client):
                 'id="sudoku-title"',
             ],
         ),
-        ("/projects/", ['id="tetherops"', 'id="hybrid"', 'id="orvel"']),
+        ("/projects/", ['id="tetherops"', 'id="hybrid"', 'id="orvel"', 'id="sudoku"']),
         ("/tools/", [f'<h3><a class="cover" href="https://{h}' for h in TOOL_HOSTS]),
     ],
 )
@@ -90,9 +90,11 @@ def test_apps_listed_in_order(client, path, markers):
 
 def test_projects_page_has_a_section_per_app(client):
     content = client.get("/projects/", HTTP_HOST="localhost").content.decode()
-    for anchor in ["xrefcodes", "orvel", "tetherops", "hybrid"]:
+    for anchor in ["xrefcodes", "orvel", "tetherops", "hybrid", "sudoku"]:
         assert f'id="{anchor}"' in content
     assert "data-replay-btn" in content
+    assert 'href="https://sudoku.ariv24.com"' in content
+    assert "Puzzles are never sent anywhere." in content
     assert 'href="https://tetherops.ariv24.com"' in content
     for name in ["Query Lab", "Terminology Mapper", "dbt Orchestrator", "Coming soon"]:
         assert name not in content
