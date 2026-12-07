@@ -6,7 +6,12 @@ from django.core.management import call_command
 pytestmark = pytest.mark.django_db
 
 HUB_PAGES = ["/", "/projects/", "/tools/", "/notes/", "/about/", "/contact/"]
-TOOL_HOSTS = ["tetherops.ariv24.com", "hybrid.tetherops.ariv24.com", "orvel.ariv24.com"]
+TOOL_HOSTS = [
+    "tetherops.ariv24.com",
+    "hybrid.tetherops.ariv24.com",
+    "orvel.ariv24.com",
+    "sudoku.ariv24.com",
+]
 
 
 @pytest.mark.parametrize("path", HUB_PAGES)
@@ -108,7 +113,8 @@ def test_header_has_projects_tools_notes_about(client):
         assert name in content
     assert 'href="https://hybrid.tetherops.ariv24.com">tetherOps Hybrid</a>' in content
     assert 'href="https://orvel.ariv24.com">Orvel</a>' in content
-    assert "4 tools" in content
+    assert 'href="https://sudoku.ariv24.com">Sudoku Solver</a>' in content
+    assert "5 tools" in content
 
 
 def test_old_apps_url_redirects_to_tools(client):
