@@ -49,6 +49,7 @@ def test_home_links_to_projects_page(client):
     assert 'href="/projects/"' in content
     assert 'href="https://xrefcodes.com"' in content
     assert 'href="https://orvel.ariv24.com"' in content
+    assert 'href="https://sudoku.ariv24.com"' in content
     assert "ae24.online" not in content
     assert 'href="https://tetherops.ariv24.com"' in content
     assert "img/xrefcodes-logo.svg" in content
@@ -62,7 +63,16 @@ def test_home_links_to_projects_page(client):
 @pytest.mark.parametrize(
     "path, markers",
     [
-        ("/", ['id="xref-title"', 'id="tether-title"', 'id="hybrid-title"', 'id="orvel-title"']),
+        (
+            "/",
+            [
+                'id="xref-title"',
+                'id="tether-title"',
+                'id="hybrid-title"',
+                'id="orvel-title"',
+                'id="sudoku-title"',
+            ],
+        ),
         ("/projects/", ['id="tetherops"', 'id="hybrid"', 'id="orvel"']),
         ("/tools/", [f'<h3><a class="cover" href="https://{h}' for h in TOOL_HOSTS]),
     ],
