@@ -27,6 +27,7 @@
           <li class="dj-item" data-k="tether"><a class="dj-app" href="https://tetherops.ariv24.com" aria-describedby="det-tether"><span class="dj-icon">{% include "hub/_tetherops_icon.html" with size=52 %}</span><span class="dj-name">tetherOps</span></a></li>
           <li class="dj-item" data-k="hybrid"><a class="dj-app" href="https://hybrid.tetherops.ariv24.com" aria-describedby="det-hybrid"><span class="dj-icon">{% include "hub/_tetherops_icon.html" with size=52 hybrid=True %}</span><span class="dj-name">tetherOps Hybrid</span></a></li>
           <li class="dj-item" data-k="orvel"><a class="dj-app" href="https://orvel.ariv24.com" aria-describedby="det-orvel"><span class="dj-icon">{% include "hub/_orvel_icon.html" with size=52 %}</span><span class="dj-name">Orvel</span></a></li>
+          <li class="dj-item" data-k="sudoku"><a class="dj-app" href="https://sudoku.ariv24.com" aria-describedby="det-sudoku"><span class="dj-icon">{% include "hub/_sudoku_icon.html" with size=52 %}</span><span class="dj-name">Sudoku Solver</span></a></li>
         </ul>
       </div>
       <a class="dj-all" href="{% url 'hub:tools' %}"><span class="dj-icon"><span class="all-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg></span></span><span class="dj-name">All apps</span></a>
@@ -82,6 +83,19 @@
           <div class="pv-mod"><span>Orders and invoices</span><i class="on"></i></div>
           <div class="pv-mod"><span>Appointments</span><i class="on"></i></div>
           <div class="pv-mod"><span>Leave</span><i></i></div>
+        </div>
+      </div>
+      <div class="dj-det" id="det-sudoku" data-k="sudoku">
+        <div class="dj-det-text">
+          <h2 id="sudoku-title">Sudoku Solver</h2>
+          <p>Five ways to solve a sudoku, each one explained step by step.</p>
+          <p class="dj-links"><a class="text-link" href="https://sudoku.ariv24.com">Open sudoku.ariv24.com</a><a class="text-link" href="https://sudoku.ariv24.com/#how-brute">How the methods work</a></p>
+        </div>
+        <div class="pv pv-box" aria-hidden="true">
+          <div class="pv-mod"><span>Brute force</span><i class="on"></i></div>
+          <div class="pv-mod"><span>Smart guessing</span><i class="on"></i></div>
+          <div class="pv-mod"><span>Dancing Links</span><i class="on"></i></div>
+          <div class="pv-mod"><span>Logic only</span><i class="on"></i></div>
         </div>
       </div>
     </div>
