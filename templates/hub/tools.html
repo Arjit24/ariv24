@@ -16,7 +16,7 @@
     <div class="board-main">
       <div class="board-title">
         <h2>All tools</h2>
-        <span>4 tools</span>
+        <span>5 tools</span>
       </div>
 
       <ul class="app-list">
@@ -76,6 +76,20 @@
           <code class="host">orvel.ariv24.com</code>
           <span class="row-tile" aria-hidden="true">{{ arrow|safe }}</span>
         </li>
+        <li class="app-row">
+          {% include "hub/_sudoku_icon.html" with size=44 %}
+          <div class="app-body">
+            <h3><a class="cover" href="https://sudoku.ariv24.com">Sudoku Solver</a></h3>
+            <p>Solve any sudoku five ways, from brute force to Dancing Links, and read how each method works.</p>
+            <ul class="meta">
+              <li class="badge live">Live</li>
+              <li class="tag">Algorithms</li>
+              <li class="tag">Web app</li>
+            </ul>
+          </div>
+          <code class="host">sudoku.ariv24.com</code>
+          <span class="row-tile" aria-hidden="true">{{ arrow|safe }}</span>
+        </li>
       </ul>
 
       <div class="app-row ask">
@@ -96,6 +110,7 @@
           <div><dt>tetherOps</dt><dd>Stores run metadata, never warehouse data.</dd></div>
           <div><dt>tetherOps Hybrid</dt><dd>Your dbt Cloud key, logs and data stay on your machine; the website only gets run names, statuses and timings.</dd></div>
           <div><dt>Orvel</dt><dd>Your records stay on your computer or in a database you own. Staff private details are encrypted.</dd></div>
+          <div><dt>Sudoku Solver</dt><dd>Runs entirely in your browser. Puzzles are never sent anywhere.</dd></div>
         </dl>
       </section>
 
