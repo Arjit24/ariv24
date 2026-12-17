@@ -48,6 +48,6 @@ def test_500_page_renders_without_a_request():
 
 
 def test_canonical_and_og_url_drop_the_query_string(client):
-    content = client.get("/contact/?sent", HTTP_HOST="localhost").content.decode()
-    assert '<link rel="canonical" href="http://localhost/contact/">' in content
-    assert '<meta property="og:url" content="http://localhost/contact/">' in content
+    content = client.get("/about/?sent", HTTP_HOST="localhost").content.decode()
+    assert '<link rel="canonical" href="http://localhost/about/">' in content
+    assert '<meta property="og:url" content="http://localhost/about/">' in content

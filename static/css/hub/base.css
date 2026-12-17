@@ -12,7 +12,9 @@
 *, *::before, *::after { box-sizing: border-box; }
 html, body { overflow-x: clip; }
 html { scrollbar-color: var(--color-rule-2) var(--color-paper); scroll-padding-top: var(--space-3xl); -webkit-text-size-adjust: 100%; }
-@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+/* Smooth only for jumps within a page (a clicked link has focus): a page opened at #section jumps straight there, since
+   Chrome can drop a smooth scroll that starts while the page is still loading */
+@media (prefers-reduced-motion: no-preference) { html:focus-within { scroll-behavior: smooth; } }
 body {
   margin: 0; min-height: 100vh; display: flex; flex-direction: column;
   background: var(--color-paper); color: var(--color-ink);
@@ -167,6 +169,72 @@ a.badge:hover { border-color: var(--color-muted); color: var(--color-ink); }
 .app-logo { display: block; flex: none; color: var(--color-ink); }
 .cover::before { content: ""; position: absolute; inset: 0; z-index: var(--z-base); }
 
+/* Ginkgo icon (hub/_ginkgo_icon.html): the picked dot moves through the nine areas every 2.8 s with a small overshoot,
+   taking each area's colour, as Ginkgo's own logo does; the other dots dim meanwhile. The area colours are Ginkgo's
+   (packages/web/styles/app.css): its bright set on the dark tile of the light theme, its deep set on the light tile
+   of the dark theme. Under reduced motion the dot stays red at the top right. */
+.gk-pick { fill: var(--color-hybrid); transform: translate(72px, 28px); }
+:root {
+  --gk-pdf: hsl(56 100% 60%); --gk-images: hsl(174 90% 41%); --gk-data: hsl(131 43% 57%); --gk-sql: hsl(210 100% 66%);
+  --gk-dev: hsl(275 80% 71%); --gk-text: hsl(39 90% 50%); --gk-design: hsl(341 90% 67%); --gk-security: hsl(358 100% 69%); --gk-utils: hsl(0 0% 93%);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --gk-pdf: hsl(48 100% 28%); --gk-images: hsl(174 86% 28%); --gk-data: hsl(142 76% 30%); --gk-sql: hsl(211 100% 43%);
+    --gk-dev: hsl(270 72% 52%); --gk-text: hsl(24 95% 40%); --gk-design: hsl(334 82% 46%); --gk-security: hsl(358 78% 49%); --gk-utils: hsl(0 0% 9%);
+  }
+}
+:root[data-theme="dark"] {
+  --gk-pdf: hsl(48 100% 28%); --gk-images: hsl(174 86% 28%); --gk-data: hsl(142 76% 30%); --gk-sql: hsl(211 100% 43%);
+  --gk-dev: hsl(270 72% 52%); --gk-text: hsl(24 95% 40%); --gk-design: hsl(334 82% 46%); --gk-security: hsl(358 78% 49%); --gk-utils: hsl(0 0% 9%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gk .gk-dots { opacity: 0.38; }
+  .gk .gk-pick { animation: gk-hop 25.2s infinite, gk-tint 25.2s infinite; }
+  @keyframes gk-hop {
+    0% { transform: translate(72px, 28px); }
+    9.325% { transform: translate(72px, 28px); animation-timing-function: cubic-bezier(0.3, 1.3, 0.5, 1); }
+    11.111% { transform: translate(28px, 50px); }
+    20.437% { transform: translate(28px, 50px); animation-timing-function: cubic-bezier(0.3, 1.3, 0.5, 1); }
+    22.222% { transform: translate(50px, 50px); }
+    31.548% { transform: translate(50px, 50px); animation-timing-function: cubic-bezier(0.3, 1.3, 0.5, 1); }
+    33.333% { transform: translate(72px, 50px); }
+    42.659% { transform: translate(72px, 50px); animation-timing-function: cubic-bezier(0.3, 1.3, 0.5, 1); }
+    44.444% { transform: translate(28px, 72px); }
+    53.770% { transform: translate(28px, 72px); animation-timing-function: cubic-bezier(0.3, 1.3, 0.5, 1); }
+    55.556% { transform: translate(50px, 72px); }
+    64.881% { transform: translate(50px, 72px); animation-timing-function: cubic-bezier(0.3, 1.3, 0.5, 1); }
+    66.667% { transform: translate(72px, 72px); }
+    75.992% { transform: translate(72px, 72px); animation-timing-function: cubic-bezier(0.3, 1.3, 0.5, 1); }
+    77.778% { transform: translate(28px, 28px); }
+    87.103% { transform: translate(28px, 28px); animation-timing-function: cubic-bezier(0.3, 1.3, 0.5, 1); }
+    88.889% { transform: translate(50px, 28px); }
+    98.214% { transform: translate(50px, 28px); animation-timing-function: cubic-bezier(0.3, 1.3, 0.5, 1); }
+    100.000% { transform: translate(72px, 28px); }
+  }
+  @keyframes gk-tint {
+    0% { fill: var(--gk-data); }
+    9.325% { fill: var(--gk-data); }
+    11.111% { fill: var(--gk-sql); }
+    20.437% { fill: var(--gk-sql); }
+    22.222% { fill: var(--gk-dev); }
+    31.548% { fill: var(--gk-dev); }
+    33.333% { fill: var(--gk-text); }
+    42.659% { fill: var(--gk-text); }
+    44.444% { fill: var(--gk-design); }
+    53.770% { fill: var(--gk-design); }
+    55.556% { fill: var(--gk-security); }
+    64.881% { fill: var(--gk-security); }
+    66.667% { fill: var(--gk-utils); }
+    75.992% { fill: var(--gk-utils); }
+    77.778% { fill: var(--gk-pdf); }
+    87.103% { fill: var(--gk-pdf); }
+    88.889% { fill: var(--gk-images); }
+    98.214% { fill: var(--gk-images); }
+    100.000% { fill: var(--gk-data); }
+  }
+}
+
 /* tetherOps icon: a pulse travels from the job to its target, which turns green */
 .to-logo { display: grid; place-items: center; border-radius: 19%; background: var(--color-paper-3); box-shadow: inset 0 0 0 1px var(--color-rule-2); color: var(--color-ink); }
 .to-logo svg { width: 70%; height: 70%; }
@@ -201,6 +269,16 @@ a.badge:hover { border-color: var(--color-muted); color: var(--color-ink); }
 .page-head { display: grid; gap: var(--space-md); padding-block: var(--space-2xl) var(--space-xl); }
 .page-head h1 { font-size: clamp(2rem, 1.6vw + 1.25rem, 2.75rem); line-height: 1.06; }
 .lead { font-size: var(--text-lg); line-height: 1.5; max-width: 56ch; color: var(--color-ink-2); }
+
+/* The app categories under a page's head (hub/_cat_nav.html), in the order the home page shows them; each jumps to its section */
+.cat-nav { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-top: var(--space-2xs); }
+.cat-nav a {
+  padding: var(--space-2xs) var(--space-md); font-size: var(--text-sm); font-weight: 500; color: var(--color-ink-2);
+  border: var(--rule-hair) solid var(--color-rule-2); border-radius: var(--radius-chip);
+  transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+}
+.cat-nav a:hover { color: var(--color-paper); background: var(--color-ink); border-color: var(--color-ink); }
+.app-group, .project-group { scroll-margin-top: var(--space-xl); }
 .crumbs { font-size: var(--text-sm); color: var(--color-muted); }
 .crumbs a { text-decoration: underline var(--rule-hair) var(--color-rule-2); text-underline-offset: 0.25em; }
 .crumbs a:hover { color: var(--color-accent); }

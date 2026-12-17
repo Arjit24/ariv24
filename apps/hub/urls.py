@@ -11,5 +11,6 @@ urlpatterns = [
     path("tools/", views.ToolsView.as_view(), name="tools"),
     path("apps/", RedirectView.as_view(pattern_name="hub:tools", permanent=True)),
     path("about/", views.AboutView.as_view(), name="about"),
-    path("contact/", views.ContactView.as_view(), name="contact"),
+    # Contact is now the last section of About
+    path("contact/", RedirectView.as_view(url="/about/#contact", permanent=True)),
 ]

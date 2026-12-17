@@ -31,20 +31,19 @@ class ToolsView(TemplateView):
     template_name = "hub/tools.html"
 
 
-class AboutView(TemplateView):
-    template_name = "hub/about.html"
-
-
 def client_ip(request):
     # Caddy sets X-Forwarded-For to the address it saw, so the last entry is the one to trust.
     forwarded = request.META.get("HTTP_X_FORWARDED_FOR", "")
     return forwarded.split(",")[-1].strip() or request.META.get("REMOTE_ADDR", "")
 
 
-class ContactView(FormView):
-    """Emails each message to CONTACT_TO_EMAIL. Nothing is stored; message text is never logged."""
+class AboutView(FormView):
+    """About, with the contact form at #contact (/contact/ redirects there).
 
-    template_name = "hub/contact.html"
+    Emails each message to CONTACT_TO_EMAIL. Nothing is stored; message text is never logged.
+    """
+
+    template_name = "hub/about.html"
     form_class = ContactForm
 
     def get_context_data(self, **kwargs):
@@ -54,11 +53,11 @@ class ContactView(FormView):
 
     def post(self, request, *args, **kwargs):
         if not settings.CONTACT_FORM_ENABLED:
-            return redirect("hub:contact")
+            return redirect(reverse("hub:about") + "#contact")
         return super().post(request, *args, **kwargs)
 
     def form_valid(self, form):
-        done = redirect(reverse("hub:contact") + "?sent")
+        done = redirect(reverse("hub:about") + "?sent#contact")
         data = form.cleaned_data
         if data["website"]:
             return done  # a bot; act as if it worked

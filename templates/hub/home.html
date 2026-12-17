@@ -5,138 +5,116 @@
 {% block head %}<link rel="stylesheet" href="{% static 'css/home.css' %}">{% endblock %}
 
 {% block content %}
-{% comment %}Home: the first screen is a desktop. The headline near the top; the apps in a dock under it, with All apps (the
-   Tools page) at its end; one app's details always open under the dock, the first until another is pointed at
-   (home-dock.js); then the stack, the latest notes and a way to say hello. A new app is one more dock item and one more details card. Details live on /projects/.{% endcomment %}
-<section class="desk" aria-labelledby="hero-title">
-  <div class="desk-hero">
-    <span class="desk-mark" aria-hidden="true">{% include "_brand_mark.html" %}</span>
-    <h1 id="hero-title">Building data tools and the systems around them.</h1>
-    <p class="lede">{% if site_owner.name %}Hi, I’m {{ site_owner.name }}. {% endif %}Web applications for working with data, built end to end.</p>
-    <div class="actions">
-      <a class="btn primary" href="{% url 'hub:contact' %}">Get in touch</a>
-      <a class="btn" href="{% url 'hub:projects' %}">See the projects</a>
-    </div>
-  </div>
+{% comment %}Home, brand first: one screen with the mark and the headline; then the work as one row per category, each naming
+   its apps (each name opens the app) and leading to that category's write-ups; then how the apps are built; then notes,
+   projects and a way to say hello. The categories, their order and their ids match the Apps and Projects pages.
+   A new app is one more chip in its row; a new category is one more row.{% endcomment %}
+{% with go='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>' %}
+<section class="hero" aria-labelledby="hero-title">
+  <span class="hero-mark" aria-hidden="true">{% include "_brand_mark.html" %}</span>
+  <h1 id="hero-title">Building data tools and the systems around them.</h1>
+  <p class="hero-lede">{% if site_owner.name %}Hi, I’m {{ site_owner.name }}. {% endif %}Web applications for working with data, built end to end.</p>
+  <a class="hero-cue" href="#work">See the work<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+</section>
 
-  <div class="dock-wrap" data-dock-wrap>
-    <nav class="dock" aria-label="The apps" data-dock>
-      <div class="dj-viewport">
-        <ul class="dj-row" data-dock-row>
-          <li class="dj-item" data-k="xref"><a class="dj-app" href="https://xrefcodes.com" aria-describedby="det-xref"><span class="dj-icon">{% include "hub/_xref_icon.html" with size=52 %}</span><span class="dj-name">XrefCodes</span></a></li>
-          <li class="dj-item" data-k="tether"><a class="dj-app" href="https://tetherops.ariv24.com" aria-describedby="det-tether"><span class="dj-icon">{% include "hub/_tetherops_icon.html" with size=52 %}</span><span class="dj-name">tetherOps</span></a></li>
-          <li class="dj-item" data-k="hybrid"><a class="dj-app" href="https://hybrid.tetherops.ariv24.com" aria-describedby="det-hybrid"><span class="dj-icon">{% include "hub/_tetherops_icon.html" with size=52 hybrid=True %}</span><span class="dj-name">tetherOps Hybrid</span></a></li>
-          <li class="dj-item" data-k="orvel"><a class="dj-app" href="https://orvel.ariv24.com" aria-describedby="det-orvel"><span class="dj-icon">{% include "hub/_orvel_icon.html" with size=52 %}</span><span class="dj-name">Orvel</span></a></li>
-          <li class="dj-item" data-k="sudoku"><a class="dj-app" href="https://sudoku.ariv24.com" aria-describedby="det-sudoku"><span class="dj-icon">{% include "hub/_sudoku_icon.html" with size=52 %}</span><span class="dj-name">Sudoku Solver</span></a></li>
-          <li class="dj-item" data-k="ginkgo"><a class="dj-app" href="https://ginkgo.ariv24.com" aria-describedby="det-ginkgo"><span class="dj-icon">{% include "hub/_ginkgo_icon.html" with size=52 %}</span><span class="dj-name">Ginkgo</span></a></li>
-        </ul>
+<section class="home-sec work reveal" id="work" aria-labelledby="work-title">
+  <header class="sec-top">
+    <h2 id="work-title" class="kicker">The work</h2>
+    <a class="text-link" href="{% url 'hub:tools' %}">All apps</a>
+  </header>
+  <ul class="cats">
+    <li class="cat">
+      <div class="cat-head">
+        <h3><a class="cover" href="{% url 'hub:projects' %}#business">Business</a></h3>
+        <p>For healthcare teams and small businesses.</p>
       </div>
-      <a class="dj-all" href="{% url 'hub:tools' %}"><span class="dj-icon"><span class="all-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg></span></span><span class="dj-name">All apps</span></a>
-    </nav>
+      <ul class="cat-apps" aria-label="Business apps">
+        <li><a class="chip" href="https://xrefcodes.com"><span class="chip-icon">{% include "hub/_xref_icon.html" with size=28 %}</span>XrefCodes</a></li>
+        <li><a class="chip" href="https://orvel.ariv24.com"><span class="chip-icon">{% include "hub/_orvel_icon.html" with size=28 %}</span>Orvel</a></li>
+      </ul>
+      <span class="cat-go" aria-hidden="true">Learn more{{ go|safe }}</span>
+    </li>
+    <li class="cat">
+      <div class="cat-head">
+        <h3><a class="cover" href="{% url 'hub:projects' %}#data-tools">Data tools</a></h3>
+        <p>For files, data and pipelines.</p>
+      </div>
+      <ul class="cat-apps" aria-label="Data tools apps">
+        <li><a class="chip" href="https://ginkgo.ariv24.com/#/"><span class="chip-icon">{% include "hub/_ginkgo_icon.html" with size=28 %}</span>Ginkgo</a></li>
+        <li><a class="chip" href="https://tetherops.ariv24.com"><span class="chip-icon">{% include "hub/_tetherops_icon.html" with size=28 %}</span>tetherOps</a></li>
+      </ul>
+      <span class="cat-go" aria-hidden="true">Learn more{{ go|safe }}</span>
+    </li>
+    <li class="cat">
+      <div class="cat-head">
+        <h3><a class="cover" href="{% url 'hub:projects' %}#fun">Fun</a></h3>
+        <p>Puzzles and experiments.</p>
+      </div>
+      <ul class="cat-apps" aria-label="Fun apps">
+        <li><a class="chip" href="https://sudoku.ariv24.com"><span class="chip-icon">{% include "hub/_sudoku_icon.html" with size=28 %}</span>Sudoku Solver</a></li>
+      </ul>
+      <span class="cat-go" aria-hidden="true">Learn more{{ go|safe }}</span>
+    </li>
+  </ul>
+</section>
 
-    <div class="dj-dets" data-dets>
-      <div class="dj-det" id="det-xref" data-k="xref">
-        <div class="dj-det-text">
-          <h2 id="xref-title">XrefCodes</h2>
-          <p>Search healthcare codes, build value sets, generate SQL.</p>
-          <p class="dj-links"><a class="text-link" href="https://xrefcodes.com">Open xrefcodes.com</a><a class="text-link" href="{% url 'hub:projects' %}#xrefcodes">Read the write-up</a></p>
-        </div>
-        <div class="pv" aria-hidden="true">
-          <div class="pv-box pv-q"><code>E11.9</code><small>ICD-10-CM</small></div>
-          <div class="pv-box pv-hit"><code>E11.9</code><span>Type 2 diabetes mellitus without complications</span></div>
-        </div>
-      </div>
-      <div class="dj-det" id="det-tether" data-k="tether">
-        <div class="dj-det-text">
-          <h2 id="tether-title">tetherOps</h2>
-          <p>dbt Cloud jobs as pipelines that re-run only what failed.</p>
-          <p class="dj-links"><a class="text-link" href="https://tetherops.ariv24.com">Open tetherops.ariv24.com</a><a class="text-link" href="{% url 'hub:projects' %}#tetherops">Read the write-up</a></p>
-        </div>
-        <div class="pv pv-box" aria-hidden="true">
-          <ol class="pv-log">
-            <li class="run"><code>02:07</code><i>▸</i><span>fct_revenue running</span></li>
-            <li class="bad"><code>02:14</code><i>✗</i><span>fct_revenue failed</span></li>
-            <li class="run"><code>02:14</code><i>↻</i><span>Smart Retry</span></li>
-            <li class="ok"><code>02:31</code><i>✓</i><span>Succeeded on retry</span></li>
-          </ol>
-        </div>
-      </div>
-      <div class="dj-det" id="det-hybrid" data-k="hybrid">
-        <div class="dj-det-text">
-          <h2 id="hybrid-title">tetherOps Hybrid</h2>
-          <p>Runs on your machine; your team follows along online.</p>
-          <p class="dj-links"><a class="text-link" href="https://hybrid.tetherops.ariv24.com">Open Hybrid</a><a class="text-link" href="{% url 'hub:projects' %}#hybrid">Read the write-up</a></p>
-        </div>
-        <div class="pv pv-sync" aria-hidden="true">
-          <div class="pv-box"><small>Your machine</small><b>Nightly close</b><span class="ok">Succeeded</span></div>
-          <span class="wire"></span>
-          <div class="pv-box"><small>Team dashboard</small><b>Nightly close</b><span class="ok">Synced just now</span></div>
-        </div>
-      </div>
-      <div class="dj-det" id="det-orvel" data-k="orvel">
-        <div class="dj-det-text">
-          <h2 id="orvel-title">Orvel</h2>
-          <p>One app to run a small business, with the data kept by the business.</p>
-          <p class="dj-links"><a class="text-link" href="https://orvel.ariv24.com">Open orvel.ariv24.com</a><a class="text-link" href="{% url 'hub:projects' %}#orvel">Read the write-up</a></p>
-        </div>
-        <div class="pv pv-box" aria-hidden="true">
-          <div class="pv-mod"><span>Contacts</span><i class="on"></i></div>
-          <div class="pv-mod"><span>Orders and invoices</span><i class="on"></i></div>
-          <div class="pv-mod"><span>Appointments</span><i class="on"></i></div>
-          <div class="pv-mod"><span>Leave</span><i></i></div>
-        </div>
-      </div>
-      <div class="dj-det" id="det-sudoku" data-k="sudoku">
-        <div class="dj-det-text">
-          <h2 id="sudoku-title">Sudoku Solver</h2>
-          <p>Five ways to solve a sudoku, each one explained step by step.</p>
-          <p class="dj-links"><a class="text-link" href="https://sudoku.ariv24.com">Open sudoku.ariv24.com</a><a class="text-link" href="https://sudoku.ariv24.com/#how-brute">How the methods work</a></p>
-        </div>
-        <div class="pv pv-box" aria-hidden="true">
-          <div class="pv-mod"><span>Brute force</span><i class="on"></i></div>
-          <div class="pv-mod"><span>Smart guessing</span><i class="on"></i></div>
-          <div class="pv-mod"><span>Dancing Links</span><i class="on"></i></div>
-          <div class="pv-mod"><span>Logic only</span><i class="on"></i></div>
-        </div>
-      </div>
-      <div class="dj-det" id="det-ginkgo" data-k="ginkgo">
-        <div class="dj-det-text">
-          <h2 id="ginkgo-title">Ginkgo</h2>
-          <p>57 browser tools for files and data that never upload them.</p>
-          <p class="dj-links"><a class="text-link" href="https://ginkgo.ariv24.com">Open ginkgo.ariv24.com</a><a class="text-link" href="{% url 'hub:projects' %}#ginkgo">Read the write-up</a></p>
-        </div>
-        <div class="pv pv-box" aria-hidden="true">
-          <div class="pv-mod"><span>PDF and images</span><i class="on"></i></div>
-          <div class="pv-mod"><span>Data and SQL</span><i class="on"></i></div>
-          <div class="pv-mod"><span>Text and developer</span><i class="on"></i></div>
-          <div class="pv-mod"><span>Uploads</span><i></i></div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="desk-foot">
-    <div class="strip">
-      <h2 class="strip-label">Built with</h2>
-      <div class="stack">{% include "hub/_stack_icons.html" %}</div>
-    </div>
-    <div class="desk-links">
-      <section class="desk-notes" aria-labelledby="notes-title">
-        <h2 id="notes-title">Notes</h2>
-        {% for note in notes|slice:":2" %}
-        <a href="{% if note.is_live %}{{ note.get_absolute_url }}{% else %}{% url 'notes:list' %}{% endif %}">{{ note.title }}{% if not note.is_live %} (soon){% endif %}</a>
-        {% endfor %}
-        <a class="more" href="{% url 'notes:list' %}">All notes</a>
-      </section>
-      <section class="desk-hello" aria-labelledby="hello-title">
-        <h2 id="hello-title">Say hello</h2>
-        <p>Questions about a tool, an idea for one, or work on data.</p>
-        {% if site_owner.email %}<a class="mail" href="mailto:{{ site_owner.email }}">{{ site_owner.email }}</a>{% endif %}
-        <a class="more" href="{% url 'hub:contact' %}">Send a message</a>
-      </section>
-    </div>
+<section class="home-sec how reveal" aria-labelledby="how-title">
+  <header class="sec-top">
+    <h2 id="how-title" class="kicker">How I build</h2>
+  </header>
+  <ol class="pillars">
+    <li>
+      <span class="pillar-n">01</span>
+      <h3>Your data stays yours</h3>
+      <p>Each app keeps only what it needs to run.</p>
+      <p class="pillar-eg">Ginkgo never uploads a file. Orvel keeps records in the business’s own database. Hybrid keeps your dbt Cloud key on your machine.</p>
+    </li>
+    <li>
+      <span class="pillar-n">02</span>
+      <h3>Built end to end</h3>
+      <p>From the data model to the screens people use, and the server it all runs on.</p>
+      <p class="pillar-eg">Every app here is designed, built, hosted and kept running by one person.</p>
+    </li>
+    <li>
+      <span class="pillar-n">03</span>
+      <h3>Made for real work</h3>
+      <p>Each app does one real job, and does it well.</p>
+      <p class="pillar-eg">Healthcare codes, data pipelines, everyday files and a small business’s day.</p>
+    </li>
+  </ol>
+  <div class="strip">
+    <h3 class="strip-label">Built with</h3>
+    <div class="stack">{% include "hub/_stack_icons.html" %}</div>
   </div>
 </section>
-{% endblock %}
 
-{% block scripts %}<script src="{% static 'js/home-dock.js' %}" defer></script>{% endblock %}
+<section class="home-sec more reveal" aria-label="Notes, projects and contact">
+  <section class="more-col" aria-labelledby="notes-title">
+    <h2 id="notes-title">Notes</h2>
+    <p>What I learn while building.</p>
+    <ul class="more-list">
+      {% for note in notes|slice:":2" %}
+      <li><a href="{% if note.is_live %}{{ note.get_absolute_url }}{% else %}{% url 'notes:list' %}{% endif %}">{{ note.title }}{% if not note.is_live %} (soon){% endif %}</a></li>
+      {% endfor %}
+    </ul>
+    <a class="more-link" href="{% url 'notes:list' %}">All notes{{ go|safe }}</a>
+  </section>
+  <section class="more-col" aria-labelledby="projects-title">
+    <h2 id="projects-title">Projects</h2>
+    <p>How each app works: the problem, the design and the trade-offs.</p>
+    <ul class="more-list">
+      <li><a href="{% url 'hub:projects' %}#business">Business</a></li>
+      <li><a href="{% url 'hub:projects' %}#data-tools">Data tools</a></li>
+      <li><a href="{% url 'hub:projects' %}#fun">Fun</a></li>
+    </ul>
+    <a class="more-link" href="{% url 'hub:projects' %}">All projects{{ go|safe }}</a>
+  </section>
+  <section class="more-col" aria-labelledby="hello-title">
+    <h2 id="hello-title">Say hello</h2>
+    <p>Questions about an app, an idea for one, or work on data.</p>
+    {% if site_owner.email %}<ul class="more-list"><li><a class="mail" href="mailto:{{ site_owner.email }}">{{ site_owner.email }}</a></li></ul>{% endif %}
+    <a class="more-link" href="{% url 'hub:about' %}#contact">Send a message{{ go|safe }}</a>
+  </section>
+</section>
+{% endwith %}
+{% endblock %}
