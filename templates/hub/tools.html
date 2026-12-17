@@ -1,115 +1,123 @@
 {% extends "hub/base_hub.html" %}
 {% load static %}
-{% block title %}Tools · Ariv24{% endblock %}
-{% block description %}Apps for healthcare data and day-to-day business work, built with Django.{% endblock %}
+{% block title %}Apps · Ariv24{% endblock %}
+{% block description %}Apps for business, data tools and fun: XrefCodes, Orvel, Ginkgo, tetherOps and Sudoku Solver.{% endblock %}
 {% block head %}<link rel="stylesheet" href="{% static 'css/tools.css' %}">{% endblock %}
 
 {% block content %}
 {% with arrow='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>' %}
 <section class="apps-page" aria-labelledby="apps-title">
   <header class="page-head">
-    <h1 id="apps-title">Tools</h1>
-    <p class="lead">Tools I’ve built for healthcare data and day-to-day business work.</p>
+    <h1 id="apps-title">Apps</h1>
+    <p class="lead">Apps I’ve built, by what they’re for. Each one opens in its own site.</p>
+    {% include "hub/_cat_nav.html" %}
   </header>
 
   <div class="board">
     <div class="board-main">
-      <div class="board-title">
-        <h2>All tools</h2>
-        <span>6 tools</span>
-      </div>
-
-      <ul class="app-list">
-        <li class="app-row">
-          {% include "hub/_xref_icon.html" with size=44 %}
-          <div class="app-body">
-            <h3><a class="cover" href="https://xrefcodes.com">XrefCodes</a></h3>
-            <p>Search healthcare codes, build value sets and cohorts, and generate the SQL for your warehouse.</p>
-            <ul class="meta">
-              <li class="badge build">Beta</li>
-              <li class="tag">Healthcare data</li>
-              <li class="tag">Web app</li>
-            </ul>
-          </div>
-          <code class="host">xrefcodes.com</code>
-          <span class="row-tile" aria-hidden="true">{{ arrow|safe }}</span>
-        </li>
-        <li class="app-row">
-          {% include "hub/_tetherops_icon.html" with size=44 %}
-          <div class="app-body">
-            <h3><a class="cover" href="https://tetherops.ariv24.com">tetherOps</a></h3>
-            <p>Chain dbt Cloud jobs into scheduled pipelines, and re-run only what failed.</p>
-            <ul class="meta">
-              <li class="badge live">Live, invite only</li>
-              <li class="tag">Data pipelines</li>
-              <li class="tag">dbt Cloud</li>
-            </ul>
-          </div>
-          <code class="host">tetherops.ariv24.com</code>
-          <span class="row-tile" aria-hidden="true">{{ arrow|safe }}</span>
-        </li>
-        <li class="app-row">
-          {% include "hub/_tetherops_icon.html" with size=44 hybrid=True %}
-          <div class="app-body">
-            <h3><a class="cover" href="https://hybrid.tetherops.ariv24.com">tetherOps Hybrid</a></h3>
-            <p>The same orchestrator as an app on your own machine, which keeps your dbt Cloud key. Your team follows every run on the website.</p>
-            <ul class="meta">
-              <li class="badge build">Beta</li>
-              <li class="tag">Data pipelines</li>
-              <li class="tag">Desktop app + web</li>
-            </ul>
-          </div>
-          <code class="host">hybrid.tetherops.ariv24.com</code>
-          <span class="row-tile" aria-hidden="true">{{ arrow|safe }}</span>
-        </li>
-        <li class="app-row">
-          {% include "hub/_orvel_icon.html" with size=44 %}
-          <div class="app-body">
-            <h3><a class="cover" href="https://orvel.ariv24.com">Orvel</a></h3>
-            <p>One app for a small business: contacts, CRM, invoices, stock, projects, expenses, appointments, staff and leave. For Mac, Windows or a server.</p>
-            <ul class="meta">
-              <li class="badge live">Version 0.3.0</li>
-              <li class="tag">Business ops</li>
-              <li class="tag">Desktop app + server</li>
-            </ul>
-          </div>
-          <code class="host">orvel.ariv24.com</code>
-          <span class="row-tile" aria-hidden="true">{{ arrow|safe }}</span>
-        </li>
-        <li class="app-row">
-          {% include "hub/_sudoku_icon.html" with size=44 %}
-          <div class="app-body">
-            <h3><a class="cover" href="https://sudoku.ariv24.com">Sudoku Solver</a></h3>
-            <p>Solve any sudoku five ways, from brute force to Dancing Links, and read how each method works.</p>
-            <ul class="meta">
-              <li class="badge live">Live</li>
-              <li class="tag">Algorithms</li>
-              <li class="tag">Web app</li>
-            </ul>
-          </div>
-          <code class="host">sudoku.ariv24.com</code>
-          <span class="row-tile" aria-hidden="true">{{ arrow|safe }}</span>
-        </li>
-        <li class="app-row">
-          {% include "hub/_ginkgo_icon.html" with size=44 %}
-          <div class="app-body">
-            <h3><a class="cover" href="https://ginkgo.ariv24.com">Ginkgo</a></h3>
-            <p>57 tools for PDFs, images, CSV, SQL and text that run in your browser, chained into flows, with a command line and an MCP server for AI agents.</p>
-            <ul class="meta">
-              <li class="badge live">Live</li>
-              <li class="tag">File and data tools</li>
-              <li class="tag">Web app + CLI</li>
-            </ul>
-          </div>
-          <code class="host">ginkgo.ariv24.com</code>
-          <span class="row-tile" aria-hidden="true">{{ arrow|safe }}</span>
-        </li>
-      </ul>
+      <section class="app-group" id="business" aria-labelledby="business-title">
+        <div class="group-head">
+          <h2 id="business-title">Business</h2>
+          <p>For healthcare teams and small businesses.</p>
+        </div>
+        <ul class="app-list">
+          <li class="app-row">
+            {% include "hub/_xref_icon.html" with size=44 %}
+            <div class="app-body">
+              <h3><a class="cover" href="https://xrefcodes.com">XrefCodes</a></h3>
+              <p>Search healthcare codes, build value sets and cohorts, and generate the SQL for your warehouse.</p>
+              <ul class="meta">
+                <li class="badge build">Beta</li>
+                <li class="tag">Healthcare data</li>
+                <li class="tag">Web app</li>
+              </ul>
+            </div>
+            <code class="host">xrefcodes.com</code>
+            <span class="row-tile" aria-hidden="true">{{ arrow|safe }}</span>
+          </li>
+          <li class="app-row">
+            {% include "hub/_orvel_icon.html" with size=44 %}
+            <div class="app-body">
+              <h3><a class="cover" href="https://orvel.ariv24.com">Orvel</a></h3>
+              <p>One app for a small business: contacts, CRM, invoices, stock, projects, expenses, appointments, staff and leave. For Mac, Windows or a server.</p>
+              <ul class="meta">
+                <li class="badge live">Version 0.3.0</li>
+                <li class="tag">Business ops</li>
+                <li class="tag">Desktop app + server</li>
+              </ul>
+            </div>
+            <code class="host">orvel.ariv24.com</code>
+            <span class="row-tile" aria-hidden="true">{{ arrow|safe }}</span>
+          </li>
+        </ul>
+      </section>
+      <section class="app-group" id="data-tools" aria-labelledby="data-tools-title">
+        <div class="group-head">
+          <h2 id="data-tools-title">Data tools</h2>
+          <p>For files, data and pipelines.</p>
+        </div>
+        <ul class="app-list">
+          <li class="app-row">
+            {% include "hub/_ginkgo_icon.html" with size=44 %}
+            <div class="app-body">
+              <h3><a class="cover" href="https://ginkgo.ariv24.com/#/">Ginkgo</a></h3>
+              <p>A suite of 57 small tools for files and data that run in your browser and chain into flows. Also on the command line, and as an MCP server for AI agents.</p>
+              <ul class="areas" aria-label="Tools by area">
+                <li>PDF <b>11</b></li><li>Images <b>8</b></li><li>Data <b>10</b></li><li>SQL <b>9</b></li><li>Developer <b>4</b></li><li>Text <b>4</b></li><li>Design <b>4</b></li><li>Security <b>3</b></li><li>Utilities <b>4</b></li>
+              </ul>
+              <ul class="meta">
+                <li class="badge live">Live</li>
+                <li class="tag">File and data tools</li>
+                <li class="tag">Web app, CLI, MCP</li>
+              </ul>
+            </div>
+            <code class="host">ginkgo.ariv24.com</code>
+            <span class="row-tile" aria-hidden="true">{{ arrow|safe }}</span>
+          </li>
+          <li class="app-row">
+            {% include "hub/_tetherops_icon.html" with size=44 %}
+            <div class="app-body">
+              <h3><a class="cover" href="https://tetherops.ariv24.com">tetherOps</a></h3>
+              <p>Chain dbt Cloud jobs into scheduled pipelines, and re-run only what failed. Use it hosted, or run it on your own machine with Hybrid, which keeps your dbt Cloud key and data there.</p>
+              <ul class="meta">
+                <li class="badge live">Live, invite only</li>
+                <li class="tag">Data pipelines</li>
+                <li class="tag">dbt Cloud</li>
+                <li><a class="tag tag-link" href="https://hybrid.tetherops.ariv24.com">Hybrid desktop app</a></li>
+              </ul>
+            </div>
+            <code class="host">tetherops.ariv24.com</code>
+            <span class="row-tile" aria-hidden="true">{{ arrow|safe }}</span>
+          </li>
+        </ul>
+      </section>
+      <section class="app-group" id="fun" aria-labelledby="fun-title">
+        <div class="group-head">
+          <h2 id="fun-title">Fun</h2>
+          <p>Puzzles and experiments.</p>
+        </div>
+        <ul class="app-list">
+          <li class="app-row">
+            {% include "hub/_sudoku_icon.html" with size=44 %}
+            <div class="app-body">
+              <h3><a class="cover" href="https://sudoku.ariv24.com">Sudoku Solver</a></h3>
+              <p>Solve any sudoku five ways, from brute force to Dancing Links, and read how each method works.</p>
+              <ul class="meta">
+                <li class="badge live">Live</li>
+                <li class="tag">Algorithms</li>
+                <li class="tag">Web app</li>
+              </ul>
+            </div>
+            <code class="host">sudoku.ariv24.com</code>
+            <span class="row-tile" aria-hidden="true">{{ arrow|safe }}</span>
+          </li>
+        </ul>
+      </section>
 
       <div class="app-row ask">
         <span class="ask-mark">{% include "_brand_mark.html" %}</span>
         <div class="app-body">
-          <h3><a class="cover" href="{% url 'hub:contact' %}">Got a workflow that needs a tool?</a></h3>
+          <h3><a class="cover" href="{% url 'hub:about' %}#contact">Got a workflow that needs a tool?</a></h3>
           <p>Tell me about it.</p>
         </div>
         <span class="row-tile" aria-hidden="true">{{ arrow|safe }}</span>
@@ -121,11 +129,10 @@
         <h2 id="privacy-title">Privacy</h2>
         <dl class="rail-privacy">
           <div><dt>XrefCodes</dt><dd>Never holds patient data. Schemas are uploaded as names and types only.</dd></div>
-          <div><dt>tetherOps</dt><dd>Stores run metadata, never warehouse data.</dd></div>
-          <div><dt>tetherOps Hybrid</dt><dd>Your dbt Cloud key, logs and data stay on your machine; the website only gets run names, statuses and timings.</dd></div>
           <div><dt>Orvel</dt><dd>Your records stay on your computer or in a database you own. Staff private details are encrypted.</dd></div>
-          <div><dt>Sudoku Solver</dt><dd>Runs entirely in your browser. Puzzles are never sent anywhere.</dd></div>
           <div><dt>Ginkgo</dt><dd>Every tool runs on your device. Files are never uploaded, and there is no analytics or tracking.</dd></div>
+          <div><dt>tetherOps</dt><dd>Stores run metadata, never warehouse data. With Hybrid, your dbt Cloud key, logs and data stay on your machine; the website only gets run names, statuses and timings.</dd></div>
+          <div><dt>Sudoku Solver</dt><dd>Runs entirely in your browser. Puzzles are never sent anywhere.</dd></div>
         </dl>
       </section>
 
@@ -133,7 +140,7 @@
         <h2 id="elsewhere-title">Elsewhere</h2>
         <ul class="rail-links">
           <li><a href="{% url 'hub:about' %}"><span><b>About</b><small>Who builds these</small></span>{{ arrow|safe }}</a></li>
-          <li><a href="{% url 'hub:contact' %}"><span><b>Contact</b><small>Questions, ideas, work</small></span>{{ arrow|safe }}</a></li>
+          <li><a href="{% url 'hub:about' %}#contact"><span><b>Contact</b><small>Questions, ideas, work</small></span>{{ arrow|safe }}</a></li>
           {% if site_owner.github %}<li><a href="{{ site_owner.github }}" rel="me noopener"><span><b>GitHub</b><small>Code and experiments</small></span>{{ arrow|safe }}</a></li>{% endif %}
           {% if site_owner.linkedin %}<li><a href="{{ site_owner.linkedin }}" rel="me noopener"><span><b>LinkedIn</b><small>Work history</small></span>{{ arrow|safe }}</a></li>{% endif %}
         </ul>

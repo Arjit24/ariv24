@@ -68,6 +68,6 @@ def test_contact_form_uses_worker(client, settings, worker):
         "message": "Hi from the form.",
         "website": "",
     }
-    response = client.post("/contact/", data, HTTP_HOST="localhost")
+    response = client.post("/about/", data, HTTP_HOST="localhost")
     assert response.status_code == 302
     assert json.loads(worker[0].data)["reply_to"] == "ada@example.com"
