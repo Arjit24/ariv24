@@ -11,6 +11,7 @@ TOOL_HOSTS = [
     "hybrid.tetherops.ariv24.com",
     "orvel.ariv24.com",
     "sudoku.ariv24.com",
+    "ginkgo.ariv24.com",
 ]
 
 
@@ -55,12 +56,13 @@ def test_home_links_to_projects_page(client):
     assert 'href="https://xrefcodes.com"' in content
     assert 'href="https://orvel.ariv24.com"' in content
     assert 'href="https://sudoku.ariv24.com"' in content
+    assert 'href="https://ginkgo.ariv24.com"' in content
     assert "ae24.online" not in content
     assert 'href="https://tetherops.ariv24.com"' in content
     assert "img/xrefcodes-logo.svg" in content
     assert 'href="https://hybrid.tetherops.ariv24.com"' in content
     # Home is a peek: each tool links to its write-up, and the live demos live on the projects page.
-    for anchor in ["xrefcodes", "tetherops", "hybrid", "orvel"]:
+    for anchor in ["xrefcodes", "tetherops", "hybrid", "orvel", "ginkgo"]:
         assert f'href="/projects/#{anchor}"' in content
     assert "data-replay" not in content
 
@@ -76,9 +78,13 @@ def test_home_links_to_projects_page(client):
                 'id="hybrid-title"',
                 'id="orvel-title"',
                 'id="sudoku-title"',
+                'id="ginkgo-title"',
             ],
         ),
-        ("/projects/", ['id="tetherops"', 'id="hybrid"', 'id="orvel"', 'id="sudoku"']),
+        (
+            "/projects/",
+            ['id="tetherops"', 'id="hybrid"', 'id="orvel"', 'id="sudoku"', 'id="ginkgo"'],
+        ),
         ("/tools/", [f'<h3><a class="cover" href="https://{h}' for h in TOOL_HOSTS]),
     ],
 )
@@ -90,11 +96,13 @@ def test_apps_listed_in_order(client, path, markers):
 
 def test_projects_page_has_a_section_per_app(client):
     content = client.get("/projects/", HTTP_HOST="localhost").content.decode()
-    for anchor in ["xrefcodes", "orvel", "tetherops", "hybrid", "sudoku"]:
+    for anchor in ["xrefcodes", "orvel", "tetherops", "hybrid", "sudoku", "ginkgo"]:
         assert f'id="{anchor}"' in content
     assert "data-replay-btn" in content
     assert 'href="https://sudoku.ariv24.com"' in content
     assert "Puzzles are never sent anywhere." in content
+    assert 'href="https://ginkgo.ariv24.com"' in content
+    assert "Every tool runs on your device." in content
     assert 'href="https://tetherops.ariv24.com"' in content
     for name in ["Query Lab", "Terminology Mapper", "dbt Orchestrator", "Coming soon"]:
         assert name not in content
@@ -116,7 +124,8 @@ def test_header_has_projects_tools_notes_about(client):
     assert 'href="https://hybrid.tetherops.ariv24.com">tetherOps Hybrid</a>' in content
     assert 'href="https://orvel.ariv24.com">Orvel</a>' in content
     assert 'href="https://sudoku.ariv24.com">Sudoku Solver</a>' in content
-    assert "5 tools" in content
+    assert 'href="https://ginkgo.ariv24.com">Ginkgo</a>' in content
+    assert "6 tools" in content
 
 
 def test_old_apps_url_redirects_to_tools(client):

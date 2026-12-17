@@ -1,7 +1,7 @@
 {% extends "hub/base_hub.html" %}
 {% load static %}
 {% block title %}Projects · Ariv24{% endblock %}
-{% block description %}XrefCodes, tetherOps, tetherOps Hybrid, Orvel and Sudoku Solver: what they do and how they work.{% endblock %}
+{% block description %}XrefCodes, tetherOps, tetherOps Hybrid, Orvel, Sudoku Solver and Ginkgo: what they do and how they work.{% endblock %}
 {% block head %}<link rel="stylesheet" href="{% static 'css/hub.css' %}">{% endblock %}
 
 {% block content %}
@@ -145,6 +145,37 @@
           <li><span class="step-dot"></span><div><b>Logic + guessing</b><span><code>O(n⁴ · nᵐ)</code></span></div></li>
           <li><span class="step-dot"></span><div><b>Dancing Links</b><span><code>O(n³ · nᵐ)</code></span></div></li>
           <li><span class="step-dot"></span><div><b>Logic only</b><span><code>O(n⁴)</code></span></div></li>
+        </ol>
+      </div>
+    </div>
+  </article>
+
+  <article class="project r-5-7" id="ginkgo" aria-labelledby="ginkgo-title">
+    <div class="project-copy">
+      <div class="app-id">
+        {% include "hub/_ginkgo_icon.html" with size=48 %}
+        <h2 id="ginkgo-title">Ginkgo</h2>
+        <span class="badge live">Live</span>
+      </div>
+      <p class="project-lede">57 everyday tools for files and data that run in your browser: PDF, images, CSV and JSON, SQL, text, design, security and developer tools. Your files are never uploaded, because there is no server to upload them to.</p>
+      <ul class="features">
+        <li><strong>Flows.</strong> Chain tools like Unix pipes, typed in a command bar or built by drag and drop, such as <code>data csv-clean | data csv-json</code>. Drop a folder and the flow runs on every file, then download the results as a zip.</li>
+        <li><strong>SQL without a database.</strong> Format, lint and translate SQL between dialects, diff two schemas, turn a CSV into inserts or a dbt model, or query a CSV with its own SELECT engine.</li>
+        <li><strong>Works offline.</strong> Install it as an app, or save it as a single HTML file. Sessions keep each tool’s options and text, so you pick up where you left off.</li>
+        <li><strong>For AI agents and scripts.</strong> The same tools on the command line as <code>kit</code>, and a local MCP server for agents such as Claude Code, which runs the work on your machine instead of in the agent’s context.</li>
+      </ul>
+      <p class="note">{{ lock|safe }}Every tool runs on your device. No analytics, tracking, cookies or third-party requests, enforced by a strict Content Security Policy.</p>
+      <p class="built">Built with plain JavaScript and no npm dependencies, plus Node.js for the command line and MCP server.</p>
+      <div class="actions"><a class="btn" href="https://ginkgo.ariv24.com">Visit ginkgo.ariv24.com</a></div>
+    </div>
+    <div class="project-visual still" aria-hidden="true">
+      <div class="panel-bar"><b>A flow on a folder</b><span>On your device</span></div>
+      <div class="visual-body">
+        <ol class="flow">
+          <li class="done"><span class="step-dot"></span><div><b>Drop a folder</b><span><code>exports/ · 12 CSV files</code></span></div></li>
+          <li class="done"><span class="step-dot"></span><div><b>Clean</b><span><code>data csv-clean</code></span></div></li>
+          <li class="done"><span class="step-dot"></span><div><b>Convert</b><span><code>data csv-json</code></span></div></li>
+          <li class="done"><span class="step-dot"></span><div><b>Download</b><span><code>results.zip · 12 JSON files</code></span></div></li>
         </ol>
       </div>
     </div>
