@@ -1,16 +1,11 @@
 /* Hub design tokens (ariv24.com and its notes). Two layouts a visitor switches between (html[data-v]):
-   A is warm and set in Onest, B is cool and set in Figtree; dark mode is shared. Each app keeps its own hue,
+   A is warm, B is cool, both set in Atkinson Hyperlegible Next; dark mode is shared. Each app keeps its own hue,
    set as style="--h: N" wherever it appears (apps/hub/catalog.py), and the tints below come from it.
    Self-hosted fonts, SIL OFL 1.1 (see fonts/FONTS-LICENSE.txt). xrefcodes.com keeps static/css/tokens.css. */
 
 @font-face {
-  font-family: "Onest";
-  src: url("../../fonts/Onest-Variable.woff2") format("woff2");
-  font-weight: 400 600; font-style: normal; font-display: swap;
-}
-@font-face {
-  font-family: "Figtree";
-  src: url("../../fonts/Figtree-Variable.woff2") format("woff2");
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("../../fonts/AtkinsonHyperlegibleNext-Variable.woff2") format("woff2");
   font-weight: 400 700; font-style: normal; font-display: swap;
 }
 @font-face {
@@ -42,9 +37,9 @@
   --shadow: oklch(20% 0.01 265 / 0.07);
   --shadow-2: oklch(20% 0.02 265 / 0.18);
   --t-l: 94%; --t-c: 0.04; --t2-l: 96%; --t2-c: 0.022; --ti-l: 40%; --ti-c: 0.1; --tm-l: 60%; --tm-c: 0.13;
-  --font: "Onest", ui-sans-serif, system-ui, sans-serif;
+  --font: "Atkinson Hyperlegible Next", ui-sans-serif, system-ui, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, monospace;
-  --head-w: 600; --head-track: -0.035em; --name-w: 600; --btn-w: 500;
+  --head-w: 600; --head-track: -0.02em; --name-w: 600; --btn-w: 500;
   --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 20px; --sp-6: 24px; --sp-7: 28px; --sp-8: 32px;
   --sp-10: 40px; --sp-12: 48px; --sp-14: 56px; --sp-16: 64px; --sp-20: 80px; --sp-24: 96px; --sp-28: 112px;
   --gutter: var(--sp-10);
@@ -54,8 +49,7 @@
 html[data-v="b"] {
   --base-h: 265; --base-c: 0.003; --paper-l: 99.2%;
   --ink: var(--ink-cool); --ink-2: var(--ink-2-cool); --muted: var(--muted-cool);
-  --font: "Figtree", ui-sans-serif, system-ui, sans-serif;
-  --head-w: 500; --head-track: -0.04em; --name-w: 700; --btn-w: 600;
+  --head-w: 500; --head-track: -0.02em; --name-w: 700; --btn-w: 600;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {

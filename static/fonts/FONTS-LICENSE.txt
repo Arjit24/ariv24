@@ -1,10 +1,9 @@
 The hub's fonts, self-hosted so ariv24.com makes no third-party requests. Each is the Latin subset
 served by Google Fonts, and each is licensed under the SIL Open Font License, Version 1.1
-(https://openfontlicense.org; the full text is in GEIST-LICENSE.txt, after Geist's copyright line).
+(https://openfontlicense.org; the full text is in ATKINSON-LICENSE.txt and GEIST-LICENSE.txt).
 
-- Onest-Variable.woff2 (weights 400-600): Copyright 2021 The Onest Project Authors
-  (https://github.com/simpals/onest)
-- Figtree-Variable.woff2 (weights 400-700): Copyright 2022 The Figtree Project Authors
-  (https://github.com/erikdkennedy/figtree)
+- AtkinsonHyperlegibleNext-Variable.woff2 (weights 400-700): Copyright 2020-2024 The Atkinson
+  Hyperlegible Next Project Authors (https://github.com/googlefonts/atkinson-hyperlegible-next);
+  its licence is ATKINSON-LICENSE.txt
 - JetBrainsMono-Regular.woff2 (weight 400): Copyright 2020 The JetBrains Mono Project Authors
   (https://github.com/JetBrains/JetBrainsMono)

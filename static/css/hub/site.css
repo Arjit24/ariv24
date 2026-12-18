@@ -513,7 +513,7 @@ html[data-v="b"] .mini a:hover { transform: translateY(-4px); }
   html[data-v="a"] .hero { display: block; }
   .viewer, .hero__hint { display: none; }
   h1, .article h1 { font-size: 38px; }
-  html[data-v="b"] h1, html[data-v="b"] .article h1 { font-size: 42px; }
+  html[data-v="b"] h1, html[data-v="b"] .article h1 { font-size: 40px; }
   html[data-v="b"] .page-head__intro, html[data-v="b"] .hero__intro { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); padding-top: var(--sp-4); }
   html[data-v="b"] .chips { margin-top: var(--sp-8); }
   .page-head { padding-block: var(--sp-6) var(--sp-10); }
