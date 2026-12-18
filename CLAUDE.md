@@ -12,9 +12,9 @@ The full roadmap is in `PROJECT_PLAN.md`; update it as decisions are made.
 - Stack: Python 3.12, Django 5.2, Postgres 16, gunicorn + WhiteNoise, Docker Compose on a shared Netcup VPS (HTTPS via the shared Caddy in `/srv/proxy`; see `docs/DEPLOY.md`).
 - Design tokens: xrefcodes.com uses `static/css/tokens.css` + `base.css` (Geist). The hub (ariv24.com and notes) uses
   `static/css/hub/tokens.css` + `hub/site.css` in two layouts a visitor switches (`html[data-v]`, kept in localStorage
-  `layout`, applied before paint in `base_hub.html`): **A** (default) warm paper in Onest, app lists beside a live
-  preview; **B** cool paper in Figtree, one colour panel per app. Fonts are self-hosted (`static/fonts/`, OFL); no
-  third-party requests. `static/js/hub.js` runs the switch, category chips, A's preview and the section highlight.
+  `layout`, applied before paint in `base_hub.html`): **A** (default) warm paper, app lists beside a live preview;
+  **B** cool paper, one colour panel per app. Both are set in Atkinson Hyperlegible Next, with JetBrains Mono for
+  code. Fonts are self-hosted (`static/fonts/`, OFL); no third-party requests. `static/js/hub.js` runs the switch, category chips, A's preview and the section highlight.
   The hub tokens also define the older names (`--text`, `--border`, `--accent`…) so notes diagrams keep working.
 - Apps: one list in `apps/hub/catalog.py` feeds every hub page. A new app is one `App` entry (key, category, hue,
   icon partial, screenshot in `static/img/shots/`, texts, privacy, status, stack); each element showing it gets
