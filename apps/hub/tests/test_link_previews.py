@@ -21,9 +21,7 @@ def tag(body, name):
     return html.unescape(re.search(rf"<{name}>(.*?)</{name}>", body, re.S).group(1)).strip()
 
 
-@pytest.mark.parametrize(
-    "url", ["/", "/tools/", "/projects/", "/notes/", "/about/", "/no-such-page/"]
-)
+@pytest.mark.parametrize("url", ["/", "/projects/", "/notes/", "/about/", "/no-such-page/"])
 def test_hub_pages_have_link_previews(client, url):
     body = client.get(url, HTTP_HOST="localhost").content.decode()
     assert meta(body, "og:title") == tag(body, "title")

@@ -1,62 +1,66 @@
 {% extends "hub/base_hub.html" %}
 {% block title %}{% block og_title %}Projects · Ariv24{% endblock %}{% endblock %}
-{% block description %}{% block og_description %}XrefCodes, Orvel, Ginkgo, tetherOps and Sudoku Solver: what they do and how they work.{% endblock %}{% endblock %}
+{% block description %}{% block og_description %}XrefCodes, Orvel, Ginkgo, tetherOps and Sudoku Solver: the problem each one solves, the decisions behind it, and where it stands.{% endblock %}{% endblock %}
 {% block page %}projects{% endblock %}
-
 {% block content %}
-{% comment %}Projects: a write-up per app (apps/hub/catalog.py) by category, with its whole screen, what happens to your data
-   and what it's built with. Parts of an app (tetherOps Hybrid) follow inside it. Layout A has a sticky index beside them.{% endcomment %}
+{% comment %}Projects: a short case study per app (apps/hub/catalog.py) by category: problem, key decisions, where it stands,
+   what's next, then what happens to your data, what it's built with and its published notes (by Note.site). Parts of
+   an app (tetherOps Hybrid) follow inside it. The old Apps page (/tools/) redirects here. Layout A has a sticky index
+   beside the case studies; the chips filter both (static/js/hub.js).{% endcomment %}
 {% with lock='<svg class="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>' %}
   <header class="page-head container">
     <div class="page-head__intro">
-      <h1>What I’m building</h1>
-      <p class="lead">Working apps, each built end to end, from the data model to the screens people use.</p>
+      <h1>Projects</h1>
+      <p class="lead">Five working apps, each built end to end. For each one: the problem, the decisions that shaped it, where it stands and what comes next.</p>
     </div>
+    {% include "hub/_chips.html" %}
   </header>
-
   <div class="projects container">
     <nav class="pindex" aria-label="Projects" data-spy>
       <ul>
-        {% for g in groups %}{% if g.apps %}<li class="pindex__group"><span class="pindex__label">{{ g.category.name }}</span><ul>{% for app in g.apps %}<li><a href="#{{ app.key }}" style="--h: {{ app.hue }}">{% include "hub/_app_icon.html" with size=24 %}<span>{{ app.name }}</span></a></li>{% endfor %}</ul></li>{% endif %}{% endfor %}
+        {% for g in cases %}{% if g.apps %}<li class="pindex__group" data-group="{{ g.category.key }}"><span class="pindex__label">{{ g.category.name }}</span><ul>{% for c in g.apps %}{% with app=c.app %}<li class="pindex__app" data-cat="{{ app.category }}"><a href="#{{ app.key }}" style="--h: {{ app.hue }}">{% include "hub/_app_icon.html" with size=24 %}<span>{{ app.name }}</span></a></li>{% endwith %}{% endfor %}</ul></li>{% endif %}{% endfor %}
       </ul>
     </nav>
     <div class="projects__main">
-      {% for g in groups %}{% if g.apps %}
+      {% for g in cases %}{% if g.apps %}
+      <section class="pgroup-wrap" data-group="{{ g.category.key }}" aria-labelledby="{{ g.category.key }}">
       <h2 class="pgroup" id="{{ g.category.key }}">{{ g.category.name }} <span>{{ g.category.blurb }}</span></h2>
-      {% for app in g.apps %}
-      <article class="proj" id="{{ app.key }}" style="--h: {{ app.hue }}" aria-labelledby="{{ app.key }}-h">
+      {% for c in g.apps %}{% with app=c.app %}
+      <article class="proj" id="{{ app.key }}" data-cat="{{ app.category }}" style="--h: {{ app.hue }}" aria-labelledby="{{ app.key }}-h">
         <div class="proj__top">
           <div class="proj__intro">
             <header class="proj__head">{% include "hub/_app_icon.html" with size=48 %}<h3 id="{{ app.key }}-h">{{ app.name }}</h3><span class="badge">{{ app.status }}</span></header>
-            <p class="proj__lede">{{ app.lede }}</p>
+            <p class="proj__lede">{{ app.desc }}</p>
             <a class="btn" href="{{ app.href }}">{{ app.cta }}</a>
           </div>
           {% if app.shot %}{% include "hub/_frame.html" %}{% endif %}
         </div>
-        <ul class="feats">{% for title, text in app.features %}<li><b>{{ title }}</b> {{ text|safe }}</li>{% endfor %}</ul>
-        <div class="facts">
-          {% if app.note %}<div class="facts__item"><p class="facts__label">{{ lock|safe }}Your data</p><p>{{ app.note }}</p></div>{% endif %}
-          <div class="facts__item"><p class="facts__label">Built with</p><ul class="techs">{% for t in app.techs %}{% include "hub/_tech.html" %}{% endfor %}</ul></div>
+        <div class="cs">
+          <section class="cs__step"><h4>The problem</h4><p>{{ app.problem|safe }}</p></section>
+          <section class="cs__step"><h4>Key decisions</h4><ul>{% for d in app.decisions %}<li>{{ d|safe }}</li>{% endfor %}</ul></section>
+          <section class="cs__step"><h4>Where it stands</h4><ul>{% for r in app.result %}<li>{{ r|safe }}</li>{% endfor %}</ul></section>
+          <section class="cs__step"><h4>What’s next</h4><p>{{ app.next|safe }}</p></section>
         </div>
-        {% for part in app.parts %}
+        {% include "hub/_facts.html" with app=app notes=c.notes %}
+        {% for p in c.parts %}{% with part=p.app %}
         <section class="sub" id="{{ part.key }}" aria-labelledby="{{ part.key }}-h">
           <header class="sub__head">{% include "hub/_app_icon.html" with app=part size=36 %}<h4 id="{{ part.key }}-h">{{ part.name }}</h4><span class="badge">{{ part.status }}</span></header>
-          <p class="sub__lede">{{ part.lede }}</p>
-          {% if part.sync %}<dl class="sync">{% for label, text in part.sync %}<div><dt>{{ label }}</dt><dd>{{ text }}</dd></div>{% endfor %}</dl>{% endif %}
-          <ul class="feats">{% for title, text in part.features %}<li><b>{{ title }}</b> {{ text|safe }}</li>{% endfor %}</ul>
-          <div class="facts">
-            {% if part.note %}<div class="facts__item"><p class="facts__label">{{ lock|safe }}Your data</p><p>{{ part.note }}</p></div>{% endif %}
-            <div class="facts__item"><p class="facts__label">Built with</p><ul class="techs">{% for t in part.techs %}{% include "hub/_tech.html" %}{% endfor %}</ul></div>
+          <p class="sub__lede">{{ part.problem|safe }}</p>
+          <div class="cs cs--3">
+            <section class="cs__step"><h5>Key decisions</h5><ul>{% for d in part.decisions %}<li>{{ d|safe }}</li>{% endfor %}</ul></section>
+            <section class="cs__step"><h5>Where it stands</h5><ul>{% for r in part.result %}<li>{{ r|safe }}</li>{% endfor %}</ul></section>
+            <section class="cs__step"><h5>What’s next</h5><p>{{ part.next|safe }}</p></section>
           </div>
+          {% include "hub/_facts.html" with app=part notes=p.notes %}
           <a class="link" href="{{ part.href }}">{{ part.cta }}</a>
         </section>
-        {% endfor %}
+        {% endwith %}{% endfor %}
       </article>
-      {% endfor %}
+      {% endwith %}{% endfor %}
+      </section>
       {% endif %}{% endfor %}
     </div>
   </div>
-
-  {% include "hub/_contact_band.html" with text="I’m happy to talk about healthcare data, warehouse pipelines and internal tools." %}
+  {% include "hub/_contact_band.html" with heading="Want something like this for your team?" text="I build healthcare data tools, warehouse pipelines and internal apps, from the data model to the server." %}
 {% endwith %}
 {% endblock %}

@@ -1,0 +1,7 @@
+{% comment %}Under a case study on Projects: what happens to your data, what it's built with, and its published notes.
+   Pass app and notes; lock comes from projects.html.{% endcomment %}
+<div class="facts facts--3">
+  {% if app.note %}<div class="facts__item"><p class="facts__label">{{ lock|safe }}Your data</p><p>{{ app.note }}</p></div>{% endif %}
+  <div class="facts__item"><p class="facts__label">Built with</p><ul class="techs">{% for t in app.techs %}{% include "hub/_tech.html" %}{% endfor %}</ul></div>
+  {% if notes %}<div class="facts__item"><p class="facts__label">Notes</p><ul class="facts__notes">{% for n in notes %}<li><a href="{{ n.get_absolute_url }}">{{ n.title }}</a></li>{% endfor %}</ul></div>{% endif %}
+</div>

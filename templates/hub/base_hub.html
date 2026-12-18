@@ -37,20 +37,19 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="preload" href="{% static 'fonts/Onest-Variable.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{% static 'fonts/AtkinsonHyperlegibleNext-Variable.woff2' %}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{% static 'css/hub/tokens.css' %}">
   <link rel="stylesheet" href="{% static 'css/hub/site.css' %}">
   {% block head %}{% endblock %}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-{% url 'hub:projects' as projects_url %}{% url 'hub:tools' as tools_url %}{% url 'notes:list' as notes_url %}{% url 'hub:about' as about_url %}
+{% url 'hub:projects' as projects_url %}{% url 'notes:list' as notes_url %}{% url 'hub:about' as about_url %}
 <header class="nav">
   <div class="container nav__in">
     <a class="brand" href="/" aria-label="Ariv24, home">{% include "_brand_mark.html" %}<span class="brand__word">Ariv24</span></a>
     <nav class="nav__links" aria-label="Main">
       <ul>
-        <li><a href="{{ tools_url }}"{% if request.path == tools_url %} aria-current="page"{% endif %}>Apps</a></li>
         <li><a href="{{ projects_url }}"{% if request.path == projects_url %} aria-current="page"{% endif %}>Projects</a></li>
         <li><a href="{{ notes_url }}"{% if request.path|slice:":7" == notes_url %} aria-current="{% if request.path == notes_url %}page{% else %}true{% endif %}"{% endif %}>Notes</a></li>
         <li><a href="{{ about_url }}"{% if request.path == about_url %} aria-current="page"{% endif %}>About</a></li>
@@ -77,7 +76,6 @@
   <div class="container foot__in">
     <a class="brand" href="/" aria-label="Ariv24, home">{% include "_brand_mark.html" %}<span class="brand__word">Ariv24</span></a>
     <ul class="foot__links">
-      <li><a href="{{ tools_url }}">Apps</a></li>
       <li><a href="{{ projects_url }}">Projects</a></li>
       <li><a href="{{ notes_url }}">Notes</a></li>
       <li><a href="{{ about_url }}">About</a></li>
