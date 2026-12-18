@@ -89,7 +89,7 @@ Hub tagline ideas: "Data tools, notes and projects." / "Building data tools and 
 **Quality bar:**
 - Semantic HTML (landmarks, one `h1`, headings per tile), whole-tile links with clear focus rings, WCAG AA contrast, keyboard friendly
 - No heavy JS: plain CSS plus a few lines of vanilla JS; no build step required (Tailwind via the standalone CLI is optional)
-- Real content only (no lorem ipsum); optimized WebP screenshots with width/height set; Open Graph image; Lighthouse 90+ on all four scores
+- Real content only (no lorem ipsum); optimized WebP screenshots with width/height set; Open Graph tags on every hub page and note with one share image (`static/img/og/default.png`, 1200×630); Lighthouse 90+ on all four scores
 - Deliverables: `templates/hub/home.html`, `templates/base.html`, `static/css/tokens.css`, `static/css/hub.css`
 
 ## 4. Architecture

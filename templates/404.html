@@ -1,7 +1,7 @@
 {% extends "hub/base_hub.html" %}
 {% load hub %}
-{% block title %}Page not found · Ariv24{% endblock %}
-{% block description %}There is nothing at this address.{% endblock %}
+{% block title %}{% block og_title %}Page not found · Ariv24{% endblock %}{% endblock %}
+{% block description %}{% block og_description %}There is nothing at this address.{% endblock %}{% endblock %}
 {% block meta %}<meta name="robots" content="noindex">{% endblock %}
 {% block page %}lost{% endblock %}
 {% block content %}

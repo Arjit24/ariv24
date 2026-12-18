@@ -1,6 +1,6 @@
 {% extends "hub/base_hub.html" %}
-{% block title %}{% if tag %}{{ tag.name }} · {% endif %}Notes · Ariv24{% endblock %}
-{% block description %}Write-ups on how the Ariv24 tools are built and run.{% endblock %}
+{% block title %}{% block og_title %}{% if tag %}{{ tag.name }} · {% endif %}Notes · Ariv24{% endblock %}{% endblock %}
+{% block description %}{% block og_description %}Write-ups on how the Ariv24 tools are built and run.{% endblock %}{% endblock %}
 {% block page %}notes{% endblock %}
 {% block head %}<link rel="alternate" type="application/rss+xml" title="Ariv24 notes" href="{% url 'notes:feed' %}">{% endblock %}
 

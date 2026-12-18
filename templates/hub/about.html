@@ -1,6 +1,6 @@
 {% extends "hub/base_hub.html" %}
-{% block title %}About · Ariv24{% endblock %}
-{% block description %}What Ariv24 is, what I work on, how I work, and how to get in touch: send a message or email contact@ariv24.com.{% endblock %}
+{% block title %}{% block og_title %}About · Ariv24{% endblock %}{% endblock %}
+{% block description %}{% block og_description %}What Ariv24 is, what I work on, how I work, and how to get in touch: send a message or email contact@ariv24.com.{% endblock %}{% endblock %}
 {% block page %}about{% endblock %}
 
 {% block content %}

@@ -1,7 +1,7 @@
 {% extends "hub/base_hub.html" %}
 {% load static %}
-{% block title %}Ariv24: data tools and the systems around them{% endblock %}
-{% block description %}Working apps for healthcare codes, pipelines, files and small businesses.{% endblock %}
+{% block title %}{% block og_title %}Ariv24: data tools and the systems around them{% endblock %}{% endblock %}
+{% block description %}{% block og_description %}Working apps for healthcare codes, pipelines, files and small businesses.{% endblock %}{% endblock %}
 {% block page %}home{% endblock %}
 
 {% block content %}

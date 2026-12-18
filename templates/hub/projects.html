@@ -1,6 +1,6 @@
 {% extends "hub/base_hub.html" %}
-{% block title %}Projects · Ariv24{% endblock %}
-{% block description %}XrefCodes, Orvel, Ginkgo, tetherOps and Sudoku Solver: the problem each one solves, the decisions behind it, and where it stands.{% endblock %}
+{% block title %}{% block og_title %}Projects · Ariv24{% endblock %}{% endblock %}
+{% block description %}{% block og_description %}XrefCodes, Orvel, Ginkgo, tetherOps and Sudoku Solver: the problem each one solves, the decisions behind it, and where it stands.{% endblock %}{% endblock %}
 {% block page %}projects{% endblock %}
 {% block content %}
 {% comment %}Projects: a short case study per app (apps/hub/catalog.py) by category: problem, key decisions, where it stands,
