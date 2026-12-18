@@ -1,7 +1,10 @@
+import html
 from io import StringIO
 
 import pytest
 from django.core.management import call_command
+
+from apps.notes.models import Note
 
 pytestmark = pytest.mark.django_db
 
@@ -186,7 +189,9 @@ def test_old_apps_urls_redirect_to_projects(client, path):
 def test_home_shows_notes_tile(client):
     call_command("import_notes", stdout=StringIO())
     content = client.get("/", HTTP_HOST="localhost").content.decode()
-    assert "Inside XrefCodes" in content
+    # The tile lists the newest notes, so check for any published title rather than a fixed one.
+    titles = [html.escape(n.title) for n in Note.objects.published()]
+    assert any(t in content for t in titles)
     assert 'href="/notes/"' in content
 
 
