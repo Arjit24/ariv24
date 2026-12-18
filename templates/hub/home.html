@@ -61,7 +61,7 @@
     <div class="shots">
       {% for app in shots %}
       <figure class="shot{% if forloop.first %} shot--wide{% endif %}" style="--h: {{ app.hue }}">
-        {% include "hub/_frame.html" %}
+        {% if forloop.first %}{% include "hub/_frame.html" with sizes="(max-width: 860px) 100vw, 1240px" %}{% else %}{% include "hub/_frame.html" %}{% endif %}
         <figcaption>{% include "hub/_app_icon.html" with size=24 %}<span>{{ app.caption|safe }}</span></figcaption>
       </figure>
       {% endfor %}
@@ -71,7 +71,7 @@
   <section class="sec container" id="puzzle" aria-labelledby="puzzle-h">
     <header class="sec__head">
       <h2 id="puzzle-h">One puzzle, five ways to solve it</h2>
-      <p>How many guesses each method needed on Arto Inkala’s puzzle.</p>
+      <p>How many guesses each method needed on Arto Inkala’s puzzle. Logic plus guessing and Dancing Links tie at 172 because each counts a guess only at a real branch point.</p>
     </header>
     {% comment %}Bar lengths are log10(guesses) / 5, so the axis runs from 1 to 100,000.{% endcomment %}
     <figure class="chart">
@@ -118,5 +118,5 @@
   </section>
   {% endif %}
 
-  {% include "hub/_contact_band.html" with text="Tell me about the workflow, and what slows it down." %}
+  {% include "hub/_contact_band.html" with heading="Need a tool like these?" text="Tell me about the workflow and what slows it down. I build data tools, pipelines and internal apps end to end." %}
 {% endblock %}

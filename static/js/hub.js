@@ -1,7 +1,8 @@
 // The hub's behaviour, on every page.
 // The layout switch (A lists, B panels) is a visitor setting kept in localStorage, like the theme; an inline
 // script in <head> (hub/base_hub.html) applies it before the page paints. Then, where a page has them: the
-// category chips, layout A's app preview, and the section highlight in the Projects index and a note's contents.
+// category chips (the home app list, and Projects' case studies and index), layout A's app preview, and the
+// section highlight in the Projects index and a note's contents.
 (() => {
   const root = document.documentElement;
 
@@ -19,6 +20,7 @@
 
   // Apps: chips and the preview ----------------------------------------------------------------
   const items = Array.from(document.querySelectorAll('.app'));
+  const filtered = Array.from(document.querySelectorAll('.app, .proj[data-cat], .pindex__app'));
   const chips = Array.from(document.querySelectorAll('.chip'));
   const groups = Array.from(document.querySelectorAll('[data-group]'));
   const viewer = document.querySelector('.viewer');
@@ -58,17 +60,14 @@
   }
 
   function apply() {
-    let first = null;
-    items.forEach((li) => {
-      const on = matches(li, cat);
-      li.hidden = !on;
-      if (on && !first) first = li;
-    });
-    groups.forEach((g) => { g.hidden = !g.querySelector('.app:not([hidden])'); });
+    filtered.forEach((el) => { el.hidden = !matches(el, cat); });
+    const first = items.find((li) => !li.hidden);
+    groups.forEach((g) => { g.hidden = !g.querySelector('[data-cat]:not([hidden])'); });
     chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.cat === cat)));
     if (current && current.hidden && first) show(first);
   }
 
+  chips.forEach((c) => c.addEventListener('click', () => { cat = c.dataset.cat; apply(); }));
   if (items.length) {
     items[0].classList.add('is-current');
     items.forEach((li) => {
@@ -77,7 +76,6 @@
       a.addEventListener('focus', () => show(li));
       if (viewer && a.dataset.shot) new Image().src = a.dataset.shot;
     });
-    chips.forEach((c) => c.addEventListener('click', () => { cat = c.dataset.cat; apply(); }));
   }
 
   // Section highlight for the Projects index and a note's contents ------------------------------

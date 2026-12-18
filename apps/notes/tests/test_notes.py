@@ -219,7 +219,8 @@ def test_home_tile_shows_notes(client):
     make("Coming note", status=Note.Status.UPCOMING)
     content = client.get("/").content.decode()
     assert 'href="/notes/live-note/"' in content
-    assert "Coming note" in content
+    # Home lists published notes only: no "Soon" rows
+    assert "Coming note" not in content
 
 
 def test_note_sections_build_the_contents(client):

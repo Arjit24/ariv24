@@ -1,2 +1,3 @@
-{% load static %}{% comment %}An app's whole screen, centred on its own colour. Pass app.{% endcomment %}
-<a class="frame" href="{{ app.href }}" tabindex="-1"><img src="{% static app.shot.src %}" alt="{{ app.shot.alt }}" width="{{ app.shot.width }}" height="{{ app.shot.height }}" loading="lazy"></a>
+{% load hub %}{% comment %}An app's whole screen, centred on its own colour. Pass app, and sizes (the shown width) where it isn't
+   about half the page.{% endcomment %}
+<a class="frame" href="{{ app.href }}" tabindex="-1">{% shot app sizes=sizes|default:"(max-width: 860px) 100vw, 640px" %}</a>

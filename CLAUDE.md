@@ -16,8 +16,9 @@ The full roadmap is in `PROJECT_PLAN.md`; update it as decisions are made.
   preview; **B** cool paper in Figtree, one colour panel per app. Fonts are self-hosted (`static/fonts/`, OFL); no
   third-party requests. `static/js/hub.js` runs the switch, category chips, A's preview and the section highlight.
   The hub tokens also define the older names (`--text`, `--border`, `--accent`…) so notes diagrams keep working.
-- Apps: one list in `apps/hub/catalog.py` feeds every hub page. A new app is one `App` entry (key, category, hue,
-  icon partial, screenshot in `static/img/shots/`, texts, privacy, status, stack); each element showing it gets
+- Apps: one list in `apps/hub/catalog.py` feeds every hub page (Home, Projects, About, 404, notes). Projects holds a
+  short case study per app (Apps at `/tools/` redirects there). A new app is one `App` entry (key, category, hue,
+  icon partial, screenshot in `static/img/shots/` plus `scripts/make_shots.py`, texts, case study, status, stack); each element showing it gets
   `style="--h: N"` and the CSS derives its tints. Notes map `note.site` to an app (`NOTE_SITES`) for icon and hue.
   Stack logos are Simple Icons (CC0) in `templates/hub/logos/`.
 - Notes (`apps/notes`): Markdown files in `content/notes/` are the source; `manage.py import_notes --prune`

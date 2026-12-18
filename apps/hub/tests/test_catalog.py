@@ -16,13 +16,22 @@ def test_each_app_is_complete(app):
     assert 0 <= app.hue <= 360
     get_template(app.icon)
     assert app.href.startswith("https://") and app.host in app.href
-    assert app.lede and app.features and app.built and app.cta and app.status
+    assert app.built and app.cta and app.status and app.note
+    # The case study on Projects
+    assert app.problem and app.decisions and app.result and app.next
     if app.parent:
         assert app.parent in catalog.BY_KEY and not app.category
     else:
         assert app.category in {c.key for c in catalog.CATEGORIES}
-        assert app.line and app.data and app.desc and app.privacy and app.note
-        assert app.shot and (STATIC / app.shot.src).is_file()
+        assert app.line and app.data and app.desc
+        assert app.shot and app.shot.phone
+        # The files scripts/make_shots.py makes, which the pages serve
+        for name in [
+            app.shot.file(w, ext) for w in app.shot.widths for ext in ("avif", "webp", "jpg")
+        ]:
+            assert (STATIC / name).is_file(), name
+        for ext in ("avif", "webp", "jpg"):
+            assert (STATIC / f"{app.shot.stem}-phone.{ext}").is_file()
     for t in app.techs:
         if t["logo"]:
             get_template(f"hub/logos/{t['logo']}.svg")
