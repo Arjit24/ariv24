@@ -1,6 +1,7 @@
-{% comment %}Category filter for the app lists (static/js/hub.js). Pass apps and groups.{% endcomment %}
+{% comment %}Category filter for the app lists on Home and Projects (static/js/hub.js). Pass groups. No counts, so adding
+   an app never makes a category look small.{% endcomment %}
 <div class="chips" role="group" aria-label="Show apps for">
-  <button class="chip" type="button" data-cat="all" aria-pressed="true">All <span class="chip__n">{{ apps|length }}</span></button>
-  {% for g in groups %}<button class="chip" type="button" data-cat="{{ g.category.key }}" aria-pressed="false">{{ g.category.name }} <span class="chip__n">{{ g.apps|length }}</span></button>
-  {% endfor %}
+  <button class="chip" type="button" data-cat="all" aria-pressed="true">All</button>
+  {% for g in groups %}{% if g.apps %}<button class="chip" type="button" data-cat="{{ g.category.key }}" aria-pressed="false">{{ g.category.name }}</button>
+  {% endif %}{% endfor %}
 </div>

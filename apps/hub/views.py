@@ -29,7 +29,7 @@ class HomeView(CatalogMixin, TemplateView):
 
     def get_context_data(self, **kwargs):
         return super().get_context_data(
-            notes=Note.objects.listed()[:4],
+            notes=Note.objects.published().order_by("-published_at")[:4],
             stack=catalog.stack(),
             shots=[a for a in catalog.APPS if a.caption],
             xref=catalog.BY_KEY["xrefcodes"],
@@ -39,11 +39,29 @@ class HomeView(CatalogMixin, TemplateView):
 
 
 class ProjectsView(CatalogMixin, TemplateView):
+    """A case study per app, by category, each with its published notes (matched by Note.site)."""
+
     template_name = "hub/projects.html"
 
+    def get_context_data(self, **kwargs):
+        notes = {}
+        for note in Note.objects.published().order_by("published_at"):
+            app = catalog.app_for_note(note)
+            if app:
+                notes.setdefault(app.key, []).append(note)
 
-class ToolsView(CatalogMixin, TemplateView):
-    template_name = "hub/tools.html"
+        def case(app):
+            return {
+                "app": app,
+                "notes": notes.get(app.key, []),
+                "parts": [{"app": p, "notes": notes.get(p.key, [])} for p in app.parts],
+            }
+
+        cases = [
+            {"category": g["category"], "apps": [case(a) for a in g["apps"]]}
+            for g in catalog.categories()
+        ]
+        return super().get_context_data(cases=cases, **kwargs)
 
 
 def client_ip(request):

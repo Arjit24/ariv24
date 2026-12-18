@@ -1,10 +1,11 @@
-"""The hub's apps, in one place: every page that lists them (home, Apps, Projects, About, 404,
-the notes) reads them from here.
+"""The hub's apps, in one place: every page that lists them (home, Projects, About, 404, the notes)
+reads them from here.
 
 A new app is one App entry. Its hue (an OKLCH hue angle, 0-360) gives it its colours: each element
 that shows the app gets style="--h: N" and hub/site.css works out the tints from that.
 
-Feature text may hold <code>; it is our own copy, so templates mark it safe.
+Feature and case-study text may hold <b> and <code>; it is our own copy, so templates mark it safe.
+Case studies state real numbers only, taken from the apps, their repos and their notes.
 """
 
 from dataclasses import dataclass
@@ -19,10 +20,30 @@ class Category:
 
 @dataclass(frozen=True)
 class Shot:
+    """A whole app screen. src is the source JPEG under static/; scripts/make_shots.py makes the AVIF,
+    WebP and JPEG copies the pages serve (<stem>-720, <stem>-<full>) and the phone crop (<stem>-phone)."""
+
     src: str  # under static/
     width: int
     height: int
     alt: str
+    phone: tuple = ()  # (width, height) of the readable crop shown on phones; () for none
+
+    @property
+    def stem(self):
+        return self.src.rsplit(".", 1)[0]
+
+    @property
+    def widths(self):
+        return (720, min(1440, self.width))
+
+    def file(self, width, ext):
+        return f"{self.stem}-{width}.{ext}"
+
+    @property
+    def preview(self):
+        """Layout A's preview swaps a plain <img>, so it gets the full-width WebP."""
+        return self.file(self.widths[-1], "webp")
 
 
 @dataclass(frozen=True)
@@ -35,22 +56,23 @@ class App:
     hue: int
     status: str
     icon: str  # the icon partial under templates/hub/
-    short: str = ""  # a shorter name, for tight spots like the stack table
+    short: str = ""  # a shorter name, for tight spots; never one that hides which app it is
     hybrid: bool = False  # the tetherOps icon's Hybrid variant
     shot: Shot | None = None
     line: str = ""  # home list: what it does, in a few words
     data: str = ""  # home list: what happens to your data, in a few words
-    desc: str = ""  # Apps page: what it does
-    privacy: str = ""  # Apps page: what happens to your data
-    lede: str = ""  # Projects page
-    features: tuple = ()  # (title, text) pairs
-    note: str = ""  # Projects page: "Your data"
-    sync: tuple = ()  # (label, text) pairs, shown above the features
+    desc: str = ""  # Projects: what it does, under its name
+    note: str = ""  # Projects: "Your data"
     built: tuple = ()  # "Built with": tech keys from TECH, or plain names
     also_uses: tuple = ()  # in the home stack table, though not under "Built with"
     cta: str = ""
     parent: str = ""  # the key of the app this is part of
     caption: str = ""  # under its screenshot on home ("A closer look"); HTML allowed
+    # Projects case study; HTML allowed. A part (Hybrid) leaves out problem's heading and shows it as its lede.
+    problem: str = ""
+    decisions: tuple = ()  # each "<b>The decision</b> and why"
+    result: tuple = ()  # where it stands, real numbers only
+    next: str = ""
 
     @property
     def label(self):
@@ -111,34 +133,27 @@ ALL = [
             1440,
             900,
             "XrefCodes home: from medical codes to SQL in your warehouse",
+            phone=(840, 560),
         ),
         line="Healthcare code sets, turned into warehouse SQL",
         data="No patient data",
         desc="Search healthcare codes, build value sets and cohorts, and generate the SQL for your warehouse.",
-        privacy="Never holds patient data. Schemas are uploaded as names and types only.",
-        lede="Turns official healthcare code sets into value sets, cohorts and quality measures, then writes the SQL to find those patients in your own data warehouse.",
-        features=(
-            (
-                "Search every code system.",
-                "ICD-10-CM, ICD-10-PCS, LOINC, HCPCS, NDC, CVX and more in one search, with the source release beside every result.",
-            ),
-            (
-                "Work with value sets.",
-                "Browse 12,000+ VSAC value sets, compare eCQM releases, or build and share your own.",
-            ),
-            (
-                "Describe a cohort in plain rules.",
-                "Patients or encounters that have, or don’t have, codes from your lists, with age ranges and measure-style numerators.",
-            ),
-            (
-                "Generate the SQL.",
-                "Map your warehouse schema once, then export a dbt project or plain SQL in seven dialects.",
-            ),
-        ),
         note="Never holds patient data or connects to your database. Schemas are uploaded as names and types only.",
         built=("python", "django", "postgresql", "dbt"),
         also_uses=("docker", "caddy"),
         cta="Visit xrefcodes.com",
+        problem="Healthcare analytics starts with finding the right codes. A web search tends to turn up a few codes rather than the full set, often from an outdated release, and ICD-10-CM changes every year.",
+        decisions=(
+            "<b>Every code tied to its source and release</b>, shown beside every result.",
+            "<b>No patient data, by construction:</b> schemas in, SQL out.",
+            "<b>Boring infrastructure:</b> one Django app and one Postgres database; search stays in Postgres.",
+        ),
+        result=(
+            "One search across ICD-10-CM, ICD-10-PCS, LOINC, HCPCS, NDC, CVX and more.",
+            "12,000+ VSAC value sets; SQL in seven dialects or as a dbt project.",
+            "About 600 automated tests. In private beta.",
+        ),
+        next="Saved value sets with accounts and API keys, then a paid tier.",
     ),
     App(
         key="orvel",
@@ -154,35 +169,28 @@ ALL = [
             1440,
             900,
             "Orvel home with its dashboard of deals, invoices and stock",
+            phone=(605, 325),
         ),
         line="Runs a small business, from deal to invoice",
         data="Data stays with the business",
         desc="One app for a small business: contacts, CRM, invoices, stock, projects, expenses, appointments, staff and leave. For Mac, Windows or a server.",
-        privacy="Your records stay on your computer or in a database you own. Staff private details are encrypted.",
-        lede="One installable app to run a small business of 1 to 20 people. Switch on the modules you need: Contacts, CRM, Orders and invoices, Inventory, Projects and time tracking, Expenses, Appointments with online booking, People, Leave and Reports.",
-        features=(
-            (
-                "Everything hands over to the next step.",
-                "A won deal becomes a quote, then an order and an invoice; fulfilling it takes the goods out of stock, and billable hours or an appointment go on an invoice in one click.",
-            ),
-            (
-                "The everyday work around it.",
-                "Quotes and invoices emailed from your own address, recurring invoices, a daily backup and two-step sign-in.",
-            ),
-            (
-                "A desktop app or a server.",
-                "Install it on a Mac or Windows computer and it works offline, or run it with Docker on your own server.",
-            ),
-            (
-                "Team mode.",
-                "Several computers share one business through a Postgres database the business owns. Each person signs in to the database as themselves, so it allows them only what Orvel does.",
-            ),
-        ),
         note="The data stays with the business: on its own computer, or in its own database. Staff private details are encrypted, and only Managers and the person can read them.",
         built=("python", "django", "htmx", "sqlite", "postgresql", "pywebview", "PyInstaller"),
         also_uses=("docker",),
         cta="Download from orvel.ariv24.com",
         caption="<b>Orvel</b> takes a won deal through a quote, an order and an invoice.",
+        problem="A business of 1 to 20 people keeps its deals, invoices, stock and staff in separate places (the first pilot ran on paper, Excel and Tally), so nothing hands over to the next step.",
+        decisions=(
+            "<b>Modules you switch on</b>, each declaring what it depends on.",
+            "<b>A desktop app first:</b> Django in a native window that works offline, or Docker on a server.",
+            "<b>Team mode on a database the business owns,</b> with one database login per person so Postgres enforces the permissions.",
+        ),
+        result=(
+            "Version 0.5.0 for Mac, Windows and servers.",
+            "Ten modules, from Contacts and CRM to Leave and Reports.",
+            "Staff private details encrypted; only Managers and the person can read them.",
+        ),
+        next="Plugins (first: CSV export and an India GST pack) and encrypted cloud backups.",
     ),
     App(
         key="ginkgo",
@@ -200,34 +208,26 @@ ALL = [
             2240,
             1282,
             "Ginkgo home: nine areas of tools that run on your device",
+            phone=(1100, 760),
         ),
         line="Everyday file and data tools that work offline and with AI agents",
         data="Files are never uploaded",
         desc="A suite of 57 small tools for files and data that run in your browser and chain into flows. Also on the command line, and as an MCP server for AI agents.",
-        privacy="Every tool runs on your device. Files are never uploaded, and there is no analytics or tracking.",
-        lede="57 everyday tools for files and data that run in your browser: PDF, images, CSV and JSON, SQL, text, design, security and developer tools. Your files are never uploaded, because there is no server to upload them to.",
-        features=(
-            (
-                "Flows.",
-                "Chain tools like Unix pipes, typed in a command bar or built by drag and drop, such as <code>data csv-clean | data csv-json</code>. Drop a folder and the flow runs on every file.",
-            ),
-            (
-                "SQL without a database.",
-                "Format, lint and translate SQL between dialects, diff two schemas, turn a CSV into inserts or a dbt model, or query a CSV with its own SELECT engine.",
-            ),
-            (
-                "Works offline.",
-                "Install it as an app, or save it as a single HTML file. Sessions keep each tool’s options and text, so you pick up where you left off.",
-            ),
-            (
-                "For AI agents and scripts.",
-                "The same tools on the command line as <code>kit</code>, and a local MCP server for agents, which runs the work on your machine instead of in the agent’s context.",
-            ),
-        ),
         note="Every tool runs on your device. No analytics, tracking, cookies or third-party requests, enforced by a strict Content Security Policy.",
         built=("javascript", "nodedotjs", "No npm dependencies"),
         cta="Visit ginkgo.ariv24.com",
         caption="<b>Ginkgo</b> keeps 57 tools in nine areas, all on your device.",
+        problem="Merging a PDF or cleaning a spreadsheet usually means uploading it to someone else’s server, and AI agents burn their context doing the same work in text.",
+        decisions=(
+            "<b>No server to upload to:</b> every tool runs on the device, behind a strict Content Security Policy.",
+            "<b>No npm dependencies</b>, so it builds to one HTML file that works offline.",
+            "<b>Tools chain like Unix pipes,</b> and the same tools run as the <code>kit</code> CLI and a local MCP server.",
+        ),
+        result=(
+            "57 tools in nine areas: PDF, images, CSV and JSON, SQL, text, design, security and developer tools.",
+            "No analytics, tracking, cookies or third-party requests.",
+        ),
+        next="WebMCP, so agents in the browser can call the tools, and later OCR and ZIP files.",
     ),
     App(
         key="tetherops",
@@ -243,40 +243,32 @@ ALL = [
             1014,
             772,
             "tetherOps replaying a nightly pipeline run up to the model that failed",
+            phone=(720, 340),
         ),
         line="Chains dbt Cloud jobs into pipelines",
         data="Never sees warehouse data",
         desc="Chain dbt Cloud jobs into scheduled pipelines, and re-run only what failed. Use it hosted, or on your own machine with Hybrid.",
-        privacy="Stores run metadata, never warehouse data. With Hybrid, your dbt Cloud key, logs and data stay on your machine.",
-        lede="An orchestrator for dbt Cloud jobs: it chains them into multi-stage pipelines, runs them on schedule or when their parents finish, and when a model breaks, re-runs only what failed.",
-        features=(
-            (
-                "Stages and joins.",
-                "Jobs in a stage run in parallel and the next stage starts when they all succeed; pipelines wait for all or any of their parents.",
-            ),
-            (
-                "Schedules that know what they missed.",
-                "Cron with a misfire policy: skip, queue one, or catch up once.",
-            ),
-            (
-                "Smart Retry.",
-                "Re-runs the failed models and their children with <code>dbt build --select</code>, then resumes the pipeline.",
-            ),
-            (
-                "Ready for live pipelines.",
-                "Alerts, SLAs, auto retry, run insights, an opt-in AI failure explainer, YAML pipelines as code, SSO and an audit log.",
-            ),
-        ),
         note="Talks only to the dbt Cloud API and stores run metadata, never warehouse data. The API token is never written to disk.",
         built=("python", "fastapi", "SQLModel", "sqlite", "dbt Cloud API"),
         also_uses=("dbt", "docker", "caddy"),
         cta="Visit tetherops.ariv24.com",
         caption="<b>tetherOps</b> replays a nightly run to the model that broke.",
+        problem="dbt projects build on each other across teams, and the data is only right if their dbt Cloud jobs refresh in order, after the jobs they read from.",
+        decisions=(
+            "<b>Orchestrate, don’t rebuild:</b> it chains jobs that already exist in dbt Cloud.",
+            "<b>Read <code>run_results.json</code>, not the logs,</b> and let dbt work out what is downstream.",
+            "<b>Store as little as possible:</b> run metadata only; the API token is never written to disk.",
+        ),
+        result=(
+            "Stages, joins, cron with a misfire policy, and Smart Retry of only the failed models.",
+            "About 140 automated tests on the ordering logic.",
+            "Live, by invitation.",
+        ),
+        next="Running dbt Core projects with the same Smart Retry.",
     ),
     App(
         key="hybrid",
         name="tetherOps Hybrid",
-        short="Hybrid",
         category="",
         parent="tetherops",
         href="https://hybrid.tetherops.ariv24.com",
@@ -285,35 +277,17 @@ ALL = [
         status="Beta",
         icon="hub/_tetherops_icon.html",
         hybrid=True,
-        lede="tetherOps in two parts: an app on your own computer or server runs the pipelines and keeps your dbt Cloud key, and a website where your whole team follows every run.",
-        sync=(
-            (
-                "Sent to the website every 30 seconds",
-                "Pipeline names, statuses, timings and error summaries",
-            ),
-            ("Never leaves your machine", "Your dbt Cloud token, logs and warehouse data"),
-        ),
-        features=(
-            (
-                "Only outbound.",
-                "The app opens every connection, so you open no ports. Every 30 seconds it sends pipeline names, statuses, timings and error summaries.",
-            ),
-            (
-                "A dashboard for the team.",
-                "What’s running now, failures in the last 24 hours, 7-day success rates and p50/p95 durations per pipeline.",
-            ),
-            (
-                "Pause and retry from the website.",
-                "Operators can pause a schedule or retry a failed run; the app picks it up within seconds.",
-            ),
-            (
-                "Keeps running on its own.",
-                "Schedules never depend on the website. Workspaces, roles and sign-in live there; install is one line per workspace.",
-            ),
-        ),
+        note="Your dbt Cloud token, logs and warehouse data never leave your machine. The website gets pipeline names, statuses, timings and error summaries.",
         built=("python", "fastapi", "SQLModel", "postgresql", "uv"),
         also_uses=("caddy",),
         cta="Visit Hybrid",
+        problem="Some teams can’t hand their dbt Cloud key to a hosted service. Hybrid splits tetherOps in two: an app on your own machine runs the pipelines and keeps the key, and a website shows the whole team every run.",
+        decisions=(
+            "<b>Only outbound:</b> the app opens every connection, so you open no ports.",
+            "<b>Schedules never depend on the website;</b> pause and retry from it apply within seconds.",
+        ),
+        result=("In beta. Sends names, statuses, timings and error summaries every 30 seconds.",),
+        next="Signed native installers and a menu-bar icon.",
     ),
     App(
         key="sudoku",
@@ -324,33 +298,30 @@ ALL = [
         hue=30,
         status="Live",
         icon="hub/_sudoku_icon.html",
-        shot=Shot("img/shots/sudoku.jpg", 1440, 900, "Sudoku Solver with Arto Inkala’s puzzle"),
+        shot=Shot(
+            "img/shots/sudoku.jpg",
+            1440,
+            900,
+            "Sudoku Solver with Arto Inkala’s puzzle",
+            phone=(485, 320),
+        ),
         line="Solves any sudoku five different ways",
         data="Puzzles stay in your browser",
         desc="Solve any sudoku five ways, from brute force to Dancing Links, and read how each method works.",
-        privacy="Runs entirely in your browser. Puzzles are never sent anywhere.",
-        lede="Solves any sudoku five different ways, from brute force to Donald Knuth’s Dancing Links, and shows how each method works and what it costs.",
-        features=(
-            (
-                "Five methods, side by side.",
-                "Brute force, smart guessing, logic plus guessing, Dancing Links and logic only. Compare all runs every method on the same puzzle.",
-            ),
-            (
-                "Watch the search.",
-                "Each solve replays square by square, with the number of guesses it needed.",
-            ),
-            (
-                "How each one works.",
-                "Plain steps, an everyday analogy and its Big-O, plus averages over 24 test puzzles.",
-            ),
-            (
-                "Puzzles to try.",
-                "Generate a new puzzle at any level, or load famous ones such as Arto Inkala’s “world’s hardest”.",
-            ),
-        ),
         note="Runs entirely in your browser. Puzzles are never sent anywhere.",
         built=("HTML", "CSS", "javascript", "One page"),
         cta="Visit sudoku.ariv24.com",
+        problem="Sudoku methods are usually explained in the abstract. It’s hard to see what each one actually costs on a real puzzle.",
+        decisions=(
+            "<b>Every method on the same puzzle,</b> counted in guesses.",
+            "<b>Replay the search</b> square by square.",
+            "<b>One page in the browser;</b> puzzles are never sent anywhere.",
+        ),
+        result=(
+            "On Arto Inkala’s puzzle: brute force 49,558 guesses, smart guessing 1,850, logic plus guessing and Dancing Links 172 each.",
+            "Averages over 24 test puzzles.",
+        ),
+        next="Nothing planned; it’s finished as a demo.",
     ),
 ]
 

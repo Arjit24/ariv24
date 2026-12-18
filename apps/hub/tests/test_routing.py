@@ -5,17 +5,16 @@ from django.core.management import call_command
 
 pytestmark = pytest.mark.django_db
 
-HUB_PAGES = ["/", "/projects/", "/tools/", "/notes/", "/about/"]
+HUB_PAGES = ["/", "/projects/", "/notes/", "/about/"]
 # The apps after XrefCodes, in the order every hub page lists them. tetherOps Hybrid is part of
-# tetherOps, not an app of its own: no home chip or Apps row, only a link from tetherOps and its
-# own write-up on the projects page.
+# tetherOps, not an app of its own: no home panel, only a case study inside tetherOps' one.
 TOOL_HOSTS = [
     "orvel.ariv24.com",
     "ginkgo.ariv24.com",
     "tetherops.ariv24.com",
     "sudoku.ariv24.com",
 ]
-# The categories, as (section id, name); the same on home, Apps and Projects.
+# The categories, as (section id, name); the same on home and Projects.
 GROUPS = [("business", "Business"), ("data-tools", "Data tools"), ("fun", "Fun")]
 # Ginkgo opens its workspace, not its landing page, for anyone who has used a tool there, unless
 # the address names the landing page (#/), so the hub always links to that.
@@ -69,10 +68,11 @@ def test_home_links_to_projects_page(client):
     assert "img/xrefcodes-logo.svg" in content
     # Hybrid is part of tetherOps: no row of its own, only a name in the stack table
     assert "hybrid.tetherops.ariv24.com" not in content
-    # One row per app, and a filter chip per category
+    # One row per app, and a filter chip per category, without counts
     assert content.count('<li class="app"') == 5
     for gid, name in GROUPS:
-        assert f'data-cat="{gid}" aria-pressed="false">{name}' in content
+        assert f'data-cat="{gid}" aria-pressed="false">{name}</button>' in content
+    assert "chip__n" not in content
 
 
 def test_home_sections_in_order(client):
@@ -80,8 +80,14 @@ def test_home_sections_in_order(client):
     ids = ["apps", "sql", "look", "puzzle", "stack", "contact"]
     positions = [content.index(f'id="{i}"') for i in ids]
     assert positions == sorted(positions)
-    # Real screenshots, whole, and the stack with who uses what
-    assert "img/shots/orvel.jpg" in content
+    # Real screenshots as <picture>: AVIF, WebP, JPEG, and a readable crop on phones
+    assert "img/shots/orvel-1440.avif 1440w" in content
+    assert (
+        'media="(max-width: 600px)" type="image/avif" srcset="/static/img/shots/orvel-phone.avif"'
+        in content
+    )
+    assert 'src="/static/img/shots/orvel-1440.jpg"' in content
+    assert 'loading="lazy"' in content
     assert 'class="stack__row"' in content
     assert "<b>PostgreSQL</b>" in content
 
@@ -108,13 +114,6 @@ def test_home_sections_in_order(client):
                 'id="sudoku"',
             ],
         ),
-        (
-            "/tools/",
-            ['id="business"', 'class="app__link" href="https://xrefcodes.com"']
-            + [f'class="app__link" href="https://{TOOL_HOSTS[0]}', 'id="data-tools"']
-            + [f'class="app__link" href="https://{h}' for h in TOOL_HOSTS[1:3]]
-            + ['id="fun"', f'class="app__link" href="https://{TOOL_HOSTS[3]}'],
-        ),
     ],
 )
 def test_apps_listed_in_order(client, path, markers):
@@ -133,6 +132,12 @@ def test_projects_page_has_a_section_per_app(client):
     assert "Every tool runs on your device." in content
     assert 'href="https://tetherops.ariv24.com"' in content
     assert 'href="https://hybrid.tetherops.ariv24.com"' in content
+    # Case studies: problem, decisions, where it stands, what's next
+    assert content.count("<h4>The problem</h4>") == 5
+    assert content.count("Key decisions</h") == 6  # Hybrid has its own
+    assert "About 600 automated tests" in content
+    # The category filter, as on home
+    assert 'class="chip" type="button" data-cat="fun"' in content
     # Each app's stack, with logos where there are some
     assert '<li class="tech"><svg class="logo"' in content
     assert '<li class="tech tech--plain"><span>PyInstaller</span></li>' in content
@@ -140,25 +145,17 @@ def test_projects_page_has_a_section_per_app(client):
         assert name not in content
 
 
-def test_header_has_apps_projects_notes_about(client):
+def test_header_has_projects_notes_about(client):
     content = client.get("/", HTTP_HOST="localhost").content.decode()
     nav = content[content.index('<nav class="nav__links"') : content.index("</nav>")]
-    # The page lives at /tools/ but is called Apps: Ginkgo alone has 57 tools. Apps come first,
-    # as on the home page: the apps, then their write-ups.
-    apps = '<a href="/tools/">Apps</a>'
-    projects = '<a href="/projects/">Projects</a>'
-    assert nav.index(apps) < nav.index(projects)
-    assert '<a href="/notes/">Notes</a>' in nav
-    assert '<a href="/about/">About</a>' in nav
+    # Apps was folded into Projects on 2026-12-18
+    names = [a for a in ["Apps", "Projects", "Notes", "About"] if f">{a}</a>" in nav]
+    assert names == ["Projects", "Notes", "About"]
+    assert "/tools/" not in content
     assert "Contact" not in nav
 
-    content = client.get("/tools/", HTTP_HOST="localhost").content.decode()
-    assert '<a href="/tools/" aria-current="page">Apps</a>' in content
-    assert "<title>Apps · Ariv24</title>" in content
-    for name in ["XrefCodes", "Orvel", "tetherOps", "Ginkgo", "Sudoku Solver"]:
-        assert f'<span class="app__name">{name}</span>' in content
-    assert "tetherOps Hybrid" not in content
-    assert content.count('<li class="app"') == 5
+    content = client.get("/projects/", HTTP_HOST="localhost").content.decode()
+    assert '<a href="/projects/" aria-current="page">Projects</a>' in content
 
 
 def test_layout_switch_on_every_page(client):
@@ -171,7 +168,7 @@ def test_layout_switch_on_every_page(client):
         assert "fonts.googleapis" not in content and "fonts.gstatic" not in content
 
 
-@pytest.mark.parametrize("path", ["/tools/", "/projects/"])
+@pytest.mark.parametrize("path", ["/projects/"])
 def test_category_sections(client, path):
     content = client.get(path, HTTP_HOST="localhost").content.decode()
     for gid, name in GROUPS:
@@ -179,10 +176,11 @@ def test_category_sections(client, path):
         assert name in content
 
 
-def test_old_apps_url_redirects_to_tools(client):
-    response = client.get("/apps/", HTTP_HOST="localhost")
+@pytest.mark.parametrize("path", ["/tools/", "/apps/"])
+def test_old_apps_urls_redirect_to_projects(client, path):
+    response = client.get(path, HTTP_HOST="localhost")
     assert response.status_code == 301
-    assert response.url == "/tools/"
+    assert response.url == "/projects/"
 
 
 def test_home_shows_notes_tile(client):
@@ -203,8 +201,8 @@ def test_owner_links_hidden_until_set(client, settings):
     assert 'href="https://github.com/example"' in content
 
 
-def test_orvel_is_on_home_projects_and_tools(client):
-    for path in ["/", "/projects/", "/tools/"]:
+def test_orvel_is_on_home_and_projects(client):
+    for path in ["/", "/projects/"]:
         content = client.get(path, HTTP_HOST="localhost").content.decode()
         assert "https://orvel.ariv24.com" in content
         assert "github.com" not in content.lower()
@@ -212,22 +210,49 @@ def test_orvel_is_on_home_projects_and_tools(client):
         assert "ae24.online" not in content
     projects = client.get("/projects/", HTTP_HOST="localhost").content.decode()
     assert 'id="orvel"' in projects
-    assert "img/shots/orvel.jpg" in projects
+    assert "img/shots/orvel-720.webp 720w" in projects
 
 
 def test_ginkgo_shows_as_a_suite(client):
-    tools = client.get("/tools/", HTTP_HOST="localhost").content.decode()
-    assert "A suite of 57 small tools" in tools
     projects = client.get("/projects/", HTTP_HOST="localhost").content.decode()
-    assert "57 everyday tools" in projects
+    assert "A suite of 57 small tools" in projects
+    assert "57 tools in nine areas" in projects
     # The icon's dot that moves through the areas (hub/site.css), wherever Ginkgo shows
-    for path in ["/", "/tools/", "/projects/"]:
+    for path in ["/", "/projects/"]:
         content = client.get(path, HTTP_HOST="localhost").content.decode()
         assert '<circle class="gk-pick"' in content
 
 
-@pytest.mark.parametrize("path", ["/", "/tools/", "/projects/"])
+@pytest.mark.parametrize("path", ["/", "/projects/"])
 def test_ginkgo_links_open_its_landing_page(client, path):
     content = client.get(path, HTTP_HOST="localhost").content.decode()
     assert f'href="{GINKGO}"' in content
     assert 'href="https://ginkgo.ariv24.com"' not in content
+
+
+def test_hybrid_is_named_in_full(client):
+    content = client.get("/", HTTP_HOST="localhost").content.decode()
+    assert "<span>tetherOps Hybrid</span>" in content
+    assert "<span>Hybrid</span>" not in content
+
+
+def test_sudoku_chart_explains_the_tie(client):
+    content = client.get("/", HTTP_HOST="localhost").content.decode()
+    assert "tie at 172 because each counts a guess only at a real branch point" in content
+
+
+@pytest.mark.parametrize(
+    "path, heading",
+    [("/", "Need a tool like these?"), ("/projects/", "Want something like this for your team?")],
+)
+def test_closing_bands_speak_to_teams(client, path, heading):
+    content = client.get(path, HTTP_HOST="localhost").content.decode()
+    assert f'<h2 id="contact-h">{heading}</h2>' in content
+    assert "Working on something similar?" not in content
+
+
+def test_projects_link_published_notes_by_site(client):
+    call_command("import_notes", stdout=StringIO())
+    content = client.get("/projects/", HTTP_HOST="localhost").content.decode()
+    xref = content[content.index('id="xrefcodes"') : content.index('id="orvel"')]
+    assert 'href="/notes/inside-xrefcodes/"' in xref

@@ -1,0 +1,10 @@
+{% comment %}An app's screen (the shot tag in apps/hub/templatetags/hub.py): a readable crop on phones, else the whole
+   screen at 720 px or full width, AVIF first with WebP and JPEG to fall back on.{% endcomment %}
+<picture>{% if phone %}
+  <source media="(max-width: 600px)" type="image/avif" srcset="{{ phone.avif }}" width="{{ shot.phone.0 }}" height="{{ shot.phone.1 }}">
+  <source media="(max-width: 600px)" type="image/webp" srcset="{{ phone.webp }}" width="{{ shot.phone.0 }}" height="{{ shot.phone.1 }}">
+  <source media="(max-width: 600px)" srcset="{{ phone.jpg }}" width="{{ shot.phone.0 }}" height="{{ shot.phone.1 }}">{% endif %}
+  <source type="image/avif" srcset="{{ avif }}" sizes="{{ sizes }}">
+  <source type="image/webp" srcset="{{ webp }}" sizes="{{ sizes }}">
+  <img src="{{ src }}" srcset="{{ jpg }}" sizes="{{ sizes }}" alt="{{ shot.alt }}" width="{{ shot.width }}" height="{{ shot.height }}" loading="{{ loading }}" decoding="async">
+</picture>
