@@ -201,7 +201,7 @@ ALL = [
             1282,
             "Ginkgo home: nine areas of tools that run on your device",
         ),
-        line="57 tools for files and data, in the browser",
+        line="Everyday file and data tools that work offline and with AI agents",
         data="Files are never uploaded",
         desc="A suite of 57 small tools for files and data that run in your browser and chain into flows. Also on the command line, and as an MCP server for AI agents.",
         privacy="Every tool runs on your device. Files are never uploaded, and there is no analytics or tracking.",
