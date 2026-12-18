@@ -1,18 +1,24 @@
 {% extends "hub/base_hub.html" %}
+{% load hub %}
 {% block title %}Page not found · Ariv24{% endblock %}
 {% block description %}There is nothing at this address.{% endblock %}
 {% block meta %}<meta name="robots" content="noindex">{% endblock %}
+{% block page %}lost{% endblock %}
 {% block content %}
 {# Hub 404. The XrefCodes host has its own (templates/xrefcodes/404.html, set in config/urls_xref.py). #}
-<section class="page">
-  <header class="page-head">
-    <p class="crumbs">Error 404</p>
-    <h1>Page not found</h1>
-    <p class="lead">There’s nothing at this address. The page may have moved, or the link may be mistyped.</p>
-    <div class="actions">
-      <a class="btn primary" href="{% url 'hub:home' %}">Back to the home page</a>
-      <a class="btn" href="{% url 'notes:list' %}">Read the notes</a>
+  <header class="page-head page-head--lost container">
+    <div class="page-head__intro">
+      <h1>Page not found</h1>
+      <p class="lead">There’s nothing at this address. The page may have moved, or the link may be mistyped.</p>
     </div>
+    <div class="page-head__actions"><a class="btn" href="{% url 'hub:home' %}">Back to the home page</a><a class="link" href="{% url 'notes:list' %}">Read the notes</a></div>
   </header>
-</section>
+  <section class="container lost" aria-labelledby="lost-h">
+    <h2 id="lost-h">Or open an app</h2>
+    <ul class="mini">
+      {% hub_apps as apps %}{% for app in apps %}
+      <li style="--h: {{ app.hue }}"><a href="{{ app.href }}">{% include "hub/_app_icon.html" with size=32 %}<span><b>{{ app.name }}</b><span>{{ app.line }}</span></span></a></li>
+      {% endfor %}
+    </ul>
+  </section>
 {% endblock %}

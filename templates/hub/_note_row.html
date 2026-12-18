@@ -1,0 +1,10 @@
+{% load hub %}{% comment %}One note in a list: a row in layout A, a card in layout B, in its app's colour (apps/hub/catalog.py
+   NOTE_SITES) or neutral. Pass note; summary=False leaves the summary out.{% endcomment %}
+{% with app=note|note_app %}
+<li class="nl{% if not note.is_live %} is-soon{% endif %}"{% if app and app.hue %} style="--h: {{ app.hue }}"{% endif %}>
+  {% if note.is_live %}<time class="nl__w" datetime="{{ note.published_at|date:'Y-m-d' }}">{{ note.published_at|date:"j M Y" }}</time>{% else %}<span class="nl__w nl__soon">Soon</span>{% endif %}
+  <div class="nl__body">{% if note.is_live %}<a class="nl__t" href="{{ note.get_absolute_url }}">{{ note.title }}</a>{% else %}<span class="nl__t">{{ note.title }}</span>{% endif %}{% if summary is not False %}<p class="nl__s">{{ note.summary }}</p>{% endif %}</div>
+  <span class="nl__app">{% if app %}{% include "hub/_app_icon.html" with app=app size=20 %}{{ app.label }}{% elif note.site %}{{ note.site }}{% endif %}</span>
+  {% if note.is_live and note.reading_minutes %}<span class="nl__m">{{ note.reading_minutes }} min read</span>{% endif %}
+</li>
+{% endwith %}

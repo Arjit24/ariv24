@@ -1,124 +1,100 @@
-// Hub pages: the small demos of each tool on the home and projects pages.
-(function () {
-  document.documentElement.classList.add("js"); // demo styles that hide rows mid-loop apply only with scripting on
-  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var observe = "IntersectionObserver" in window;
+// The hub's behaviour, on every page.
+// The layout switch (A lists, B panels) is a visitor setting kept in localStorage, like the theme; an inline
+// script in <head> (hub/base_hub.html) applies it before the page paints. Then, where a page has them: the
+// category chips, layout A's app preview, and the section highlight in the Projects index and a note's contents.
+(() => {
+  const root = document.documentElement;
 
-  // The tetherOps replay shows the finished night; without motion, keep its log scrolled to the end.
-  document.querySelectorAll("[data-log]").forEach(function (log) { log.scrollTop = log.scrollHeight; });
-
-  // Every demo below loops; the static markup already shows its final state.
-  if (reduce) return;
-
-  var sleep = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
-
-  // One "Pause demos" button per demo panel; any of them pauses or resumes every demo on the page.
-  // A panel that only holds a still picture (.still, such as Orvel's screenshot) gets none.
-  var held = false, toggles = [];
-  function setHeld(on) {
-    held = on;
-    document.documentElement.classList.toggle("demos-paused", on);
-    toggles.forEach(function (b) { b.setAttribute("aria-pressed", String(on)); b.textContent = on ? "Play demos" : "Pause demos"; });
+  // Layout switch ---------------------------------------------------------------------------
+  const layoutBtns = document.querySelectorAll('[data-layout]');
+  function syncLayout() {
+    layoutBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.layout === root.dataset.v)));
   }
-  document.querySelectorAll(".tool-demo, .project-visual:not(.still)").forEach(function (box) {
-    var b = document.createElement("button");
-    b.type = "button"; b.className = "demo-pause";
-    b.addEventListener("click", function () { setHeld(!held); });
-    box.appendChild(b); toggles.push(b);
-  });
-  setHeld(false);
+  layoutBtns.forEach((b) => b.addEventListener('click', () => {
+    root.dataset.v = b.dataset.layout;
+    try { localStorage.setItem('layout', root.dataset.v); } catch (e) { /* private mode */ }
+    syncLayout();
+  }));
+  syncLayout();
 
-  // Returns a pause() that waits while el is off-screen or the demos are paused.
-  function watch(el) {
-    var visible = true;
-    if (observe) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }).observe(el);
-    return async function () { while (!visible || held) await sleep(300); };
+  // Apps: chips and the preview ----------------------------------------------------------------
+  const items = Array.from(document.querySelectorAll('.app'));
+  const chips = Array.from(document.querySelectorAll('.chip'));
+  const groups = Array.from(document.querySelectorAll('[data-group]'));
+  const viewer = document.querySelector('.viewer');
+  let cat = 'all';
+  let current = items[0];
+  let swap;
+
+  const matches = (li, c) => c === 'all' || li.dataset.cat === c;
+
+  function show(li) {
+    if (!viewer || !li || li === current) return;
+    current = li;
+    items.forEach((x) => x.classList.toggle('is-current', x === li));
+    const a = li.querySelector('.app__link');
+    const stage = viewer.querySelector('.viewer__stage');
+    const img = stage.querySelector('img');
+    const link = viewer.querySelector('[data-view-link]');
+    const hue = li.style.getPropertyValue('--h');
+    if (hue) viewer.style.setProperty('--h', hue);
+    viewer.classList.toggle('is-empty', !a.dataset.shot);
+    viewer.querySelector('[data-view-name]').textContent = a.dataset.name;
+    viewer.querySelector('[data-view-data]').textContent = a.dataset.data;
+    link.href = a.href;
+    link.textContent = 'Open ' + a.dataset.host;
+    stage.href = a.href;
+    if (a.dataset.shot) {
+      img.classList.add('is-out');
+      clearTimeout(swap);
+      swap = setTimeout(() => {
+        const pic = a.querySelector('.app__pic img');
+        img.src = a.dataset.shot;
+        img.alt = a.dataset.alt;
+        if (pic) { img.width = pic.width; img.height = pic.height; }
+        img.classList.remove('is-out');
+      }, 140);
+    }
   }
 
-  // XrefCodes tile: types a query, shows results, repeats.
-  var q = document.getElementById("xq"), list = document.getElementById("xr");
-  if (q && list) (async function () {
-    var pause = watch(list.closest(".mock"));
-    var demos = [
-      { q: "E11.9", rows: [["E11.9", "Type 2 diabetes mellitus without complications"], ["E11.65", "Type 2 diabetes mellitus with hyperglycemia"], ["E11.21", "Type 2 diabetes mellitus with diabetic nephropathy"]] },
-      { q: "I10", rows: [["I10", "Essential (primary) hypertension"], ["I11.9", "Hypertensive heart disease without heart failure"], ["I12.9", "Hypertensive chronic kidney disease, stage 1-4 or unspecified"]] },
-      { q: "J45.909", rows: [["J45.909", "Unspecified asthma, uncomplicated"], ["J45.901", "Unspecified asthma with (acute) exacerbation"], ["J45.902", "Unspecified asthma with status asthmaticus"]] }
-    ];
-    var idx = 1; // the static markup already shows demo 0
-    function fill(d) {
-      list.textContent = "";
-      d.rows.forEach(function (row) {
-        var li = document.createElement("li"), c = document.createElement("code"), s = document.createElement("span");
-        c.textContent = row[0]; s.textContent = row[1]; li.appendChild(c); li.appendChild(s); list.appendChild(li);
+  function apply() {
+    let first = null;
+    items.forEach((li) => {
+      const on = matches(li, cat);
+      li.hidden = !on;
+      if (on && !first) first = li;
+    });
+    groups.forEach((g) => { g.hidden = !g.querySelector('.app:not([hidden])'); });
+    chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.cat === cat)));
+    if (current && current.hidden && first) show(first);
+  }
+
+  if (items.length) {
+    items[0].classList.add('is-current');
+    items.forEach((li) => {
+      const a = li.querySelector('.app__link');
+      a.addEventListener('pointerenter', () => show(li));
+      a.addEventListener('focus', () => show(li));
+      if (viewer && a.dataset.shot) new Image().src = a.dataset.shot;
+    });
+    chips.forEach((c) => c.addEventListener('click', () => { cat = c.dataset.cat; apply(); }));
+  }
+
+  // Section highlight for the Projects index and a note's contents ------------------------------
+  document.querySelectorAll('[data-spy]').forEach((nav) => {
+    const links = Array.from(nav.querySelectorAll('a[href^="#"]'));
+    const targets = links.map((l) => document.getElementById(decodeURIComponent(l.hash.slice(1)))).filter(Boolean);
+    if (!('IntersectionObserver' in window) || !targets.length) return;
+    const seen = new Map();
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => seen.set(e.target.id, e.isIntersecting));
+      const on = targets.find((t) => seen.get(t.id));
+      if (!on) return;
+      links.forEach((l) => {
+        if (decodeURIComponent(l.hash.slice(1)) === on.id) l.setAttribute('aria-current', 'true');
+        else l.removeAttribute('aria-current');
       });
-    }
-    await sleep(3200);
-    for (;;) {
-      for (var n = q.textContent.length; n >= 0; n--) { await pause(); q.textContent = q.textContent.slice(0, n); await sleep(45); }
-      list.classList.remove("show"); await sleep(350);
-      var d = demos[idx % demos.length]; idx++;
-      for (var k = 1; k <= d.q.length; k++) { await pause(); q.textContent = d.q.slice(0, k); await sleep(120); }
-      fill(d); void list.offsetWidth; list.classList.add("show");
-      await sleep(3200);
-    }
-  })();
-
-  // XrefCodes steps: each step runs, then turns green, then the SQL lights up.
-  document.querySelectorAll(".flow").forEach(function (flow) {
-    var out = flow.parentElement.querySelector(".sql");
-    if (!out) return;
-    (async function () {
-      var pause = watch(flow), steps = flow.querySelectorAll("li");
-      function step(n) { // steps before n are done, step n is running
-        steps.forEach(function (s, i) { s.classList.toggle("done", i < n); s.classList.toggle("run", i === n); });
-        out.classList.toggle("on", n >= steps.length);
-      }
-      await pause(); await sleep(1800);
-      for (;;) {
-        for (var n = 0; n <= steps.length; n++) {
-          await pause(); step(n);
-          await sleep(n < steps.length ? 1100 : 4000);
-        }
-      }
-    })();
-  });
-
-  // tetherOps replay: plays the log line by line, setting each node's state as it goes, then loops.
-  // The replay button restarts it; gen stops the run it replaces.
-  document.querySelectorAll("[data-replay]").forEach(function (root) {
-    var log = root.querySelector("[data-log]"), clock = root.querySelector("[data-clock]"), btn = root.querySelector("[data-replay-btn]");
-    var lines = Array.prototype.slice.call(log.children), nodes = root.querySelectorAll("[data-node]");
-    var pause = watch(root), gen = 0;
-    function show(li) {
-      li.classList.add("new"); log.appendChild(li); log.scrollTop = log.scrollHeight;
-      if (clock) clock.textContent = li.querySelector(".t").textContent;
-      (li.dataset.set || "").split(" ").filter(Boolean).forEach(function (pair) {
-        var kv = pair.split(":");
-        root.querySelector('[data-node="' + kv[0] + '"]').dataset.state = kv[1];
-      });
-    }
-    async function play() {
-      var my = ++gen;
-      for (;;) {
-        log.textContent = ""; if (clock) clock.textContent = "02:00:00";
-        nodes.forEach(function (n) { n.dataset.state = ""; });
-        await sleep(500);
-        for (var i = 0; i < lines.length; i++) {
-          await pause(); if (my !== gen) return;
-          show(lines[i]);
-          await sleep(lines[i].hasAttribute("data-hold") ? 1700 : 950);
-        }
-        await sleep(5000); if (my !== gen) return;
-      }
-    }
-    if (btn) btn.addEventListener("click", play);
-    (async function () { await pause(); await sleep(800); if (!gen) play(); })();
-  });
-
-  // Hybrid sync: the "synced Ns ago" counter climbs each second and resets when the packet lands.
-  document.querySelectorAll("[data-sync]").forEach(function (root) {
-    var ago = root.querySelector("[data-sync-ago]"), packet = root.querySelector("[data-sync-packet]"), n = 0;
-    packet.addEventListener("animationiteration", function () { n = 0; ago.textContent = "0"; });
-    setInterval(function () { if (held) return; n++; ago.textContent = String(n); }, 1000);
+    }, { rootMargin: '-20% 0px -60% 0px' });
+    targets.forEach((t) => io.observe(t));
   });
 })();

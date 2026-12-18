@@ -1,0 +1,9 @@
+{% load static %}{% comment %}One app: a row in layout A, a panel in layout B. Pass app; rich=True on the Apps page for the longer texts.
+   The data-* feed layout A's preview (static/js/hub.js).{% endcomment %}
+<li class="app" data-cat="{{ app.category }}" style="--h: {{ app.hue }}">
+  <a class="app__link" href="{{ app.href }}"{% if app.shot %} data-shot="{% static app.shot.src %}" data-alt="{{ app.shot.alt }}"{% endif %} data-name="{{ app.name }}" data-data="{% if rich %}{{ app.privacy }}{% else %}{{ app.data }}{% endif %}" data-host="{{ app.host }}">
+    <span class="app__icon">{% include "hub/_app_icon.html" with app=app size=40 %}</span>
+    <span class="app__text">{% if rich %}<span class="app__top"><span class="app__name">{{ app.name }}</span><span class="badge">{{ app.status }}</span></span><span class="app__line">{{ app.desc }}</span><span class="app__data">{{ app.privacy }}</span>{% else %}<span class="app__name">{{ app.name }}</span><span class="app__line">{{ app.line }}</span><span class="app__data">{{ app.data }}</span>{% endif %}</span>
+    {% if app.shot %}<span class="app__pic"><img src="{% static app.shot.src %}" alt="{{ app.shot.alt }}" width="{{ app.shot.width }}" height="{{ app.shot.height }}" loading="lazy"></span>{% endif %}
+  </a>
+</li>

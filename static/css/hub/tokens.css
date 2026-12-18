@@ -1,100 +1,127 @@
-/* Hub design tokens (ariv24.com and its notes): Hallmark's Ink theme, set in the brand's own Geist.
-   Paper is the light colourway, night the dark one; the theme toggle and the OS choose between them.
-   Plain black does the work; one blue, taken from the mark, marks focus, hover and what is open. xrefcodes.com keeps static/css/tokens.css. */
+/* Hub design tokens (ariv24.com and its notes). Two layouts a visitor switches between (html[data-v]):
+   A is warm and set in Onest, B is cool and set in Figtree; dark mode is shared. Each app keeps its own hue,
+   set as style="--h: N" wherever it appears (apps/hub/catalog.py), and the tints below come from it.
+   Self-hosted fonts, SIL OFL 1.1 (see fonts/FONTS-LICENSE.txt). xrefcodes.com keeps static/css/tokens.css. */
 
 @font-face {
-  font-family: "Geist";
-  src: url("../../fonts/Geist-Variable.woff2") format("woff2");
-  font-weight: 100 900; font-style: normal; font-display: swap;
+  font-family: "Onest";
+  src: url("../../fonts/Onest-Variable.woff2") format("woff2");
+  font-weight: 400 600; font-style: normal; font-display: swap;
 }
 @font-face {
-  font-family: "Geist Mono";
-  src: url("../../fonts/GeistMono-Variable.woff2") format("woff2");
-  font-weight: 100 900; font-style: normal; font-display: swap;
+  font-family: "Figtree";
+  src: url("../../fonts/Figtree-Variable.woff2") format("woff2");
+  font-weight: 400 700; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../../fonts/JetBrainsMono-Regular.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
 }
 
+/* Tokens */
 :root {
-  /* Scale, shared by both colourways */
-  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
-  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
-  --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.75rem); --text-display: clamp(2.5rem, 4.4vw + 1rem, 5rem);
-  --text-section: clamp(2rem, 2.5vw + 1rem, 3.25rem); --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem); --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.3125rem);
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
-  --container: 1360px; --gutter: 40px; --gap-columns: 32px; --gap-bento: 12px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
-  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
-  --font-display: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; --font-body: var(--font-display);
-  --font-outlier: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  --radius-card: 12px; --radius-pill: 10px; --radius-chip: 999px; --rule-hair: 1px;
-  --shadow-card: none;
-  --tracking-display: -0.045em; --display-weight: 600;
-
-  /* Highlight colour: one of Geist's eight named scales, chosen in the header (static/js/accent.js) and kept per visitor.
-     Each sets a hue, a chroma and a lightness for each colourway; blue is the default. */
-  --accent-h: 258; --accent-c: 0.2; --accent-l: 54%; --accent-l-dark: 72%;
-  --swatch-gray: oklch(40% 0 0); --swatch-blue: oklch(58% 0.2 258); --swatch-red: oklch(60% 0.21 25); --swatch-amber: oklch(78% 0.16 75);
-  /* Stack logos in their brand colours (Simple Icons); Django's is near-black, so it and SQL use the ink */
-  --brand-python: oklch(51% 0.12 252); --brand-fastapi: oklch(60% 0.11 180); --brand-postgresql: oklch(53% 0.2 265);
-  --brand-snowflake: oklch(72% 0.13 225); --brand-dbt: oklch(67% 0.19 35); --brand-docker: oklch(64% 0.16 245); --brand-caddy: oklch(58% 0.13 240); --brand-django: oklch(40% 0.08 165); --brand-sql: oklch(55% 0.12 290);
-  --swatch-green: oklch(62% 0.17 150); --swatch-teal: oklch(64% 0.12 190); --swatch-purple: oklch(56% 0.2 305); --swatch-pink: oklch(62% 0.2 350);
-
-  /* Paper, the light colourway (Ink) */
-  color-scheme: light;
-  --color-paper: oklch(99.5% 0.003 100); --color-paper-2: oklch(97% 0.004 100); --color-paper-3: oklch(94% 0.006 100);
-  --color-ink: oklch(16% 0 0); --color-ink-2: oklch(28% 0 0); --color-muted: oklch(44% 0 0);
-  --color-rule: oklch(89% 0.004 100); --color-rule-2: oklch(80% 0.004 100);
-  --color-accent: oklch(var(--accent-l) var(--accent-c) var(--accent-h)); --color-accent-ink: oklch(99.5% 0.003 100);
-  --color-accent-soft: oklch(95% calc(var(--accent-c) * 0.18) var(--accent-h)); --color-accent-soft-ink: oklch(36% var(--accent-c) var(--accent-h)); --color-focus: var(--color-accent);
-  --color-cool: var(--color-ink-2); --color-cool-soft: var(--color-paper-3);
-  --color-ok: var(--color-ink); --color-ok-soft: var(--color-paper-3); /* success stays neutral, so a red or green highlight never reads as a status */
-  --color-bad: oklch(52% 0.18 25); --color-bad-soft: oklch(94.5% 0.03 25);
-  /* Pipeline status in the tetherOps demos, fixed whatever the highlight: green success, amber running, red failure */
-  --color-status-ok: oklch(55% 0.15 150); --color-status-run: oklch(68% 0.15 72); --color-status-bad: var(--color-bad); --color-status-bad-soft: var(--color-bad-soft);
-  --color-brand-a: oklch(56% 0.21 258); --color-brand-b: oklch(53% 0.17 305);
-  --color-hybrid: oklch(56% 0.2 25); /* tetherOps Hybrid's red, the beacon in its icon */
+  --base-h: 85; --base-c: 0.004; --paper-l: 97.6%;
+  --paper: oklch(var(--paper-l) var(--base-c) var(--base-h));
+  --paper-2: oklch(100% 0 0);
+  --paper-3: oklch(94% 0.006 var(--base-h));
+  --ink-warm: oklch(21% 0.012 265); --ink-2-warm: oklch(37% 0.012 265); --muted-warm: oklch(49% 0.01 265);
+  --ink-cool: oklch(23% 0.03 268); --ink-2-cool: oklch(38% 0.025 268); --muted-cool: oklch(50% 0.02 268);
+  --ink: var(--ink-warm);
+  --ink-2: var(--ink-2-warm);
+  --muted: var(--muted-warm);
+  --rule: oklch(89.5% 0.006 var(--base-h));
+  --rule-2: oklch(83% 0.007 var(--base-h));
+  --code-bg: oklch(22% 0.014 265);
+  --code-ink: oklch(93% 0.006 265);
+  --code-muted: oklch(74% 0.01 265);
+  --code-kw: oklch(84% 0.12 128);
+  --code-str: oklch(85% 0.1 75);
+  --bar: oklch(60% 0.17 32);
+  --bar-2: oklch(52% 0.17 32);
+  --shadow: oklch(20% 0.01 265 / 0.07);
+  --shadow-2: oklch(20% 0.02 265 / 0.18);
+  --t-l: 94%; --t-c: 0.04; --t2-l: 96%; --t2-c: 0.022; --ti-l: 40%; --ti-c: 0.1; --tm-l: 60%; --tm-c: 0.13;
+  --font: "Onest", ui-sans-serif, system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+  --head-w: 600; --head-track: -0.035em; --name-w: 600; --btn-w: 500;
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 20px; --sp-6: 24px; --sp-7: 28px; --sp-8: 32px;
+  --sp-10: 40px; --sp-12: 48px; --sp-14: 56px; --sp-16: 64px; --sp-20: 80px; --sp-24: 96px; --sp-28: 112px;
+  --gutter: var(--sp-10);
+  --radius-xs: 8px; --radius-s: 10px; --radius-m: 14px; --radius-l: 24px; --radius-pill: 999px;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
-
-/* Night, the dark colourway: the paper turned down to a hueless near-black */
+html[data-v="b"] {
+  --base-h: 265; --base-c: 0.003; --paper-l: 99.2%;
+  --ink: var(--ink-cool); --ink-2: var(--ink-2-cool); --muted: var(--muted-cool);
+  --font: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --head-w: 500; --head-track: -0.04em; --name-w: 700; --btn-w: 600;
+}
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --color-paper: oklch(13% 0 0); --color-paper-2: oklch(16.5% 0 0); --color-paper-3: oklch(20% 0 0);
-    --color-ink: oklch(96% 0 0); --color-ink-2: oklch(84% 0 0); --color-muted: oklch(67% 0 0);
-    --color-rule: oklch(27% 0 0); --color-rule-2: oklch(36% 0 0);
-    --color-accent: oklch(var(--accent-l-dark) var(--accent-c) var(--accent-h)); --color-accent-ink: oklch(15% 0 0); --color-accent-soft: oklch(28% calc(var(--accent-c) * 0.4) var(--accent-h)); --color-accent-soft-ink: oklch(88% calc(var(--accent-c) * 0.4) var(--accent-h)); --color-focus: var(--color-accent);
-    --color-bad: oklch(70% 0.17 25); --color-bad-soft: oklch(26% 0.05 25); --color-status-ok: oklch(74% 0.16 150); --color-status-run: oklch(80% 0.15 78); --brand-python: oklch(68% 0.12 252); --brand-postgresql: oklch(68% 0.15 265); --brand-django: oklch(72% 0.11 165); --color-hybrid: oklch(70% 0.17 25);
+    --paper: oklch(17.5% 0.008 var(--base-h)); --paper-2: oklch(21.5% 0.01 var(--base-h)); --paper-3: oklch(25% 0.012 var(--base-h));
+    --ink: oklch(95% 0.004 var(--base-h)); --ink-2: oklch(83% 0.006 var(--base-h)); --muted: oklch(70% 0.008 var(--base-h));
+    --rule: oklch(27% 0.01 var(--base-h)); --rule-2: oklch(35% 0.012 var(--base-h));
+    --code-bg: oklch(21.5% 0.01 var(--base-h)); --bar: oklch(68% 0.16 32); --bar-2: oklch(76% 0.15 32);
+    --shadow: oklch(0% 0 0 / 0.3); --shadow-2: oklch(0% 0 0 / 0.5);
+    --t-l: 26%; --t-c: 0.045; --t2-l: 22%; --t2-c: 0.025; --ti-l: 82%; --ti-c: 0.1; --tm-l: 72%; --tm-c: 0.13;
   }
 }
 :root[data-theme="dark"] {
-  color-scheme: dark;
-  --color-paper: oklch(13% 0 0); --color-paper-2: oklch(16.5% 0 0); --color-paper-3: oklch(20% 0 0);
-  --color-ink: oklch(96% 0 0); --color-ink-2: oklch(84% 0 0); --color-muted: oklch(67% 0 0);
-  --color-rule: oklch(27% 0 0); --color-rule-2: oklch(36% 0 0);
-  --color-accent: oklch(var(--accent-l-dark) var(--accent-c) var(--accent-h)); --color-accent-ink: oklch(15% 0 0); --color-accent-soft: oklch(28% calc(var(--accent-c) * 0.4) var(--accent-h)); --color-accent-soft-ink: oklch(88% calc(var(--accent-c) * 0.4) var(--accent-h)); --color-focus: var(--color-accent);
-  --color-bad: oklch(70% 0.17 25); --color-bad-soft: oklch(26% 0.05 25); --color-status-ok: oklch(74% 0.16 150); --color-status-run: oklch(80% 0.15 78); --brand-python: oklch(68% 0.12 252); --brand-postgresql: oklch(68% 0.15 265); --brand-django: oklch(72% 0.11 165); --color-hybrid: oklch(70% 0.17 25);
+  --paper: oklch(17.5% 0.008 var(--base-h)); --paper-2: oklch(21.5% 0.01 var(--base-h)); --paper-3: oklch(25% 0.012 var(--base-h));
+  --ink: oklch(95% 0.004 var(--base-h)); --ink-2: oklch(83% 0.006 var(--base-h)); --muted: oklch(70% 0.008 var(--base-h));
+  --rule: oklch(27% 0.01 var(--base-h)); --rule-2: oklch(35% 0.012 var(--base-h));
+  --code-bg: oklch(21.5% 0.01 var(--base-h)); --bar: oklch(68% 0.16 32); --bar-2: oklch(76% 0.15 32);
+  --shadow: oklch(0% 0 0 / 0.3); --shadow-2: oklch(0% 0 0 / 0.5);
+  --t-l: 26%; --t-c: 0.045; --t2-l: 22%; --t2-c: 0.025; --ti-l: 82%; --ti-c: 0.1; --tm-l: 72%; --tm-c: 0.13;
 }
-
-/* The eight highlight colours. Gray is pure mono: the highlight is the ink itself. */
-:root[data-accent="blue"] { --accent-h: 258; --accent-c: 0.2; --accent-l: 54%; --accent-l-dark: 72%; }
-:root[data-accent="red"] { --accent-h: 25; --accent-c: 0.2; --accent-l: 55%; --accent-l-dark: 70%; }
-:root[data-accent="amber"] { --accent-h: 70; --accent-c: 0.16; --accent-l: 62%; --accent-l-dark: 80%; }
-:root[data-accent="green"] { --accent-h: 150; --accent-c: 0.16; --accent-l: 54%; --accent-l-dark: 74%; }
-:root[data-accent="teal"] { --accent-h: 190; --accent-c: 0.12; --accent-l: 54%; --accent-l-dark: 76%; }
-:root[data-accent="purple"] { --accent-h: 305; --accent-c: 0.19; --accent-l: 54%; --accent-l-dark: 72%; }
-:root[data-accent="pink"] { --accent-h: 350; --accent-c: 0.19; --accent-l: 57%; --accent-l-dark: 74%; }
-:root[data-accent="gray"] {
-  --color-accent: var(--color-ink); --color-focus: var(--color-ink); --color-accent-ink: var(--color-paper);
-  --color-accent-soft: var(--color-paper-3); --color-accent-soft-ink: var(--color-ink);
+/* Each app's colours come from the hue on its element, so a new app needs only its hue. */
+[style*="--h"] {
+  --tint: oklch(var(--t-l) var(--t-c) var(--h));
+  --tint-2: oklch(var(--t2-l) var(--t2-c) var(--h));
+  --tint-ink: oklch(var(--ti-l) var(--ti-c) var(--h));
+  --tint-mark: oklch(var(--tm-l) var(--tm-c) var(--h));
 }
+/* Things that belong to no app (a note on no app, an app with no screenshot yet) stay neutral. */
+.viewer.is-empty, .nl:not([style]) { --tint: var(--paper-3); --tint-2: var(--paper-3); --tint-ink: var(--muted); --tint-mark: var(--rule-2); }
+/* Colour scheme for form controls and scrollbars */
+:root { color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { color-scheme: dark; } }
+:root[data-theme="dark"] { color-scheme: dark; }
 
-/* The older token names, read by the notes stylesheet, its diagrams and the shared app icons. */
+/* Status and icon colours. tetherOps' icon: green success, amber running; Hybrid's red beacon. Ginkgo's icon takes
+   Ginkgo's own area colours (packages/web/styles/app.css): its bright set on the dark tile of the light theme, its deep
+   set on the light tile of the dark theme. --bad marks a form error. */
 :root {
-  --bg: var(--color-paper); --bg-2: var(--color-paper-3); --surface: var(--color-paper-2);
-  --border: var(--color-rule); --border-strong: var(--color-rule-2);
-  --text: var(--color-ink); --muted: var(--color-muted); --faint: var(--color-muted);
-  --accent: var(--color-cool); --run-bg: var(--color-cool-soft);
-  --ok: var(--color-ok); --ok-bg: var(--color-ok-soft);
-  --warn: var(--color-accent); --danger: var(--color-bad);
-  --font-sans: var(--font-body); --font-mono: var(--font-outlier);
-  --r-tile: var(--radius-card); --r-inner: var(--radius-pill); --r-pill: var(--radius-chip);
+  --bad: oklch(52% 0.18 25);
+  --color-status-ok: oklch(55% 0.15 150); --color-status-run: oklch(68% 0.15 72); --color-hybrid: oklch(56% 0.2 25);
+  --gk-pdf: hsl(56 100% 60%); --gk-images: hsl(174 90% 41%); --gk-data: hsl(131 43% 57%); --gk-sql: hsl(210 100% 66%);
+  --gk-dev: hsl(275 80% 71%); --gk-text: hsl(39 90% 50%); --gk-design: hsl(341 90% 67%); --gk-security: hsl(358 100% 69%); --gk-utils: hsl(0 0% 93%);
 }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bad: oklch(70% 0.17 25);
+    --color-status-ok: oklch(74% 0.16 150); --color-status-run: oklch(80% 0.15 78); --color-hybrid: oklch(70% 0.17 25);
+    --gk-pdf: hsl(48 100% 28%); --gk-images: hsl(174 86% 28%); --gk-data: hsl(142 76% 30%); --gk-sql: hsl(211 100% 43%);
+    --gk-dev: hsl(270 72% 52%); --gk-text: hsl(24 95% 40%); --gk-design: hsl(334 82% 46%); --gk-security: hsl(358 78% 49%); --gk-utils: hsl(0 0% 9%);
+  }
+}
+:root[data-theme="dark"] {
+  --bad: oklch(70% 0.17 25);
+  --color-status-ok: oklch(74% 0.16 150); --color-status-run: oklch(80% 0.15 78); --color-hybrid: oklch(70% 0.17 25);
+  --gk-pdf: hsl(48 100% 28%); --gk-images: hsl(174 86% 28%); --gk-data: hsl(142 76% 30%); --gk-sql: hsl(211 100% 43%);
+  --gk-dev: hsl(270 72% 52%); --gk-text: hsl(24 95% 40%); --gk-design: hsl(334 82% 46%); --gk-security: hsl(358 78% 49%); --gk-utils: hsl(0 0% 9%);
+}
+
+/* The older token names, which note bodies and their diagrams (apps/notes/static/notes/notes.css) use.
+   Inside a note about an app, --accent is that app's colour. */
+:root {
+  --bg: var(--paper); --bg-2: var(--paper-3); --surface: var(--paper-2);
+  --text: var(--ink); --color-ink-2: var(--ink-2); --faint: var(--muted);
+  --border: var(--rule); --border-strong: var(--rule-2); --color-rule-2: var(--rule-2);
+  --accent: var(--ink-2); --color-accent: var(--accent);
+  --ok: var(--color-status-ok); --ok-bg: color-mix(in oklch, var(--color-status-ok) 14%, var(--paper-2));
+  --font-sans: var(--font); --font-mono: var(--mono);
+  --r-inner: var(--radius-s); --r-tile: var(--radius-m);
+}
+.article[style*="--h"] { --accent: var(--tint-mark); --color-accent: var(--tint-mark); }
