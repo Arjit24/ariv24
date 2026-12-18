@@ -3,7 +3,8 @@ title: Solving sudoku five ways, and why two of them agree
 summary: Five sudoku solvers in one page, what a "guess" means, and why Dancing Links and logic plus guessing both need exactly 172 on Arto Inkala's puzzle.
 site: Sudoku Solver
 tags: Algorithms, JavaScript, Search
-status: draft
+status: published
+published: 2026-12-18
 position: 7
 ---
 Sudoku is a small problem with a big reputation. Every reader of a puzzle book knows the rules; almost nobody can say how a computer should solve one, or why some methods are millions of times faster than others on the same grid.

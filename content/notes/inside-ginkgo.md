@@ -3,7 +3,8 @@ title: Inside Ginkgo: 57 file tools with no server to upload to
 summary: How one core of pure functions serves a web app, an offline file, a command line and AI agents, without a single file leaving the device.
 site: Ginkgo
 tags: JavaScript, Privacy, Offline, MCP
-status: draft
+status: published
+published: 2026-12-18
 position: 6
 ---
 Most people who need to merge two PDFs, turn a CSV into JSON or check what a JWT says do the same thing: search for an online tool, upload the file, download the result. The file has now been on a stranger's server, for a job a laptop could do in a few milliseconds.

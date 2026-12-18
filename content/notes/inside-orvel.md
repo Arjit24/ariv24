@@ -3,7 +3,8 @@ title: Inside Orvel: a small-business app where each business owns its database
 summary: From one Postgres schema per business on a shared server to one database per business that the business owns, with the database itself enforcing who may do what.
 site: Orvel
 tags: Django, PostgreSQL, Security, Desktop apps
-status: draft
+status: published
+published: 2026-12-18
 position: 3
 ---
 A small business of five people often runs on a mix of paper, spreadsheets and a handful of online services, each holding a piece of its customers, stock and money. The software that pulls it all together is usually a subscription that keeps the data on someone else's servers.
