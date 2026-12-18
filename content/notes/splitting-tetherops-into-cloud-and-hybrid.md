@@ -3,7 +3,8 @@ title: Splitting tetherOps into Cloud and Hybrid
 summary: Why the dbt Cloud token should stay on the customer's machine, how one app became a client and a hosted website, and what a 30-second, outbound-only sync sends.
 site: tetherOps Hybrid
 tags: dbt, Architecture
-status: upcoming
+status: published
+published: 2026-12-18
 position: 4
 ---
 tetherOps chains dbt Cloud jobs into pipelines and re-runs only what failed; [another note](/notes/tethering-dbt-cloud-jobs/) explains how. To do that, it needs a dbt Cloud API token, which can start and cancel jobs in a company's dbt Cloud account. In the hosted version, now called **tetherOps Cloud**, that token lives on a server the company does not control.

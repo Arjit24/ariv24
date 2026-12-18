@@ -3,7 +3,8 @@ title: One small server, several apps: hosting Django with Docker and Caddy
 summary: How this site, XrefCodes and tetherOps share one virtual server, deploy on every push, and keep backups that have actually been restored.
 site: ariv24.com
 tags: Django, Self-hosting
-status: upcoming
+status: published
+published: 2026-12-18
 position: 5
 ---
 This site, XrefCodes, tetherOps and the website half of tetherOps Hybrid all run on one rented virtual server. It has four virtual CPUs, 8 GB of memory and a 160 GB disk.
