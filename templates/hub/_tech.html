@@ -1,0 +1,2 @@
+{% comment %}One "Built with" item: the logo where there is one (templates/hub/logos/, Simple Icons, CC0), and always the name.{% endcomment %}
+<li class="tech{% if not t.logo %} tech--plain{% endif %}">{% if t.logo %}{% include "hub/logos/"|add:t.logo|add:".svg" %}{% endif %}<span>{{ t.name }}</span></li>

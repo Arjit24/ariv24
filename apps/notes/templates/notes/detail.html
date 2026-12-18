@@ -1,7 +1,8 @@
 {% extends "hub/base_hub.html" %}
-{% load static %}
+{% load static hub %}
 {% block title %}{{ note.title }} · Ariv24{% endblock %}
 {% block description %}{{ note.summary }}{% endblock %}
+{% block page %}notes{% endblock %}
 {% block meta %}
 <meta property="og:site_name" content="Ariv24">
 <meta property="og:type" content="article">
@@ -19,48 +20,41 @@
 <link rel="alternate" type="application/rss+xml" title="Ariv24 notes" href="{% url 'notes:feed' %}">
 {% endblock %}
 {% block scripts %}<script src="{% static 'notes/notes.js' %}" defer></script>{% endblock %}
+
 {% block content %}
-{% with sections=note.sections %}
-<article class="note{% if sections|length >= 3 %} has-toc{% endif %}">
-  {% if not note.is_live %}<p class="note-preview">Preview: this note is {{ note.get_status_display|lower }} and only staff can see it.</p>{% endif %}
-  <header class="note-head">
-    <p class="crumbs"><a href="{% url 'notes:list' %}">Notes</a>{% if note.site %}, {{ note.site }}{% endif %}</p>
-    <h1>{{ note.title }}</h1>
-    <p class="lead">{{ note.summary }}</p>
-    <p class="note-meta">
-      {% if note.published_at %}<time datetime="{{ note.published_at|date:'c' }}">{{ note.published_at|date:"F j, Y" }}</time>{% endif %}
-      {% if note.reading_minutes %}<span>{{ note.reading_minutes }} min read</span>{% endif %}
-      {% for tag in note.tags.all %}<a class="badge" href="{{ tag.get_absolute_url }}">{{ tag.name }}</a>{% endfor %}
-    </p>
-  </header>
-  {% if sections|length >= 3 %}
-  <details class="toc-top">
-    <summary>In this article <span>({{ sections|length }} sections)</span></summary>
-    <ol class="toc">{% for anchor, title in sections %}<li><a href="#{{ anchor }}">{{ title }}</a></li>{% endfor %}</ol>
-  </details>
-  <nav class="toc-side" aria-label="In this article">
-    <p class="toc-label">In this article</p>
-    <ol class="toc">{% for anchor, title in sections %}<li><a href="#{{ anchor }}">{{ title }}</a></li>{% endfor %}</ol>
-    <a class="toc-top-link" href="#main">Back to top</a>
-  </nav>
-  {% endif %}
-  <div class="prose">
-    {{ note.body_html|safe }}
-  </div>
-  <footer class="note-foot">
-    {% if more %}
-    <h2>More notes</h2>
-    <ul class="note-list">
-      {% for other in more %}
-      <li>
-        {% if other.is_live %}<a class="note-row" href="{{ other.get_absolute_url }}"><div><small class="note-site">{{ other.site }}</small><b>{{ other.title }}</b><span>{{ other.summary }}</span></div></a>
-        {% else %}<div class="note-row"><div><small class="note-site">{{ other.site }}</small><b>{{ other.title }}</b><span>{{ other.summary }}</span></div><span class="badge">Soon</span></div>{% endif %}
-      </li>
-      {% endfor %}
-    </ul>
+{% comment %}One note, in its app's colour (apps/hub/catalog.py NOTE_SITES). Contents beside the article in layout A, a
+   coloured head and a contents panel in layout B; the contents show from three sections up.{% endcomment %}
+{% with sections=note.sections app=note|note_app %}
+  <article class="article container{% if sections|length >= 3 %} has-toc{% endif %}"{% if app and app.hue %} style="--h: {{ app.hue }}"{% endif %}>
+    <header class="article__head">
+      {% if not note.is_live %}<p class="note-preview">Preview: this note is {{ note.get_status_display|lower }} and only staff can see it.</p>{% endif %}
+      <p class="crumbs"><a href="{% url 'notes:list' %}">Notes</a>{% if app %}<span class="crumbs__app">{% include "hub/_app_icon.html" with size=20 %}{{ app.label }}</span>{% elif note.site %}<span>{{ note.site }}</span>{% endif %}</p>
+      <h1>{{ note.title }}</h1>
+      <p class="lead">{{ note.summary }}</p>
+      <div class="article__meta">
+        {% if note.published_at %}<time datetime="{{ note.published_at|date:'c' }}">{{ note.published_at|date:"j F Y" }}</time>{% endif %}
+        {% if note.reading_minutes %}<span>{{ note.reading_minutes }} min read</span>{% endif %}
+        {% with tags=note.tags.all %}{% if tags %}<ul class="tags" aria-label="Tags">{% for tag in tags %}<li><a href="{{ tag.get_absolute_url }}">{{ tag.name }}</a></li>{% endfor %}</ul>{% endif %}{% endwith %}
+      </div>
+    </header>
+    {% if sections|length >= 3 %}
+    <nav class="toc" aria-label="In this article" data-spy>
+      <p class="toc__label">In this article</p>
+      <ol>{% for anchor, title in sections %}<li><a href="#{{ anchor }}">{{ title }}</a></li>{% endfor %}</ol>
+    </nav>
     {% endif %}
-    <p class="note-links"><a class="text-link" href="{% url 'notes:list' %}">All notes</a> <a class="text-link" href="{% url 'hub:about' %}#contact">Questions? Get in touch</a></p>
-  </footer>
-</article>
+    <div class="prose">
+      {{ note.body_html|safe }}
+    </div>
+    <footer class="article__foot">
+      {% if more %}
+      <h2>More notes</h2>
+      <ul class="notelist">
+        {% for note in more %}{% include "hub/_note_row.html" %}{% endfor %}
+      </ul>
+      {% endif %}
+      <p class="article__links"><a href="{% url 'notes:list' %}">All notes</a><a href="{% url 'hub:about' %}#contact">Questions? Get in touch</a></p>
+    </footer>
+  </article>
 {% endwith %}
 {% endblock %}

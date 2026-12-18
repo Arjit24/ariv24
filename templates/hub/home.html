@@ -1,120 +1,122 @@
 {% extends "hub/base_hub.html" %}
 {% load static %}
-{% block title %}Ariv24 · Data tools and the systems around them{% endblock %}
-{% block description %}Web applications for working with data, built end to end.{% endblock %}
-{% block head %}<link rel="stylesheet" href="{% static 'css/home.css' %}">{% endblock %}
+{% block title %}Ariv24: data tools and the systems around them{% endblock %}
+{% block description %}Working apps for healthcare codes, pipelines, files and small businesses.{% endblock %}
+{% block page %}home{% endblock %}
 
 {% block content %}
-{% comment %}Home, brand first: one screen with the mark and the headline; then the work as one row per category, each naming
-   its apps (each name opens the app) and leading to that category's write-ups; then how the apps are built; then notes,
-   projects and a way to say hello. The categories, their order and their ids match the Apps and Projects pages.
-   A new app is one more chip in its row; a new category is one more row.{% endcomment %}
-{% with go='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>' %}
-<section class="hero" aria-labelledby="hero-title">
-  <span class="hero-mark" aria-hidden="true">{% include "_brand_mark.html" %}</span>
-  <h1 id="hero-title">Building data tools and the systems around them.</h1>
-  <p class="hero-lede">{% if site_owner.name %}Hi, I’m {{ site_owner.name }}. {% endif %}Web applications for working with data, built end to end.</p>
-  <a class="hero-cue" href="#work">See the work<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
-</section>
-
-<section class="home-sec work reveal" id="work" aria-labelledby="work-title">
-  <header class="sec-top">
-    <h2 id="work-title" class="kicker">The work</h2>
-    <a class="text-link" href="{% url 'hub:tools' %}">All apps</a>
-  </header>
-  <ul class="cats">
-    <li class="cat">
-      <div class="cat-head">
-        <h3><a class="cover" href="{% url 'hub:projects' %}#business">Business</a></h3>
-        <p>For healthcare teams and small businesses.</p>
+{% comment %}Home, in order: the apps (what each does and what happens to your data), the XrefCodes code-list-to-SQL
+   example, real screenshots, the Sudoku guesses chart, the stack, notes, contact. The apps come from apps/hub/catalog.py.{% endcomment %}
+  <section class="hero container" id="apps" aria-labelledby="hero-h">
+    <div class="hero__intro">
+      <h1 id="hero-h">Data tools and the systems around them.</h1>
+      <div class="hero__side">
+        <p class="hero__lead">Apps you can use today, each built to keep your data where it is.</p>
+        <div class="hero__actions"><a class="btn" href="{% url 'hub:about' %}#contact">Send a message</a><span class="hero__hint">Point at an app to see it</span></div>
       </div>
-      <ul class="cat-apps" aria-label="Business apps">
-        <li><a class="chip" href="https://xrefcodes.com"><span class="chip-icon">{% include "hub/_xref_icon.html" with size=28 %}</span>XrefCodes</a></li>
-        <li><a class="chip" href="https://orvel.ariv24.com"><span class="chip-icon">{% include "hub/_orvel_icon.html" with size=28 %}</span>Orvel</a></li>
+    </div>
+    <div class="apps">
+      {% include "hub/_chips.html" %}
+      <ul class="apps__list" aria-label="Apps">
+        {% for app in apps %}{% include "hub/_app_item.html" %}{% endfor %}
       </ul>
-      <span class="cat-go" aria-hidden="true">Learn more{{ go|safe }}</span>
-    </li>
-    <li class="cat">
-      <div class="cat-head">
-        <h3><a class="cover" href="{% url 'hub:projects' %}#data-tools">Data tools</a></h3>
-        <p>For files, data and pipelines.</p>
-      </div>
-      <ul class="cat-apps" aria-label="Data tools apps">
-        <li><a class="chip" href="https://ginkgo.ariv24.com/#/"><span class="chip-icon">{% include "hub/_ginkgo_icon.html" with size=28 %}</span>Ginkgo</a></li>
-        <li><a class="chip" href="https://tetherops.ariv24.com"><span class="chip-icon">{% include "hub/_tetherops_icon.html" with size=28 %}</span>tetherOps</a></li>
-      </ul>
-      <span class="cat-go" aria-hidden="true">Learn more{{ go|safe }}</span>
-    </li>
-    <li class="cat">
-      <div class="cat-head">
-        <h3><a class="cover" href="{% url 'hub:projects' %}#fun">Fun</a></h3>
-        <p>Puzzles and experiments.</p>
-      </div>
-      <ul class="cat-apps" aria-label="Fun apps">
-        <li><a class="chip" href="https://sudoku.ariv24.com"><span class="chip-icon">{% include "hub/_sudoku_icon.html" with size=28 %}</span>Sudoku Solver</a></li>
-      </ul>
-      <span class="cat-go" aria-hidden="true">Learn more{{ go|safe }}</span>
-    </li>
-  </ul>
-</section>
+    </div>
+    {% include "hub/_viewer.html" with app=apps.0 %}
+  </section>
 
-<section class="home-sec how reveal" aria-labelledby="how-title">
-  <header class="sec-top">
-    <h2 id="how-title" class="kicker">How I build</h2>
-  </header>
-  <ol class="pillars">
-    <li>
-      <span class="pillar-n">01</span>
-      <h3>Your data stays yours</h3>
-      <p>Each app keeps only what it needs to run.</p>
-      <p class="pillar-eg">Ginkgo never uploads a file. Orvel keeps records in the business’s own database. Hybrid keeps your dbt Cloud key on your machine.</p>
-    </li>
-    <li>
-      <span class="pillar-n">02</span>
-      <h3>Built end to end</h3>
-      <p>From the data model to the screens people use, and the server it all runs on.</p>
-      <p class="pillar-eg">Every app here is designed, built, hosted and kept running by one person.</p>
-    </li>
-    <li>
-      <span class="pillar-n">03</span>
-      <h3>Made for real work</h3>
-      <p>Each app does one real job, and does it well.</p>
-      <p class="pillar-eg">Healthcare codes, data pipelines, everyday files and a small business’s day.</p>
-    </li>
-  </ol>
-  <div class="strip">
-    <h3 class="strip-label">Built with</h3>
-    <div class="stack">{% include "hub/_stack_icons.html" %}</div>
-  </div>
-</section>
+  <section class="sec container" id="sql" aria-labelledby="sql-h">
+    <header class="sec__head">
+      <h2 id="sql-h">From a code list to SQL</h2>
+      <p>One search in XrefCodes, and the query it writes.</p>
+    </header>
+    {% with check='<svg class="codes__box" viewBox="0 0 16 16" aria-hidden="true"><rect x="0.5" y="0.5" width="15" height="15" rx="4"/><path d="M4.5 8.2 7 10.6l4.6-5"/></svg>' %}
+    <div class="case" style="--h: {{ xref.hue }}">
+      <figure class="codes">
+        <figcaption class="case__cap">ICD-10-CM, three codes picked</figcaption>
+        <ul>
+          <li class="codes__group"><span class="codes__c">E11</span><span>Type 2 diabetes mellitus</span></li>
+          <li>{{ check|safe }}<span class="codes__c">E11.21</span><span>With diabetic nephropathy</span></li>
+          <li>{{ check|safe }}<span class="codes__c">E11.65</span><span>With hyperglycemia</span></li>
+          <li>{{ check|safe }}<span class="codes__c">E11.9</span><span>Without complications</span></li>
+        </ul>
+      </figure>
+      <figure class="sql">
+        <figcaption class="case__cap">type_2_diabetes.sql</figcaption>
+        <pre tabindex="0" aria-label="The SQL XrefCodes writes"><code><span class="kw">select distinct</span> d.patient_id
+<span class="kw">from</span> diagnoses d
+<span class="kw">join</span> value_set_codes v
+  <span class="kw">on</span> v.code = d.code
+<span class="kw">where</span> v.value_set = <span class="str">'type_2_diabetes'</span></code></pre>
+      </figure>
+    </div>
+    {% endwith %}
+    <p class="sec__foot">In seven SQL dialects, or as a dbt project. <a href="{{ xref.href }}">Open XrefCodes</a> <a href="{% url 'notes:detail' 'inside-xrefcodes' %}">Read how it’s built</a></p>
+  </section>
 
-<section class="home-sec more reveal" aria-label="Notes, projects and contact">
-  <section class="more-col" aria-labelledby="notes-title">
-    <h2 id="notes-title">Notes</h2>
-    <p>What I learn while building.</p>
-    <ul class="more-list">
-      {% for note in notes|slice:":2" %}
-      <li><a href="{% if note.is_live %}{{ note.get_absolute_url }}{% else %}{% url 'notes:list' %}{% endif %}">{{ note.title }}{% if not note.is_live %} (soon){% endif %}</a></li>
+  <section class="sec container" id="look" aria-labelledby="look-h">
+    <header class="sec__head">
+      <h2 id="look-h">A closer look</h2>
+      <p>Real screens, as the apps run today.</p>
+    </header>
+    <div class="shots">
+      {% for app in shots %}
+      <figure class="shot{% if forloop.first %} shot--wide{% endif %}" style="--h: {{ app.hue }}">
+        {% include "hub/_frame.html" %}
+        <figcaption>{% include "hub/_app_icon.html" with size=24 %}<span>{{ app.caption|safe }}</span></figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="sec container" id="puzzle" aria-labelledby="puzzle-h">
+    <header class="sec__head">
+      <h2 id="puzzle-h">One puzzle, five ways to solve it</h2>
+      <p>How many guesses each method needed on Arto Inkala’s puzzle.</p>
+    </header>
+    {% comment %}Bar lengths are log10(guesses) / 5, so the axis runs from 1 to 100,000.{% endcomment %}
+    <figure class="chart">
+      <table class="bars">
+        <caption class="visually-hidden">Guesses per solving method, on a log scale</caption>
+        <thead><tr><th scope="col">Method</th><th scope="col"><span class="visually-hidden">Guesses, on a log scale</span></th><th scope="col" class="num">Guesses</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Brute force</th><td class="bar"><span class="bar__fill" style="--v: 0.939"></span></td><td class="num">49,558</td></tr>
+          <tr><th scope="row">Smart guessing</th><td class="bar"><span class="bar__fill" style="--v: 0.653"></span></td><td class="num">1,850</td></tr>
+          <tr><th scope="row">Logic plus guessing</th><td class="bar"><span class="bar__fill" style="--v: 0.447"></span></td><td class="num">172</td></tr>
+          <tr><th scope="row">Dancing Links</th><td class="bar"><span class="bar__fill" style="--v: 0.447"></span></td><td class="num">172</td></tr>
+          <tr><th scope="row">Logic only</th><td class="bar bar--none">Gets stuck without guessing</td><td class="num">0</td></tr>
+        </tbody>
+        <tfoot aria-hidden="true"><tr><td></td><td class="axis"><span>1</span><span>10</span><span>100</span><span>1,000</span><span>10,000</span><span>100,000</span></td><td></td></tr></tfoot>
+      </table>
+      <figcaption>{% include "hub/_app_icon.html" with app=sudoku size=24 %}<span><b>Sudoku Solver</b> counts them in your browser. The scale is logarithmic.</span><a href="{{ sudoku.href }}">Try a puzzle</a></figcaption>
+    </figure>
+  </section>
+
+  <section class="sec container" id="stack" aria-labelledby="stack-h">
+    <header class="sec__head sec__head--link">
+      <div><h2 id="stack-h">What they’re built with</h2><p>Mostly Python and Postgres, on one small server.</p></div>
+      <a href="{% url 'hub:projects' %}">Each app’s stack</a>
+    </header>
+    <ul class="stack">
+      {% for row in stack %}
+      <li class="stack__row">
+        <span class="stack__tech">{% include "hub/logos/"|add:row.tech.logo|add:".svg" %}<b>{{ row.tech.name }}</b></span>
+        <ul class="stack__users" aria-label="Used by">{% for app in row.apps %}<li style="--h: {{ app.hue }}">{% include "hub/_app_icon.html" with size=18 %}<span>{{ app.label }}</span></li>{% endfor %}</ul>
+      </li>
       {% endfor %}
     </ul>
-    <a class="more-link" href="{% url 'notes:list' %}">All notes{{ go|safe }}</a>
   </section>
-  <section class="more-col" aria-labelledby="projects-title">
-    <h2 id="projects-title">Projects</h2>
-    <p>How each app works: the problem, the design and the trade-offs.</p>
-    <ul class="more-list">
-      <li><a href="{% url 'hub:projects' %}#business">Business</a></li>
-      <li><a href="{% url 'hub:projects' %}#data-tools">Data tools</a></li>
-      <li><a href="{% url 'hub:projects' %}#fun">Fun</a></li>
+
+  {% if notes %}
+  <section class="sec container" id="notes" aria-labelledby="notes-h">
+    <header class="sec__head sec__head--link">
+      <h2 id="notes-h">Notes on how they’re built</h2>
+      <a href="{% url 'notes:list' %}">All notes</a>
+    </header>
+    <ul class="notelist notelist--home">
+      {% for note in notes %}{% include "hub/_note_row.html" with summary=False %}{% endfor %}
     </ul>
-    <a class="more-link" href="{% url 'hub:projects' %}">All projects{{ go|safe }}</a>
   </section>
-  <section class="more-col" aria-labelledby="hello-title">
-    <h2 id="hello-title">Say hello</h2>
-    <p>Questions about an app, an idea for one, or work on data.</p>
-    {% if site_owner.email %}<ul class="more-list"><li><a class="mail" href="mailto:{{ site_owner.email }}">{{ site_owner.email }}</a></li></ul>{% endif %}
-    <a class="more-link" href="{% url 'hub:about' %}#contact">Send a message{{ go|safe }}</a>
-  </section>
-</section>
-{% endwith %}
+  {% endif %}
+
+  {% include "hub/_contact_band.html" with text="Tell me about the workflow, and what slows it down." %}
 {% endblock %}

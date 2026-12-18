@@ -228,9 +228,29 @@ def test_note_sections_build_the_contents(client):
     assert note.sections == [("one-two", "One & two"), ("three", "Three"), ("four", "Four")]
 
     content = client.get("/notes/long-note/").content.decode()
-    assert 'class="note has-toc"' in content
-    assert "3 sections" in content
-    assert content.count('<a href="#three">Three</a>') == 2  # mobile box and sidebar
+    assert 'class="article container has-toc"' in content
+    assert '<nav class="toc" aria-label="In this article" data-spy>' in content
+    assert content.count('<a href="#three">Three</a>') == 1
+
+
+def test_notes_take_their_apps_colour(client):
+    make("Xref note", site="XrefCodes", body="A few words.")
+    make("Hybrid note", site="tetherOps Hybrid", status=Note.Status.UPCOMING)
+    make("Site note", site="ariv24.com", status=Note.Status.UPCOMING)
+    make("Other note", site="Something else", status=Note.Status.UPCOMING)
+    content = client.get("/notes/").content.decode()
+    xref = next(r for r in content.split('<li class="nl') if "Xref note" in r)
+    assert 'style="--h: 128"' in xref and "xrefcodes-logo.svg" in xref
+    hybrid = next(r for r in content.split('<li class="nl') if "Hybrid note" in r)
+    assert 'style="--h: 150"' in hybrid and "to-logo hybrid" in hybrid and "Hybrid</span>" in hybrid
+    site = next(r for r in content.split('<li class="nl') if "Site note" in r)
+    assert "--h" not in site.split(">")[0] and 'class="site-icon"' in site
+    other = next(r for r in content.split('<li class="nl') if "Other note" in r)
+    assert "--h" not in other.split(">")[0] and "Something else" in other
+
+    detail = client.get("/notes/xref-note/").content.decode()
+    assert '<article class="article container" style="--h: 128">' in detail
+    assert "1 min read" in detail
 
 
 def test_short_notes_have_no_contents(client):

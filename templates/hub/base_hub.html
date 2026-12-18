@@ -1,35 +1,85 @@
-{% extends "base.html" %}
-{% load static %}
-{% block styles %}
+{% load static %}<!doctype html>
+{% comment %}The hub's page (ariv24.com and its notes). Two layouts a visitor switches between, kept in localStorage
+   ("layout") and applied before paint like the theme: A (default) lists beside a live screen, B colour panels.
+   xrefcodes.com uses templates/base.html. Blocks: title, description, meta, head, page (data-page), content, scripts.{% endcomment %}
+<html lang="en" data-v="a" data-page="{% block page %}{% endblock %}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>{% block title %}Ariv24{% endblock %}</title>
+  <meta name="description" content="{% block description %}Data tools, notes and projects.{% endblock %}">
+  {% block meta %}
+  <meta property="og:site_name" content="Ariv24">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
+  <meta name="twitter:card" content="summary">
+  <link rel="canonical" href="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
+  {% endblock %}
+  <link rel="icon" type="image/svg+xml" href="{% static 'img/favicon.svg' %}">
+  <script>
+    (function () {
+      var r = document.documentElement;
+      try {
+        var t = localStorage.getItem("theme"); if (t) r.setAttribute("data-theme", t);
+        var v = localStorage.getItem("layout"); if (v === "a" || v === "b") r.setAttribute("data-v", v);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preload" href="{% static 'fonts/Onest-Variable.woff2' %}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{% static 'css/hub/tokens.css' %}">
-  <link rel="stylesheet" href="{% static 'css/hub/base.css' %}">
-{% endblock %}
-{% block nav %}
-  {% url 'hub:projects' as projects_url %}{% url 'hub:tools' as tools_url %}{% url 'notes:list' as notes_url %}{% url 'hub:about' as about_url %}
-  <a href="{{ tools_url }}" class="keep"{% if request.path == tools_url %} aria-current="page"{% endif %}>Apps</a>
-  <a href="{{ projects_url }}" class="keep"{% if request.path == projects_url %} aria-current="page"{% endif %}>Projects</a>
-  <a href="{{ notes_url }}"{% if request.path|slice:":7" == notes_url %} aria-current="{% if request.path == notes_url %}page{% else %}true{% endif %}"{% endif %}>Notes</a>
-  <a href="{{ about_url }}"{% if request.path == about_url %} aria-current="page"{% endif %}>About</a>
-  <div class="accent-picker" data-accent-picker hidden>
-    <button class="icon-btn" type="button" data-accent-toggle aria-expanded="false" aria-controls="accent-menu" aria-label="Highlight colour"><i class="swatch-now"></i></button>
-    <div class="accent-menu" id="accent-menu" role="group" aria-label="Highlight colour" hidden><button type="button" data-accent-value="gray" aria-pressed="false" aria-label="Gray"><i></i></button><button type="button" data-accent-value="blue" aria-pressed="false" aria-label="Blue"><i></i></button><button type="button" data-accent-value="red" aria-pressed="false" aria-label="Red"><i></i></button><button type="button" data-accent-value="amber" aria-pressed="false" aria-label="Amber"><i></i></button><button type="button" data-accent-value="green" aria-pressed="false" aria-label="Green"><i></i></button><button type="button" data-accent-value="teal" aria-pressed="false" aria-label="Teal"><i></i></button><button type="button" data-accent-value="purple" aria-pressed="false" aria-label="Purple"><i></i></button><button type="button" data-accent-value="pink" aria-pressed="false" aria-label="Pink"><i></i></button></div>
+  <link rel="stylesheet" href="{% static 'css/hub/site.css' %}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+{% url 'hub:projects' as projects_url %}{% url 'hub:tools' as tools_url %}{% url 'notes:list' as notes_url %}{% url 'hub:about' as about_url %}
+<header class="nav">
+  <div class="container nav__in">
+    <a class="brand" href="/" aria-label="Ariv24, home">{% include "_brand_mark.html" %}<span class="brand__word">Ariv24</span></a>
+    <nav class="nav__links" aria-label="Main">
+      <ul>
+        <li><a href="{{ tools_url }}"{% if request.path == tools_url %} aria-current="page"{% endif %}>Apps</a></li>
+        <li><a href="{{ projects_url }}"{% if request.path == projects_url %} aria-current="page"{% endif %}>Projects</a></li>
+        <li><a href="{{ notes_url }}"{% if request.path|slice:":7" == notes_url %} aria-current="{% if request.path == notes_url %}page{% else %}true{% endif %}"{% endif %}>Notes</a></li>
+        <li><a href="{{ about_url }}"{% if request.path == about_url %} aria-current="page"{% endif %}>About</a></li>
+      </ul>
+    </nav>
+    <div class="nav__end">
+      {% if site_owner.email %}<a class="nav__mail" href="mailto:{{ site_owner.email }}">{{ site_owner.email }}</a>{% endif %}
+      <div class="layout" role="group" aria-label="Layout">
+        <button type="button" data-layout="a" aria-pressed="true" title="List layout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4.5" width="5" height="5" rx="1.5"/><rect x="3" y="14.5" width="5" height="5" rx="1.5"/><path d="M12 7h9M12 17h9"/></svg><span class="visually-hidden">List layout</span></button>
+        <button type="button" data-layout="b" aria-pressed="false" title="Panel layout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg><span class="visually-hidden">Panel layout</span></button>
+      </div>
+      <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+      </button>
+    </div>
   </div>
-{% endblock %}
-{% block chrome_scripts %}<script src="{% static 'js/accent.js' %}" defer></script>{% endblock %}
-{% block footer %}
-  <div class="colophon">
-    <a class="brand" href="/" aria-label="Ariv24 home">{% include "_brand_mark.html" %}ariv24</a>
-    <p>Data tools, notes and write-ups{% if site_owner.name %} by {{ site_owner.name }}{% endif %}. Built with Django, hosted on my own server.</p>
+</header>
+
+<main id="main">
+{% block content %}{% endblock %}
+</main>
+
+<footer class="foot">
+  <div class="container foot__in">
+    <a class="brand" href="/" aria-label="Ariv24, home">{% include "_brand_mark.html" %}<span class="brand__word">Ariv24</span></a>
+    <ul class="foot__links">
+      <li><a href="{{ tools_url }}">Apps</a></li>
+      <li><a href="{{ projects_url }}">Projects</a></li>
+      <li><a href="{{ notes_url }}">Notes</a></li>
+      <li><a href="{{ about_url }}">About</a></li>
+      <li><a href="{% url 'notes:feed' %}">RSS</a></li>
+      {% if site_owner.github %}<li><a href="{{ site_owner.github }}" rel="me noopener">GitHub</a></li>{% endif %}
+      {% if site_owner.linkedin %}<li><a href="{{ site_owner.linkedin }}" rel="me noopener">LinkedIn</a></li>{% endif %}
+    </ul>
+    <p class="foot__note">{% if site_owner.name %}By {{ site_owner.name }}. {% endif %}Every app runs on one small server with 4 vCPUs and 8 GB of memory.</p>
   </div>
-  <ul class="foot-links" aria-label="Site">
-    <li><a href="{% url 'hub:tools' %}">Apps</a></li>
-    <li><a href="{% url 'hub:projects' %}">Projects</a></li>
-    <li><a href="{% url 'notes:list' %}">Notes</a></li>
-    <li><a href="{% url 'hub:about' %}">About</a></li>
-    <li><a href="{% url 'hub:about' %}#contact">Contact</a></li>
-    <li><a href="{% url 'notes:feed' %}">RSS feed</a></li>
-    {% if site_owner.github %}<li><a href="{{ site_owner.github }}" rel="me noopener">GitHub</a></li>{% endif %}
-    {% if site_owner.linkedin %}<li><a href="{{ site_owner.linkedin }}" rel="me noopener">LinkedIn</a></li>{% endif %}
-  </ul>
-  <p class="legal">&copy; {% now "Y" %} Ariv24</p>
-{% endblock %}
+</footer>
+<script src="{% static 'js/hub.js' %}" defer></script>
+<script src="{% static 'js/theme.js' %}" defer></script>
+<script src="{% static 'js/brand-mark.js' %}" defer></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

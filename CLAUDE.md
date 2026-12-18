@@ -10,10 +10,16 @@ The full roadmap is in `PROJECT_PLAN.md`; update it as decisions are made.
   everything else → `config/urls_hub.py`. A new tool domain = one entry in `HOSTS`.
 - Settings: `config/settings/{base,dev,prod}.py`. Secrets come from env vars only.
 - Stack: Python 3.12, Django 5.2, Postgres 16, gunicorn + WhiteNoise, Docker Compose on a shared Netcup VPS (HTTPS via the shared Caddy in `/srv/proxy`; see `docs/DEPLOY.md`).
-- Design tokens: xrefcodes.com uses `static/css/tokens.css` + `base.css`; the hub (ariv24.com and notes) uses its own
-  `static/css/hub/tokens.css` + `hub/base.css` (Hallmark's Ink theme in Geist: plain black on white, a hueless dark mode,
-  hairlines, one teal that means live or open). Home is a one-screen bento (`home.html` + `css/home.css`). `base_hub.html` swaps them in through the `styles` block.
+- Design tokens: xrefcodes.com uses `static/css/tokens.css` + `base.css` (Geist). The hub (ariv24.com and notes) uses
+  `static/css/hub/tokens.css` + `hub/site.css` in two layouts a visitor switches (`html[data-v]`, kept in localStorage
+  `layout`, applied before paint in `base_hub.html`): **A** (default) warm paper in Onest, app lists beside a live
+  preview; **B** cool paper in Figtree, one colour panel per app. Fonts are self-hosted (`static/fonts/`, OFL); no
+  third-party requests. `static/js/hub.js` runs the switch, category chips, A's preview and the section highlight.
   The hub tokens also define the older names (`--text`, `--border`, `--accent`…) so notes diagrams keep working.
+- Apps: one list in `apps/hub/catalog.py` feeds every hub page. A new app is one `App` entry (key, category, hue,
+  icon partial, screenshot in `static/img/shots/`, texts, privacy, status, stack); each element showing it gets
+  `style="--h: N"` and the CSS derives its tints. Notes map `note.site` to an app (`NOTE_SITES`) for icon and hue.
+  Stack logos are Simple Icons (CC0) in `templates/hub/logos/`.
 - Notes (`apps/notes`): Markdown files in `content/notes/` are the source; `manage.py import_notes --prune`
   loads them on every deploy, only overwrites a note when its file changes, and deletes notes whose
   file was removed (notes written only in the admin are kept). Status is

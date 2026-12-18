@@ -1,0 +1,6 @@
+{% comment %}"Working on something similar?", closing Home and Projects. Pass text.{% endcomment %}
+<section class="sec container contact" id="contact" aria-labelledby="contact-h">
+  <h2 id="contact-h">Working on something similar?</h2>
+  <p>{{ text }}</p>
+  <div class="contact__actions">{% if site_owner.email %}<a class="contact__mail" href="mailto:{{ site_owner.email }}">{{ site_owner.email }}</a>{% endif %}<a class="btn" href="{% url 'hub:about' %}#contact">Send a message</a></div>
+</section>

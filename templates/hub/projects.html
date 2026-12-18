@@ -1,231 +1,62 @@
 {% extends "hub/base_hub.html" %}
-{% load static %}
 {% block title %}Projects · Ariv24{% endblock %}
 {% block description %}XrefCodes, Orvel, Ginkgo, tetherOps and Sudoku Solver: what they do and how they work.{% endblock %}
-{% block head %}<link rel="stylesheet" href="{% static 'css/hub.css' %}">{% endblock %}
+{% block page %}projects{% endblock %}
 
 {% block content %}
-{% with lock='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>' %}
-<section class="projects" id="projects" aria-labelledby="projects-title">
-  <header class="page-head">
-    <h1 id="projects-title">What I’m building</h1>
-    <p class="lead">Working apps, each built end to end, from the data model to the screens people use.</p>
-    {% include "hub/_cat_nav.html" %}
+{% comment %}Projects: a write-up per app (apps/hub/catalog.py) by category, with its whole screen, what happens to your data
+   and what it's built with. Parts of an app (tetherOps Hybrid) follow inside it. Layout A has a sticky index beside them.{% endcomment %}
+{% with lock='<svg class="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>' %}
+  <header class="page-head container">
+    <div class="page-head__intro">
+      <h1>What I’m building</h1>
+      <p class="lead">Working apps, each built end to end, from the data model to the screens people use.</p>
+    </div>
   </header>
 
-  <section class="project-group" id="business" aria-labelledby="business-title">
-    <div class="group-head">
-      <h2 id="business-title">Business</h2>
-      <p>For healthcare teams and small businesses.</p>
+  <div class="projects container">
+    <nav class="pindex" aria-label="Projects" data-spy>
+      <ul>
+        {% for g in groups %}{% if g.apps %}<li class="pindex__group"><span class="pindex__label">{{ g.category.name }}</span><ul>{% for app in g.apps %}<li><a href="#{{ app.key }}" style="--h: {{ app.hue }}">{% include "hub/_app_icon.html" with size=24 %}<span>{{ app.name }}</span></a></li>{% endfor %}</ul></li>{% endif %}{% endfor %}
+      </ul>
+    </nav>
+    <div class="projects__main">
+      {% for g in groups %}{% if g.apps %}
+      <h2 class="pgroup" id="{{ g.category.key }}">{{ g.category.name }} <span>{{ g.category.blurb }}</span></h2>
+      {% for app in g.apps %}
+      <article class="proj" id="{{ app.key }}" style="--h: {{ app.hue }}" aria-labelledby="{{ app.key }}-h">
+        <div class="proj__top">
+          <div class="proj__intro">
+            <header class="proj__head">{% include "hub/_app_icon.html" with size=48 %}<h3 id="{{ app.key }}-h">{{ app.name }}</h3><span class="badge">{{ app.status }}</span></header>
+            <p class="proj__lede">{{ app.lede }}</p>
+            <a class="btn" href="{{ app.href }}">{{ app.cta }}</a>
+          </div>
+          {% if app.shot %}{% include "hub/_frame.html" %}{% endif %}
+        </div>
+        <ul class="feats">{% for title, text in app.features %}<li><b>{{ title }}</b> {{ text|safe }}</li>{% endfor %}</ul>
+        <div class="facts">
+          {% if app.note %}<div class="facts__item"><p class="facts__label">{{ lock|safe }}Your data</p><p>{{ app.note }}</p></div>{% endif %}
+          <div class="facts__item"><p class="facts__label">Built with</p><ul class="techs">{% for t in app.techs %}{% include "hub/_tech.html" %}{% endfor %}</ul></div>
+        </div>
+        {% for part in app.parts %}
+        <section class="sub" id="{{ part.key }}" aria-labelledby="{{ part.key }}-h">
+          <header class="sub__head">{% include "hub/_app_icon.html" with app=part size=36 %}<h4 id="{{ part.key }}-h">{{ part.name }}</h4><span class="badge">{{ part.status }}</span></header>
+          <p class="sub__lede">{{ part.lede }}</p>
+          {% if part.sync %}<dl class="sync">{% for label, text in part.sync %}<div><dt>{{ label }}</dt><dd>{{ text }}</dd></div>{% endfor %}</dl>{% endif %}
+          <ul class="feats">{% for title, text in part.features %}<li><b>{{ title }}</b> {{ text|safe }}</li>{% endfor %}</ul>
+          <div class="facts">
+            {% if part.note %}<div class="facts__item"><p class="facts__label">{{ lock|safe }}Your data</p><p>{{ part.note }}</p></div>{% endif %}
+            <div class="facts__item"><p class="facts__label">Built with</p><ul class="techs">{% for t in part.techs %}{% include "hub/_tech.html" %}{% endfor %}</ul></div>
+          </div>
+          <a class="link" href="{{ part.href }}">{{ part.cta }}</a>
+        </section>
+        {% endfor %}
+      </article>
+      {% endfor %}
+      {% endif %}{% endfor %}
     </div>
-
-    <article class="project r-6-6" id="xrefcodes" aria-labelledby="xref-title">
-      <div class="project-copy">
-        <div class="app-id">
-          <img class="app-logo" src="{% static 'img/xrefcodes-logo.svg' %}" alt="" width="48" height="48">
-          <h3 id="xref-title">XrefCodes</h3>
-          <span class="badge build">Beta</span>
-        </div>
-        <p class="project-lede">Turns official healthcare code sets into value sets, cohorts and quality measures, then writes the SQL to find those patients in your own data warehouse.</p>
-        <ul class="features">
-          <li><strong>Search every code system.</strong> ICD-10-CM, ICD-10-PCS, LOINC, HCPCS, NDC, CVX and more in one search, with the source release beside every result.</li>
-          <li><strong>Work with value sets.</strong> Browse 12,000+ VSAC value sets, compare eCQM releases, or build and share your own.</li>
-          <li><strong>Describe a cohort in plain rules.</strong> Patients or encounters that have, or don’t have, codes from your lists, with age ranges and measure-style numerators.</li>
-          <li><strong>Generate the SQL.</strong> Map your warehouse schema once, then export a dbt project or plain SQL in seven dialects.</li>
-        </ul>
-        <p class="note">{{ lock|safe }}Never holds patient data or connects to your database. Schemas are uploaded as names and types only.</p>
-        <p class="built">Built with Python, Django, PostgreSQL, dbt and a REST API.</p>
-        <div class="actions"><a class="btn" href="https://xrefcodes.com">Visit xrefcodes.com</a></div>
-      </div>
-      <div class="project-visual" aria-hidden="true">
-        <div class="panel-bar"><b>How it works</b><span>Type 2 diabetes</span></div>
-        <div class="visual-body">
-          <ol class="flow" id="xflow">
-            <li class="done"><span class="step-dot"></span><div><b>Find codes</b><span><code>E11.9</code> <code>E11.65</code> <code>E11.21</code></span></div></li>
-            <li class="done"><span class="step-dot"></span><div><b>Save a value set</b><span>Type 2 diabetes, 3 codes</span></div></li>
-            <li class="done"><span class="step-dot"></span><div><b>Build a cohort</b><span>Has type 2 diabetes, age 18 to 75</span></div></li>
-            <li class="done"><span class="step-dot"></span><div><b>Generate SQL</b><span>dbt project or plain SQL, 7 dialects</span></div></li>
-          </ol>
-          <pre class="sql on" id="xsql"><code><span class="k">select distinct</span> d.patient_id
-  <span class="k">from</span> diagnoses d
-  <span class="k">join</span> value_set_codes v <span class="k">on</span> v.code = d.code
-  <span class="k">where</span> v.value_set = <span class="s">'type_2_diabetes'</span></code></pre>
-        </div>
-      </div>
-    </article>
-
-    <article class="project r-5-7" id="orvel" aria-labelledby="orvel-title">
-      <div class="project-copy">
-        <div class="app-id">
-          {% include "hub/_orvel_icon.html" with size=48 %}
-          <h3 id="orvel-title">Orvel</h3>
-          <span class="badge live">Version 0.3.0</span>
-        </div>
-        <p class="project-lede">One installable app to run a small business of 1 to 20 people. Switch on the modules you need: Contacts, CRM, Orders and invoices, Inventory, Projects and time tracking, Expenses, Appointments with online booking, People, Leave and Reports.</p>
-        <ul class="features">
-          <li><strong>Everything hands over to the next step.</strong> A won deal becomes a quote, then an order and an invoice; fulfilling it takes the goods out of stock, and billable hours or an appointment go on an invoice in one click.</li>
-          <li><strong>The everyday work around it.</strong> Quotes and invoices emailed from your own address, recurring invoices, a daily backup and two-step sign-in.</li>
-          <li><strong>A desktop app or a server.</strong> Install it on a Mac or Windows computer and it works offline, or run it with Docker on your own server.</li>
-          <li><strong>Team mode.</strong> Several computers share one business through a Postgres database the business owns (a free Neon project is enough). Each person signs in to the database as themselves, so it allows them only what Orvel does.</li>
-        </ul>
-        <p class="note">{{ lock|safe }}The data stays with the business: on its own computer, or in its own database. Staff private details are encrypted, and only Managers and the person can read them.</p>
-        <p class="built">Built with Python, Django, HTMX, SQLite or PostgreSQL, pywebview and PyInstaller.</p>
-        <div class="actions"><a class="btn" href="https://orvel.ariv24.com">Download from orvel.ariv24.com</a></div>
-      </div>
-      <div class="project-visual still">
-        <div class="panel-bar"><b>The dashboard</b><span>Sample data</span></div>
-        <div class="visual-body"><img class="shot" src="{% static 'img/orvel/dashboard.jpg' %}" width="1400" height="875" loading="lazy" alt="Orvel's dashboard for a sample tea shop: open deals, invoiced this year, money owed, stock, projects, spending, today's appointments and who's off, with a chart of how a sale moves from quote to paid."></div>
-      </div>
-    </article>
-  </section>
-
-  <section class="project-group" id="data-tools" aria-labelledby="data-tools-title">
-    <div class="group-head">
-      <h2 id="data-tools-title">Data tools</h2>
-      <p>For files, data and pipelines.</p>
-    </div>
-
-    <article class="project r-5-7" id="ginkgo" aria-labelledby="ginkgo-title">
-      <div class="project-copy">
-        <div class="app-id">
-          {% include "hub/_ginkgo_icon.html" with size=48 %}
-          <h3 id="ginkgo-title">Ginkgo</h3>
-          <span class="badge live">Live</span>
-        </div>
-        <p class="project-lede">57 everyday tools for files and data that run in your browser: PDF, images, CSV and JSON, SQL, text, design, security and developer tools. Your files are never uploaded, because there is no server to upload them to.</p>
-        <ul class="features">
-          <li><strong>Flows.</strong> Chain tools like Unix pipes, typed in a command bar or built by drag and drop, such as <code>data csv-clean | data csv-json</code>. Drop a folder and the flow runs on every file, then download the results as a zip.</li>
-          <li><strong>SQL without a database.</strong> Format, lint and translate SQL between dialects, diff two schemas, turn a CSV into inserts or a dbt model, or query a CSV with its own SELECT engine.</li>
-          <li><strong>Works offline.</strong> Install it as an app, or save it as a single HTML file. Sessions keep each tool’s options and text, so you pick up where you left off.</li>
-          <li><strong>For AI agents and scripts.</strong> The same tools on the command line as <code>kit</code>, and a local MCP server for agents such as Claude Code, which runs the work on your machine instead of in the agent’s context.</li>
-        </ul>
-        <p class="note">{{ lock|safe }}Every tool runs on your device. No analytics, tracking, cookies or third-party requests, enforced by a strict Content Security Policy.</p>
-        <p class="built">Built with plain JavaScript and no npm dependencies, plus Node.js for the command line and MCP server.</p>
-        <div class="actions"><a class="btn" href="https://ginkgo.ariv24.com/#/">Visit ginkgo.ariv24.com</a></div>
-      </div>
-      <div class="project-visual still" aria-hidden="true">
-        <div class="panel-bar"><b>57 tools in 9 areas</b><span>On your device</span></div>
-        <div class="visual-body">
-          <ul class="areas-grid">
-            <li><i></i><b>PDF</b><em>11</em><code>merge · redact</code></li>
-            <li><i></i><b>Images</b><em>8</em><code>resize · crop</code></li>
-            <li class="brand"><i></i><b>Data</b><em>10</em><code>csv-json · chart</code></li>
-            <li><i></i><b>SQL</b><em>9</em><code>format · lint</code></li>
-            <li><i></i><b>Developer</b><em>4</em><code>jwt · regex</code></li>
-            <li><i></i><b>Text</b><em>4</em><code>diff · markdown</code></li>
-            <li><i></i><b>Design</b><em>4</em><code>contrast · color</code></li>
-            <li><i></i><b>Security</b><em>3</em><code>hash · generate</code></li>
-            <li><i></i><b>Utilities</b><em>4</em><code>qr · invoice</code></li>
-          </ul>
-          <ul class="ways-in">
-            <li><b>Browser</b><span>Web app, works offline</span></li>
-            <li><b><code>kit</code></b><span>Command line</span></li>
-            <li><b>MCP</b><span>For AI agents</span></li>
-          </ul>
-        </div>
-      </div>
-    </article>
-
-    <article class="project r-5-7" id="tetherops" aria-labelledby="tetherops-title">
-      <div class="project-copy">
-        <div class="app-id">
-          {% include "hub/_tetherops_icon.html" with size=48 %}
-          <h3 id="tetherops-title">tetherOps</h3>
-          <span class="badge live">Live, invite only</span>
-        </div>
-        <p class="project-lede">An orchestrator for dbt Cloud jobs: it chains them into multi-stage pipelines, runs them on schedule or when their parents finish, and when a model breaks, re-runs only what failed.</p>
-        <ul class="features">
-          <li><strong>Stages and joins.</strong> Jobs in a stage run in parallel and the next stage starts when they all succeed; pipelines wait for all or any of their parents.</li>
-          <li><strong>Schedules that know what they missed.</strong> Cron with a misfire policy: skip, queue one, or catch up once.</li>
-          <li><strong>Smart Retry.</strong> Re-runs the failed models and their children with <code>dbt build --select</code>, then resumes the pipeline.</li>
-          <li><strong>Ready for live pipelines.</strong> Alerts, SLAs, auto retry, run insights, an opt-in AI failure explainer, YAML pipelines as code, SSO and an audit log.</li>
-        </ul>
-        <p class="note">{{ lock|safe }}Talks only to the dbt Cloud API and stores run metadata, never warehouse data. The API token is never written to disk.</p>
-        <p class="built">Built with Python, FastAPI, SQLModel, SQLite and the dbt Cloud API.</p>
-        <div class="actions"><a class="btn" href="https://tetherops.ariv24.com">Visit tetherops.ariv24.com</a></div>
-      </div>
-      <div class="project-visual">
-        {% include "hub/_tether_replay.html" with bar=True %}
-      </div>
-    </article>
-
-    <article class="project r-6-6 continued" id="hybrid" aria-labelledby="hybrid-title">
-      <div class="project-copy">
-        <div class="app-id">
-          {% include "hub/_tetherops_icon.html" with size=48 hybrid=True %}
-          <h3 id="hybrid-title">tetherOps Hybrid</h3>
-          <span class="part-of">Part of tetherOps</span>
-          <span class="badge build">Beta</span>
-        </div>
-        <p class="project-lede">tetherOps in two parts: an app on your own computer or server runs the pipelines and keeps your dbt Cloud key, and a website where your whole team follows every run.</p>
-        <ul class="features">
-          <li><strong>Only outbound.</strong> The app opens every connection, so you open no ports. Every 30 seconds it sends pipeline names, statuses, timings and error summaries.</li>
-          <li><strong>A dashboard for the team.</strong> What’s running now, failures in the last 24 hours, 7-day success rates and p50/p95 durations per pipeline.</li>
-          <li><strong>Pause and retry from the website.</strong> Operators can pause a schedule or retry a failed run; the app picks it up within seconds.</li>
-          <li><strong>Keeps running on its own.</strong> Schedules never depend on the website. Workspaces, roles and sign-in live there; install is one line per workspace.</li>
-        </ul>
-        <p class="note">{{ lock|safe }}Your dbt Cloud token, logs and warehouse data never leave your machine.</p>
-        <p class="built">Built with Python, FastAPI, SQLModel, PostgreSQL and uv.</p>
-        <div class="actions"><a class="btn" href="https://hybrid.tetherops.ariv24.com">Visit Hybrid</a></div>
-      </div>
-      <div class="project-visual">
-        <div class="panel-bar"><b>How Hybrid syncs</b><span>every 30 s</span></div>
-        <div class="visual-body">{% include "hub/_hybrid_sync.html" with full=True %}</div>
-      </div>
-    </article>
-  </section>
-
-  <section class="project-group" id="fun" aria-labelledby="fun-title">
-    <div class="group-head">
-      <h2 id="fun-title">Fun</h2>
-      <p>Puzzles and experiments.</p>
-    </div>
-
-    <article class="project r-6-6" id="sudoku" aria-labelledby="sudoku-title">
-      <div class="project-copy">
-        <div class="app-id">
-          {% include "hub/_sudoku_icon.html" with size=48 %}
-          <h3 id="sudoku-title">Sudoku Solver</h3>
-          <span class="badge live">Live</span>
-        </div>
-        <p class="project-lede">Solves any sudoku five different ways, from brute force to Donald Knuth’s Dancing Links, and shows how each method works and what it costs.</p>
-        <ul class="features">
-          <li><strong>Five methods, side by side.</strong> Brute force, smart guessing, logic plus guessing, Dancing Links and logic only. Compare all runs every method on the same puzzle.</li>
-          <li><strong>Watch the search.</strong> Each solve replays square by square, with the number of guesses it needed.</li>
-          <li><strong>How each one works.</strong> Plain steps, an everyday analogy and its Big-O, plus averages over 24 test puzzles.</li>
-          <li><strong>Puzzles to try.</strong> Generate a new puzzle at any level, or load famous ones such as Arto Inkala’s “world’s hardest”.</li>
-        </ul>
-        <p class="note">{{ lock|safe }}Runs entirely in your browser. Puzzles are never sent anywhere.</p>
-        <p class="built">Built with plain HTML, CSS and JavaScript in a single page.</p>
-        <div class="actions"><a class="btn" href="https://sudoku.ariv24.com">Visit sudoku.ariv24.com</a></div>
-      </div>
-      <div class="project-visual still" aria-hidden="true">
-        <div class="panel-bar"><b>The five methods</b><span>Worst case</span></div>
-        <div class="visual-body">
-          <ol class="flow">
-            <li><span class="step-dot"></span><div><b>Brute force</b><span><code>O(n · nᵐ)</code></span></div></li>
-            <li><span class="step-dot"></span><div><b>Smart guessing</b><span><code>O(n² · nᵐ)</code></span></div></li>
-            <li><span class="step-dot"></span><div><b>Logic + guessing</b><span><code>O(n⁴ · nᵐ)</code></span></div></li>
-            <li><span class="step-dot"></span><div><b>Dancing Links</b><span><code>O(n³ · nᵐ)</code></span></div></li>
-            <li><span class="step-dot"></span><div><b>Logic only</b><span><code>O(n⁴)</code></span></div></li>
-          </ol>
-        </div>
-      </div>
-    </article>
-  </section>
-</section>
-
-<section class="cta band" aria-labelledby="cta-title">
-  <div>
-    <h2 id="cta-title">Working on something similar?</h2>
-    <p class="lead">I’m happy to talk about healthcare data, warehouse pipelines and internal tools.</p>
   </div>
-  <div class="actions">
-    <a class="btn primary" href="{% url 'hub:about' %}#contact">Get in touch</a>
-    <a class="btn" href="{% url 'hub:about' %}">About me</a>
-  </div>
-</section>
+
+  {% include "hub/_contact_band.html" with text="I’m happy to talk about healthcare data, warehouse pipelines and internal tools." %}
 {% endwith %}
 {% endblock %}
-
-{% block scripts %}<script src="{% static 'js/hub.js' %}" defer></script>{% endblock %}

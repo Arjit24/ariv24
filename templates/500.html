@@ -1,6 +1,6 @@
 {% load static %}<!doctype html>
-{# Django renders this with no request and no context, so it stands alone: no nav, no URL lookups. #}
-<html lang="en">
+{# Django renders this with no request and no context, so it stands alone: no nav links, no URL lookups. #}
+<html lang="en" data-v="a" data-page="lost">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,23 +9,32 @@
   <title>Something went wrong · Ariv24</title>
   <link rel="icon" type="image/svg+xml" href="{% static 'img/favicon.svg' %}">
   <script>
-    try { var t = localStorage.getItem("theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+    (function () {
+      var r = document.documentElement;
+      try {
+        var t = localStorage.getItem("theme"); if (t) r.setAttribute("data-theme", t);
+        var v = localStorage.getItem("layout"); if (v === "a" || v === "b") r.setAttribute("data-v", v);
+      } catch (e) {}
+    })();
   </script>
   <link rel="stylesheet" href="{% static 'css/hub/tokens.css' %}">
-  <link rel="stylesheet" href="{% static 'css/hub/base.css' %}">
+  <link rel="stylesheet" href="{% static 'css/hub/site.css' %}">
 </head>
 <body>
-  <main class="wrap">
-    <section class="page">
-      <header class="page-head">
-        <p class="crumbs">Error 500</p>
-        <h1>Something went wrong</h1>
-        <p class="lead">The server hit an error. The fault is on this side, not yours; please try again in a moment.</p>
-        <div class="actions">
-          <a class="btn primary" href="/">Back to the home page</a>
-        </div>
-      </header>
-    </section>
-  </main>
+<header class="nav">
+  <div class="container nav__in">
+    <a class="brand" href="/" aria-label="Ariv24, home">{% include "_brand_mark.html" %}<span class="brand__word">Ariv24</span></a>
+  </div>
+</header>
+<main id="main">
+  <header class="page-head page-head--lost container">
+    <div class="page-head__intro">
+      <h1>Something went wrong</h1>
+      <p class="lead">The server hit an error. The fault is on this side, not yours; please try again in a moment.</p>
+    </div>
+    <div class="page-head__actions"><a class="btn" href="/">Back to the home page</a></div>
+  </header>
+</main>
+<script src="{% static 'js/brand-mark.js' %}" defer></script>
 </body>
 </html>

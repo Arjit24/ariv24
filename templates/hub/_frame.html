@@ -1,0 +1,2 @@
+{% load static %}{% comment %}An app's whole screen, centred on its own colour. Pass app.{% endcomment %}
+<a class="frame" href="{{ app.href }}" tabindex="-1"><img src="{% static app.shot.src %}" alt="{{ app.shot.alt }}" width="{{ app.shot.width }}" height="{{ app.shot.height }}" loading="lazy"></a>

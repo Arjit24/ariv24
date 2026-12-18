@@ -9,6 +9,7 @@ from django.views.generic import FormView, TemplateView
 
 from apps.notes.models import Note
 
+from . import catalog
 from .forms import ContactForm
 
 logger = logging.getLogger(__name__)
@@ -16,18 +17,32 @@ logger = logging.getLogger(__name__)
 CONTACT_LIMIT = 5  # messages per client IP per hour
 
 
-class HomeView(TemplateView):
+class CatalogMixin:
+    """The apps from apps/hub/catalog.py, for the pages that list them."""
+
+    def get_context_data(self, **kwargs):
+        return super().get_context_data(apps=catalog.APPS, groups=catalog.categories(), **kwargs)
+
+
+class HomeView(CatalogMixin, TemplateView):
     template_name = "hub/home.html"
 
     def get_context_data(self, **kwargs):
-        return super().get_context_data(notes=Note.objects.listed()[:3], **kwargs)
+        return super().get_context_data(
+            notes=Note.objects.listed()[:4],
+            stack=catalog.stack(),
+            shots=[a for a in catalog.APPS if a.caption],
+            xref=catalog.BY_KEY["xrefcodes"],
+            sudoku=catalog.BY_KEY["sudoku"],
+            **kwargs,
+        )
 
 
-class ProjectsView(TemplateView):
+class ProjectsView(CatalogMixin, TemplateView):
     template_name = "hub/projects.html"
 
 
-class ToolsView(TemplateView):
+class ToolsView(CatalogMixin, TemplateView):
     template_name = "hub/tools.html"
 
 
@@ -37,7 +52,7 @@ def client_ip(request):
     return forwarded.split(",")[-1].strip() or request.META.get("REMOTE_ADDR", "")
 
 
-class AboutView(FormView):
+class AboutView(CatalogMixin, FormView):
     """About, with the contact form at #contact (/contact/ redirects there).
 
     Emails each message to CONTACT_TO_EMAIL. Nothing is stored; message text is never logged.
@@ -47,8 +62,20 @@ class AboutView(FormView):
     form_class = ContactForm
 
     def get_context_data(self, **kwargs):
+        work = [
+            {"title": t, "text": d, "apps": [catalog.BY_KEY[k] for k in keys]}
+            for t, d, keys in catalog.ABOUT_WORK
+        ]
+        site_stack = [
+            {"label": label, "techs": [catalog.tech(k) for k in keys], "text": text}
+            for label, keys, text in catalog.SITE_STACK
+        ]
         return super().get_context_data(
-            enabled=settings.CONTACT_FORM_ENABLED, sent="sent" in self.request.GET, **kwargs
+            enabled=settings.CONTACT_FORM_ENABLED,
+            sent="sent" in self.request.GET,
+            work=work,
+            site_stack=site_stack,
+            **kwargs,
         )
 
     def post(self, request, *args, **kwargs):

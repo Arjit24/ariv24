@@ -1,0 +1,5 @@
+{% load static %}{% comment %}Layout A's preview: the whole screen of the app under the pointer, starting with app. Hidden in layout B.{% endcomment %}
+<figure class="viewer{% if not app.shot %} is-empty{% endif %}" style="--h: {{ app.hue }}">
+  <a class="frame viewer__stage" href="{{ app.href }}" tabindex="-1">{% if app.shot %}<img src="{% static app.shot.src %}" alt="{{ app.shot.alt }}" width="{{ app.shot.width }}" height="{{ app.shot.height }}">{% else %}<img src="" alt="" hidden>{% endif %}<span class="viewer__empty">No screenshot yet</span></a>
+  <figcaption class="viewer__foot"><span><b data-view-name>{{ app.name }}</b><span class="viewer__data" data-view-data>{% if rich %}{{ app.privacy }}{% else %}{{ app.data }}{% endif %}</span></span><a data-view-link href="{{ app.href }}">Open {{ app.host }}</a></figcaption>
+</figure>
