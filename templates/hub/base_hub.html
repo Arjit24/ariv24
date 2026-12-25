@@ -44,7 +44,7 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-{% url 'hub:projects' as projects_url %}{% url 'notes:list' as notes_url %}{% url 'hub:about' as about_url %}
+{% url 'hub:projects' as projects_url %}{% url 'notes:list' as notes_url %}{% url 'hub:now' as now_url %}{% url 'hub:about' as about_url %}
 <header class="nav">
   <div class="container nav__in">
     <a class="brand" href="/" aria-label="Ariv24, home">{% include "_brand_mark.html" %}<span class="brand__word">Ariv24</span></a>
@@ -52,6 +52,7 @@
       <ul>
         <li><a href="{{ projects_url }}"{% if request.path == projects_url %} aria-current="page"{% endif %}>Projects</a></li>
         <li><a href="{{ notes_url }}"{% if request.path|slice:":7" == notes_url %} aria-current="{% if request.path == notes_url %}page{% else %}true{% endif %}"{% endif %}>Notes</a></li>
+        <li><a href="{{ now_url }}"{% if request.path == now_url %} aria-current="page"{% endif %}>Now</a></li>
         <li><a href="{{ about_url }}"{% if request.path == about_url %} aria-current="page"{% endif %}>About</a></li>
       </ul>
     </nav>
@@ -78,6 +79,7 @@
     <ul class="foot__links">
       <li><a href="{{ projects_url }}">Projects</a></li>
       <li><a href="{{ notes_url }}">Notes</a></li>
+      <li><a href="{{ now_url }}">Now</a></li>
       <li><a href="{{ about_url }}">About</a></li>
       <li><a href="{% url 'notes:feed' %}">RSS</a></li>
       {% if site_owner.github %}<li><a href="{{ site_owner.github }}" rel="me noopener">GitHub</a></li>{% endif %}

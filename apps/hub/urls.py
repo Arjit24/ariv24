@@ -11,6 +11,7 @@ urlpatterns = [
     # The Apps page was folded into Projects on 2026-12-18
     path("tools/", RedirectView.as_view(pattern_name="hub:projects", permanent=True)),
     path("apps/", RedirectView.as_view(pattern_name="hub:projects", permanent=True)),
+    path("now/", views.NowView.as_view(), name="now"),
     path("about/", views.AboutView.as_view(), name="about"),
     # Contact is now the last section of About
     path("contact/", RedirectView.as_view(url="/about/#contact", permanent=True)),

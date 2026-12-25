@@ -9,6 +9,7 @@ Case studies state real numbers only, taken from the apps, their repos and their
 """
 
 from dataclasses import dataclass
+from datetime import date
 
 
 @dataclass(frozen=True)
@@ -73,6 +74,7 @@ class App:
     decisions: tuple = ()  # each "<b>The decision</b> and why"
     result: tuple = ()  # where it stands, real numbers only
     next: str = ""
+    finished: bool = False  # nothing planned, so it stays off the Now page
 
     @property
     def label(self):
@@ -324,6 +326,7 @@ ALL = [
             "Averages over 24 test puzzles.",
         ),
         next="Nothing planned; it’s finished as a demo.",
+        finished=True,
     ),
 ]
 
@@ -393,6 +396,42 @@ ABOUT_WORK = [
         ["orvel"],
     ),
 ]
+
+
+# The Now page. "Lately" holds only what has shipped, and "Next" comes from each app's own next line,
+# so it always matches Projects. Change NOW_UPDATED whenever the copy here or a next line changes.
+NOW_UPDATED = date(2026, 12, 24)
+NOW_LATELY = [
+    (
+        "Orvel 0.5.0",
+        "Released on 7 December, with a dashboard in sections, a deals funnel, a dark theme and the business’s own logo.",
+    ),
+    (
+        "Ginkgo went live",
+        "In mid-December: 57 tools for files and data that work offline, at ginkgo.ariv24.com.",
+    ),
+    (
+        "This site",
+        "Projects became case studies, and there are new notes on Orvel, Ginkgo, Sudoku Solver and how it’s all hosted.",
+    ),
+]
+NOW_IDEAS = [
+    (
+        "HL7 v2 message viewer",
+        "Reads a message in the browser, so patient data never leaves the device.",
+    ),
+    ("FHIR viewer", "Checks FHIR JSON and shows each resource in a form you can read."),
+    ("NPI lookup", "Finds US healthcare providers in the free public registry."),
+    (
+        "SQL to ER diagram",
+        "Draws the tables and how they join, from the <code>CREATE TABLE</code> statements.",
+    ),
+]
+
+
+def coming_next():
+    """Every app and part with something planned, for the Now page."""
+    return [a for a in ALL if a.next and not a.finished]
 
 
 def app_for_note(note):

@@ -22,7 +22,7 @@ class HubSitemap(Sitemap):
     protocol = "https"
 
     def items(self):
-        return ["hub:home", "hub:projects", "notes:list", "hub:about"]
+        return ["hub:home", "hub:projects", "notes:list", "hub:now", "hub:about"]
 
     def location(self, item):
         return reverse(item)
