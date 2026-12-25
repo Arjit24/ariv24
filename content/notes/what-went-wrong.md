@@ -48,7 +48,7 @@ The numbers settled it. About 5,100 lines of Python, 3,015 of them in one views 
 
 I started a fresh codebase on 22 November 2026 and carried over only the parts that had earned it: the tax engine, stock locations, CSV import, and the desktop launcher and packaging. The new project then went from nothing to 232 commits and 917 test functions in 16 days, with modules that talk through service functions and never import each other's models.
 
-What changed: I count lines and tests before deciding to build on something, and I'm willing to throw away the shell and keep the organs. The schema-per-business idea isn't dead either; a hosted version is where it fits.
+What changed: I count lines and tests before deciding to build on something, and I'm willing to start again and keep only the parts that work. The schema-per-business idea isn't dead either; a hosted version is where it fits.
 
 More in [Inside Orvel](/notes/inside-orvel/).
 
@@ -60,7 +60,7 @@ A second case of the same habit was licensing. My first design had the website i
 
 What changed: I run the real thing end to end as early as I can, and I explain a design out loud before building it. If the explanation needs more than a sentence for the problem, the design is too big.
 
-More in [Splitting tetherOps into cloud and hybrid](/notes/splitting-tetherops-into-cloud-and-hybrid/).
+More in [Splitting tetherOps into Cloud and Hybrid](/notes/splitting-tetherops-into-cloud-and-hybrid/).
 
 ## 6. A backup that looked fine and couldn't be restored (hosting)
 
@@ -74,7 +74,7 @@ More in [One small server, several apps](/notes/hosting-django-on-one-small-serv
 
 ## The pattern
 
-Reading these six together, the mistakes aren't random. Three of them (the cascade delete, the search, the backup) were things that worked on my own convenient test data and failed on real data or in a real recovery. Two (the predecessor, Hybrid) were me carrying on with a plan before checking what I actually had. One (`valueSetVersion`) was believing a name.
+Reading these six together, the mistakes aren't random. Two of them (the search, the backup) looked fine until they met real queries or a real recovery. Two (the predecessor, Hybrid) were me carrying on with a plan before checking what I actually had. One (`valueSetVersion`) was believing a name. And one (the deleted row) was testing something destructive on data I needed.
 
 The rules that came out of them are small and I now apply them from day one: test destructive code on a copy, judge on real queries with real counts, count what exists before building on it, run the whole thing early, and prove the recovery path before relying on it.
 
