@@ -6,13 +6,13 @@
 
 {% block content %}
 {% comment %}Home, in order: the apps (what each does and what happens to your data), the XrefCodes code-list-to-SQL
-   example, real screenshots, the Sudoku guesses chart, the stack, notes, contact. The apps come from apps/hub/catalog.py.{% endcomment %}
+   example, real screenshots, the Sudoku guesses chart, the stack, notes, then on to Projects and Notes. The apps come from apps/hub/catalog.py.{% endcomment %}
   <section class="hero container" id="apps" aria-labelledby="hero-h">
     <div class="hero__intro">
-      <h1 id="hero-h">Data tools and the systems around them.</h1>
+      <h1 id="hero-h">I build data tools end to end, and show how.</h1>
       <div class="hero__side">
-        <p class="hero__lead">Apps you can use today, each built to keep your data where it is.</p>
-        <div class="hero__actions"><a class="btn" href="{% url 'hub:about' %}#contact">Send a message</a><span class="hero__hint">Point at an app to see it</span></div>
+        <p class="hero__lead">Ariv24 is one person’s workshop. Apps you can use today, each built to keep your data where it is.</p>
+        <div class="hero__actions"><a class="btn" href="{% url 'hub:projects' %}">See the projects</a><span class="hero__hint">Point at an app to see it</span></div>
       </div>
     </div>
     <div class="apps">
@@ -93,7 +93,7 @@
 
   <section class="sec container" id="stack" aria-labelledby="stack-h">
     <header class="sec__head sec__head--link">
-      <div><h2 id="stack-h">What they’re built with</h2><p>Mostly Python and Postgres, on one small server.</p></div>
+      <div><h2 id="stack-h">What they’re built with</h2><p>Mostly Python and Postgres.</p></div>
       <a href="{% url 'hub:projects' %}">Each app’s stack</a>
     </header>
     <ul class="stack">
@@ -118,5 +118,9 @@
   </section>
   {% endif %}
 
-  {% include "hub/_contact_band.html" with heading="Need a tool like these?" text="Tell me about the workflow and what slows it down. I build data tools, pipelines and internal apps end to end." %}
+  <section class="sec container contact" id="built" aria-labelledby="built-h">
+    <h2 id="built-h">See how they were built</h2>
+    <p>Each project shows the problem, the decisions that shaped it and where it stands. The notes go deeper.</p>
+    <div class="contact__actions"><a class="btn" href="{% url 'hub:projects' %}">Read the projects</a><a href="{% url 'notes:list' %}">Read the notes</a></div>
+  </section>
 {% endblock %}

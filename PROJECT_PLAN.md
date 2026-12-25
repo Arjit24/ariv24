@@ -81,7 +81,7 @@ Hub tagline ideas: "Data tools, notes and projects." / "Building data tools and 
 - **tetherOps Hybrid** is named in full wherever it shows (no short label).
 - **Sudoku chart:** says why Logic plus guessing and Dancing Links tie at 172 (each counts a guess only at a real branch point).
 - **Home lists published notes only**, with no "Soon" rows; the Notes page still shows upcoming ones.
-- **Audience: teams who need a tool built (consulting).** Home closes with "Need a tool like these?", Projects with "Want something like this for your team?", About's "Get in touch" asks about a workflow that needs a tool; each leads to Send a message. No personal details.
+- **Audience: people hiring first (decided 2026-12-18, replacing the consulting pitch; on the pages 2026-12-24).** Home closes with "See how they were built", Projects with "Want to talk about any of these?", and About has "How I choose what to build". Clients get one line in About's "Get in touch". "How this site runs" moved into the hosting note. No personal details.
 - **Screenshots** are served as `<picture>`: AVIF, then WebP, then JPEG, at 720 px and full width with `srcset`/`sizes`, lazy-loaded, with width and height set; on phones (≤ 600 px) a readable crop of each screen. `scripts/make_shots.py` makes them from the source JPEGs in `static/img/shots/` (run it in a throwaway container; Pillow is not a site dependency). Layout A's preview swaps a plain `<img>`, so it uses the full-width WebP. About 738 KB of JPEG becomes about 146 KB of AVIF on desktop. This relaxes "screenshots are shown whole, never cropped" for phones only.
 
 **Reference prototype:** `design/bento-landing-prototype.html` (single file with light/dark theme, bento grid, all animations above, responsive down to mobile). Split it into `tokens.css`, `hub.css`, `hub.js` and `templates/hub/home.html` in Phase 3, and replace the placeholders (name, links, notes)
@@ -498,7 +498,7 @@ Evals:
 **Phase 9 — Growth / income (optional)**
 - SEO basics per tool (title, description, schema, examples on the page)
 - Buy-me-a-coffee link, contact/consulting CTA, newsletter
-- xrefcodes: saved value sets with accounts, API keys, rate limits, paid tier (Stripe or Lemon Squeezy)
+- xrefcodes: accounts, saved value sets, API keys and rate limits are built (2026-10). It stays invite-only for now (decided 2026-12-24); a paid tier (Stripe or Lemon Squeezy) is on hold
 
 ## 9. Conventions (copy into CLAUDE.md)
 

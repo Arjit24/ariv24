@@ -151,9 +151,10 @@ ALL = [
         result=(
             "One search across ICD-10-CM, ICD-10-PCS, LOINC, HCPCS, NDC, CVX and more.",
             "12,000+ VSAC value sets; SQL in seven dialects or as a dbt project.",
+            "Accounts, saved value sets, and an API with named keys you can revoke.",
             "About 600 automated tests. In private beta.",
         ),
-        next="Saved value sets with accounts and API keys, then a paid tier.",
+        next="Opening it up beyond invited users. It stays invite-only for now.",
     ),
     App(
         key="orvel",
@@ -187,10 +188,11 @@ ALL = [
         ),
         result=(
             "Version 0.5.0 for Mac, Windows and servers.",
-            "Ten modules, from Contacts and CRM to Leave and Reports.",
+            "Free and open source (AGPL-3.0), with the code on request.",
+            "Ten modules, from Contacts and CRM to Leave and Reports, plus an India GST plugin and encrypted cloud backups.",
             "Staff private details encrypted; only Managers and the person can read them.",
         ),
-        next="Plugins (first: CSV export and an India GST pack) and encrypted cloud backups.",
+        next="Code signing, so Mac and Windows stop warning about the app, then team mode on phones.",
     ),
     App(
         key="ginkgo",
@@ -227,7 +229,7 @@ ALL = [
             "57 tools in nine areas: PDF, images, CSV and JSON, SQL, text, design, security and developer tools.",
             "No analytics, tracking, cookies or third-party requests.",
         ),
-        next="WebMCP, so agents in the browser can call the tools, and later OCR and ZIP files.",
+        next="Finding a tool by describing the job in your own words, then OCR, ZIP files and PDF compression.",
     ),
     App(
         key="tetherops",
@@ -372,33 +374,23 @@ STACK_ORDER = [
 ABOUT_WORK = [
     (
         "Healthcare data",
-        "Turning official code sets into value sets, cohorts and the SQL that finds those patients in a warehouse.",
+        "Turning official code sets into value sets and the SQL that finds those patients, in seven SQL dialects or as a dbt project.",
         ["xrefcodes"],
     ),
     (
-        "Data pipelines and files",
-        "Keeping dbt Cloud jobs running in order, and small tools for files and data that never leave your device.",
-        ["tetherops", "ginkgo"],
+        "Data pipelines",
+        "Chaining dbt Cloud jobs so they refresh in order and, when one breaks, re-running only what failed.",
+        ["tetherops"],
     ),
     (
-        "Running a small business",
-        "One app for contacts, invoices, stock, staff and leave, with the records kept by the business.",
+        "Offline file tools",
+        "Tools for files and data that work without a server, with no npm dependencies, so they build to one HTML file.",
+        ["ginkgo"],
+    ),
+    (
+        "Business apps",
+        "One app for contacts, invoices, stock, staff and leave, where each business owns its database.",
         ["orvel"],
-    ),
-]
-# About, "How this site runs": (label, tech keys, text)
-SITE_STACK = [
-    (
-        "Code",
-        ["python", "django", "htmx"],
-        "Python 3.12 and Django 5.2, with HTMX where a page needs it.",
-    ),
-    ("Data", ["postgresql"], "PostgreSQL 16, backed up every night to another place."),
-    ("Serving", ["caddy"], "gunicorn and WhiteNoise, behind Caddy for HTTPS."),
-    (
-        "Hosting",
-        ["docker"],
-        "Docker Compose on one rented server with 4 vCPUs and 8 GB of memory.",
     ),
 ]
 

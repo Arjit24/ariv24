@@ -5,12 +5,12 @@
 
 {% block content %}
 {% comment %}About and contact in one page: what Ariv24 is, what I work on (each area leads to its write-ups), how I work,
-   how this site runs, then the message form at #contact. /contact/ redirects here. The site stays anonymous until
+   how I choose what to build, then the message form at #contact. /contact/ redirects here. The site stays anonymous until
    site_owner.name is set.{% endcomment %}
   <header class="page-head container">
     <div class="page-head__intro">
       <h1>About</h1>
-      <p class="lead">{% if site_owner.name %}I’m {{ site_owner.name }}. {% endif %}Ariv24 is where I build and publish web apps for working with data, from the data model to the server they run on.</p>
+      <p class="lead">{% if site_owner.name %}I’m {{ site_owner.name }}. {% endif %}Ariv24 is one person’s workshop. I build data apps end to end, from the data model to the server, and write down what I decide along the way.</p>
     </div>
   </header>
 
@@ -32,28 +32,24 @@
     <h2 id="how-h">How I work</h2>
     <dl class="hows">
       <div><dt>Your data stays yours</dt><dd>Each app keeps only what it needs to run. Nothing here stores or logs patient data, and there is no analytics that sees what you type.</dd></div>
-      <div><dt>Built end to end</dt><dd>Design, code, hosting and upkeep, by one person. Mostly Python and Django, on one small server of my own.</dd></div>
+      <div><dt>Built end to end</dt><dd>Design, code, hosting and upkeep, by one person. Mostly Python, Django and Postgres. <a href="{% url 'notes:detail' 'hosting-django-on-one-small-server' %}">How it’s hosted</a>.</dd></div>
       <div><dt>Built with AI, checked by me</dt><dd>AI coding assistants write much of the code with me. I decide what gets built, review every change, and run and maintain each app myself.</dd></div>
-      <div><dt>Written down</dt><dd>What I learn along the way goes into <a href="{% url 'notes:list' %}">the notes</a>, and how each app works into <a href="{% url 'hub:projects' %}">the write-ups</a>.</dd></div>
+      <div><dt>Written down</dt><dd>I write down what I decide and why: <a href="{% url 'notes:list' %}">the notes</a> cover how things are built, and <a href="{% url 'hub:projects' %}">the projects</a> what each app does and what’s next.</dd></div>
     </dl>
   </section>
 
-  <section class="split container" id="runs" aria-labelledby="runs-h">
-    <h2 id="runs-h">How this site runs</h2>
-    <dl class="runs">
-      {% for row in site_stack %}
-      <div class="runs__row">
-        <dt>{{ row.label }}</dt>
-        <dd><ul class="techs">{% for t in row.techs %}{% include "hub/_tech.html" %}{% endfor %}</ul><p>{{ row.text }}</p></dd>
-      </div>
-      {% endfor %}
+  <section class="split container" id="choose" aria-labelledby="choose-h">
+    <h2 id="choose-h">How I choose what to build</h2>
+    <dl class="hows">
+      <div><dt>Fewer, deeper tools</dt><dd>I pick problems a chat window can’t settle: ones with rules, state or official data. XrefCodes works from official code sets, tetherOps runs dbt Cloud jobs in the right order, and Orvel keeps a business’s own records.</dd></div>
+      <div><dt>Or private by where they run</dt><dd>Ginkgo’s tools are small, but they work on files that shouldn’t leave your device. That’s reason enough to build them.</dd></div>
     </dl>
   </section>
 
   <section class="split container contact-form" id="contact" aria-labelledby="contact-h">
     <div class="contact-form__intro">
       <h2 id="contact-h">Get in touch</h2>
-      <p>Have a workflow that needs a tool, or a pipeline that keeps breaking? Tell me about it. I read everything.</p>
+      <p>Hiring, or want to talk about something here? Send a message. I read everything. If you need a data tool built, say so too.</p>
       {% if site_owner.email %}<a class="contact__mail" href="mailto:{{ site_owner.email }}">{{ site_owner.email }}</a>{% endif %}
       {% if site_owner.github or site_owner.linkedin %}
       <ul class="contact-ways">

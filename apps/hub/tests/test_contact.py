@@ -90,7 +90,8 @@ def test_contact_page_redirects_to_about(client):
 
 @pytest.mark.django_db
 def test_contact_links_point_to_about(client):
+    projects = client.get("/projects/", HTTP_HOST="localhost").content.decode()
+    assert 'href="/about/#contact"' in projects
     for path in ["/", "/projects/"]:
         content = client.get(path, HTTP_HOST="localhost").content.decode()
-        assert 'href="/about/#contact"' in content
         assert 'href="/contact/"' not in content
