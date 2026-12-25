@@ -364,16 +364,9 @@ html[data-v="b"] .article__foot .nl { grid-template-columns: auto minmax(0, 1fr)
 .work p { margin: var(--sp-1) 0 0; font-size: 16px; color: var(--ink-2); }
 .work__apps { margin-top: var(--sp-2); font-size: 14px; font-weight: 500; color: var(--tint-ink); }
 .hows { display: grid; gap: var(--sp-6); margin: 0; }
-.hows dt, .runs dt { font-weight: 600; }
+.hows dt { font-weight: 600; }
 .hows dd { margin: var(--sp-1) 0 0; font-size: 16px; color: var(--ink-2); max-width: 62ch; }
 .hows a { font-weight: 500; color: var(--ink); }
-.runs { display: grid; margin: 0; }
-.runs__row { display: grid; grid-template-columns: 110px minmax(0, 1fr); column-gap: var(--sp-5); padding-block: var(--sp-4); border-bottom: 1px solid var(--rule); }
-.runs__row:first-child { padding-top: 0; }
-.runs__row:last-child { border-bottom: 0; }
-.runs dt { padding-top: var(--sp-1); }
-.runs dd { margin: 0; }
-.runs dd p { margin: var(--sp-2) 0 0; font-size: 16px; color: var(--ink-2); }
 .contact-form__intro p { margin: var(--sp-3) 0 var(--sp-6); font-size: 17px; color: var(--ink-2); max-width: 45ch; }
 .contact-form .contact__mail { font-size: 20px; }
 .form { display: grid; gap: var(--sp-4); }
@@ -398,10 +391,6 @@ html[data-v="b"] .work__icons > svg, html[data-v="b"] .work__icons > img { width
 html[data-v="b"] .work h3 { font-size: 22px; font-weight: 600; }
 html[data-v="b"] .work__apps { margin-top: auto; padding-top: var(--sp-3); }
 html[data-v="b"] .hows { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-8) var(--sp-14); }
-html[data-v="b"] .runs { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: var(--sp-4); }
-html[data-v="b"] .runs__row { display: flex; flex-direction: column; gap: var(--sp-3); padding: var(--sp-5); border: 0; border-radius: var(--radius-l); background: var(--paper-3); }
-html[data-v="b"] .runs dt { padding-top: 0; font-size: 19px; }
-html[data-v="b"] .runs .tech { background: var(--paper-2); }
 html[data-v="b"] .contact-form { isolation: isolate; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--sp-14); margin-block: var(--sp-6) var(--sp-24); padding: var(--sp-12) calc(var(--gutter) + var(--sp-12)); }
 html[data-v="b"] .contact-form::before { display: block; inset: 0 var(--gutter); z-index: -1; border: 0; border-radius: var(--radius-l); background: var(--paper-3); }
 .contact-form { margin-bottom: var(--sp-16); }
@@ -538,7 +527,6 @@ html[data-v="b"] .mini a:hover { transform: translateY(-4px); }
   .cs--3, .facts--3 { grid-template-columns: minmax(0, 1fr); }
   .proj__head h3 { font-size: 28px; }
   .proj__lede { font-size: 17px; }
-  .runs__row { grid-template-columns: minmax(0, 1fr); row-gap: var(--sp-2); }
   .contact h2 { font-size: 32px; }
   .contact__mail { font-size: 22px; }
   .foot__note { margin-left: 0; }

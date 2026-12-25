@@ -270,6 +270,17 @@ Setting the backups up properly turned up three problems that are easy to miss:
 - **Packaged tools can be too old, too.** The copying tool from the operating system's packages was old enough that the storage service refused every upload. A current release from the tool's own site fixed it.
 - **Storage settings can quietly break a backup.** Some object storage offers rules that automatically delete or archive old files. Backup tools that manage their own history need to read and rewrite those files, so such rules would corrupt the backup over time. The bucket keeps only a rule that cleans up abandoned uploads.
 
+## What this site itself runs on
+
+This site is the simplest app on the server, and a fair picture of the rest:
+
+| Part | What it uses |
+| --- | --- |
+| Code | Python 3.12 and Django 5.2, with pages built on the server |
+| Data | PostgreSQL 16, in its own container |
+| Serving | gunicorn for pages and WhiteNoise for static files, behind Caddy |
+| Hosting | Docker Compose, one project per app |
+
 ## The small things, and the limits
 
 ### Small things that add up

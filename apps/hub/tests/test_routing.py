@@ -80,7 +80,7 @@ def test_home_links_to_projects_page(client):
 
 def test_home_sections_in_order(client):
     content = client.get("/", HTTP_HOST="localhost").content.decode()
-    ids = ["apps", "sql", "look", "puzzle", "stack", "contact"]
+    ids = ["apps", "sql", "look", "puzzle", "stack", "built"]
     positions = [content.index(f'id="{i}"') for i in ids]
     assert positions == sorted(positions)
     # Real screenshots as <picture>: AVIF, WebP, JPEG, and a readable crop on phones
@@ -246,14 +246,14 @@ def test_sudoku_chart_explains_the_tie(client):
     assert "tie at 172 because each counts a guess only at a real branch point" in content
 
 
-@pytest.mark.parametrize(
-    "path, heading",
-    [("/", "Need a tool like these?"), ("/projects/", "Want something like this for your team?")],
-)
-def test_closing_bands_speak_to_teams(client, path, heading):
-    content = client.get(path, HTTP_HOST="localhost").content.decode()
-    assert f'<h2 id="contact-h">{heading}</h2>' in content
-    assert "Working on something similar?" not in content
+def test_closing_bands_speak_to_people_hiring(client):
+    home = client.get("/", HTTP_HOST="localhost").content.decode()
+    assert '<h2 id="built-h">See how they were built</h2>' in home
+    projects = client.get("/projects/", HTTP_HOST="localhost").content.decode()
+    assert '<h2 id="contact-h">Want to talk about any of these?</h2>' in projects
+    for content in [home, projects]:
+        assert "Need a tool like these?" not in content
+        assert "for your team?" not in content
 
 
 def test_projects_link_published_notes_by_site(client):

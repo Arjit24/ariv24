@@ -84,15 +84,10 @@ class AboutView(CatalogMixin, FormView):
             {"title": t, "text": d, "apps": [catalog.BY_KEY[k] for k in keys]}
             for t, d, keys in catalog.ABOUT_WORK
         ]
-        site_stack = [
-            {"label": label, "techs": [catalog.tech(k) for k in keys], "text": text}
-            for label, keys, text in catalog.SITE_STACK
-        ]
         return super().get_context_data(
             enabled=settings.CONTACT_FORM_ENABLED,
             sent="sent" in self.request.GET,
             work=work,
-            site_stack=site_stack,
             **kwargs,
         )
 
