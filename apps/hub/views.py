@@ -64,6 +64,23 @@ class ProjectsView(CatalogMixin, TemplateView):
         return super().get_context_data(cases=cases, **kwargs)
 
 
+class NowView(TemplateView):
+    """What shipped lately, what's next for each app, and ideas not started. Copy in catalog.py."""
+
+    template_name = "hub/now.html"
+
+    def get_context_data(self, **kwargs):
+        return super().get_context_data(
+            updated=catalog.NOW_UPDATED,
+            lately=catalog.NOW_LATELY,
+            coming=catalog.coming_next(),
+            ideas=catalog.NOW_IDEAS,
+            # Linked once it's published
+            not_built=Note.objects.published().filter(slug="apps-i-chose-not-to-build").first(),
+            **kwargs,
+        )
+
+
 def client_ip(request):
     # Caddy sets X-Forwarded-For to the address it saw, so the last entry is the one to trust.
     forwarded = request.META.get("HTTP_X_FORWARDED_FOR", "")

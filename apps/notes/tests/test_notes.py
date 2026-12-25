@@ -212,6 +212,7 @@ def test_sitemap_lists_pages_and_published_notes(client):
     assert "/notes/mapped/" in content
     assert "/notes/unmapped/" not in content
     assert "/projects/" in content
+    assert "/now/" in content
 
 
 def test_home_tile_shows_notes(client):
