@@ -81,8 +81,8 @@ Hub tagline ideas: "Data tools, notes and projects." / "Building data tools and 
 - **tetherOps Hybrid** is named in full wherever it shows (no short label).
 - **Sudoku chart:** says why Logic plus guessing and Dancing Links tie at 172 (each counts a guess only at a real branch point).
 - **Home lists published notes only**, with no "Soon" rows; the Notes page still shows upcoming ones.
-- **Audience: people hiring first (decided 2026-12-18, replacing the consulting pitch; on the pages 2026-12-24).** Home closes with "See how they were built", Projects with "Want to talk about any of these?", and About has "How I choose what to build". Clients get one line in About's "Get in touch". "How this site runs" moved into the hosting note. No personal details.
-- **Now page** (built 2026-12-24) at `/now/`, between Notes and About in the nav: what shipped lately, what's next for each app, and ideas not started. "Next" is each app's `next` line from `apps/hub/catalog.py`, so it can't disagree with Projects; the rest is `NOW_LATELY` and `NOW_IDEAS` there, with `NOW_UPDATED` as the date shown. No promised dates, and unlaunched apps aren't named.
+- **Audience: people hiring first (decided 2026-12-18, replacing the consulting pitch; on the pages 2026-12-24).** Home closes with "See how they were built", Projects with "Want to talk about any of these?", and About has "How ideas get chosen". Clients get one line in About's "Get in touch". "How this site runs" moved into the hosting note. No personal details.
+- **Voice (decided 2026-12-31):** headings and lead lines speak about the apps, not "I" or "one person". The home headline is "Data tools and the systems around them." again, matching the page title and share image. The Now page (built 2026-12-24, live from 2026-12-31) was removed.
 - **Screenshots** are served as `<picture>`: AVIF, then WebP, then JPEG, at 720 px and full width with `srcset`/`sizes`, lazy-loaded, with width and height set; on phones (≤ 600 px) a readable crop of each screen. `scripts/make_shots.py` makes them from the source JPEGs in `static/img/shots/` (run it in a throwaway container; Pillow is not a site dependency). Layout A's preview swaps a plain `<img>`, so it uses the full-width WebP. About 738 KB of JPEG becomes about 146 KB of AVIF on desktop. This relaxes "screenshots are shown whole, never cropped" for phones only.
 
 **Reference prototype:** `design/bento-landing-prototype.html` (single file with light/dark theme, bento grid, all animations above, responsive down to mobile). Split it into `tokens.css`, `hub.css`, `hub.js` and `templates/hub/home.html` in Phase 3, and replace the placeholders (name, links, notes)
@@ -206,7 +206,6 @@ All secrets and DB credentials come from environment variables. Never commit `.e
 /                       home / portfolio
 /apps/                  launch-board list of apps; the header's "Apps" link (decided 2026-10-22)
 /about/
-/now/
 /projects/              case studies
 /notes/                 posts
 /notes/<slug>/

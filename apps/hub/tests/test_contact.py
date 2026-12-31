@@ -2,6 +2,9 @@ import pytest
 from django.core import mail
 from django.core.cache import cache
 
+# About looks up the note it links to
+pytestmark = pytest.mark.django_db
+
 VALID = {
     "name": "Ada Lovelace",
     "email": "ada@example.com",

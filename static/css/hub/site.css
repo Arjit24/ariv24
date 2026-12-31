@@ -217,7 +217,7 @@ a.nl__t:hover { text-decoration: underline; }
 .notelist--home .nl__t { font-size: 18px; }
 .notelist--home .nl__m { display: none; }
 html[data-v="b"] .notelist { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: var(--sp-4); }
-html[data-v="b"] .notelist--home { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+html[data-v="b"] .notelist--home { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
 html[data-v="b"] .nl, html[data-v="b"] .notelist--home .nl { grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto 1fr auto; grid-template-areas: "app app" "body body" "w m"; gap: var(--sp-4) var(--sp-4); align-items: start; padding: var(--sp-6); border: 0; border-radius: var(--radius-l); background: var(--tint); }
 html[data-v="b"] .nl__app { grid-area: app; }
 html[data-v="b"] .nl__body { grid-area: body; }
@@ -227,6 +227,7 @@ html[data-v="b"] .nl__t { font-size: 21px; font-weight: 600; letter-spacing: -0.
 html[data-v="b"] .nl.is-soon { background: none; box-shadow: inset 0 0 0 1.5px var(--rule-2); }
 
 .notes-sec { padding-bottom: var(--sp-24); }
+.notes-sec:has(+ .notes-sec) { padding-bottom: var(--sp-16); }
 
 /* Contact band */
 .contact { padding-bottom: var(--sp-24); }

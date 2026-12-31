@@ -5,7 +5,7 @@
 {% block head %}<link rel="alternate" type="application/rss+xml" title="Ariv24 notes" href="{% url 'notes:feed' %}">{% endblock %}
 
 {% block content %}
-{% comment %}All notes, or one tag's. Each note takes its app's icon and colour (apps/hub/catalog.py NOTE_SITES).{% endcomment %}
+{% comment %}All notes in two groups (apps/hub/catalog.py START_HERE, then one per app), or one tag's in one list. Each note takes its app's icon and colour (apps/hub/catalog.py NOTE_SITES).{% endcomment %}
   <header class="page-head container">
     <div class="page-head__intro">
       {% if tag %}
@@ -16,16 +16,33 @@
       <p class="lead">Notes tagged {{ tag.name }}.</p>
       {% else %}
       <h1>Notes</h1>
-      <p class="lead">Write-ups on how these apps are built and run: the problem each one solves, the decisions behind it, and what it took to get working.</p>
+      <p class="lead">{% if start %}Start with the first few. The rest go deep on one app each.{% else %}Write-ups on how these apps are built and run.{% endif %}</p>
       {% endif %}
     </div>
     <p class="page-head__aside"><a href="{% url 'notes:feed' %}">Follow by RSS</a></p>
   </header>
 
+  {% if start %}
+  <section class="container notes-sec" aria-labelledby="start-h">
+    <header class="sec__head"><h2 id="start-h">Start here</h2></header>
+    <ul class="notelist">
+      {% for note in start %}{% include "hub/_note_row.html" %}{% endfor %}
+    </ul>
+  </section>
+  {% if rest %}
+  <section class="container notes-sec" aria-labelledby="apps-h">
+    <header class="sec__head"><h2 id="apps-h">How each app works</h2></header>
+    <ul class="notelist">
+      {% for note in rest %}{% include "hub/_note_row.html" %}{% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+  {% else %}
   <section class="container notes-sec" aria-label="{% if tag %}Notes tagged {{ tag.name }}{% else %}All notes{% endif %}">
     <ul class="notelist">
       {% for note in notes %}{% include "hub/_note_row.html" %}
       {% empty %}<li class="nl nl--empty">No notes yet.</li>{% endfor %}
     </ul>
   </section>
+  {% endif %}
 {% endblock %}
