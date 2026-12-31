@@ -328,6 +328,42 @@ ALL = [
         next="Nothing planned; it’s finished as a demo.",
         finished=True,
     ),
+    App(
+        key="chess",
+        name="Smart Move Chess",
+        category="fun",
+        href="https://chess.ariv24.com",
+        host="chess.ariv24.com",
+        hue=215,
+        status="Live",
+        icon="hub/_chess_icon.html",
+        shot=Shot(
+            "img/shots/chess.jpg",
+            1440,
+            900,
+            "Smart Move Chess showing the best move, a knight sacrifice on f7, and why it works",
+            phone=(644, 386),
+        ),
+        line="Finds the best chess move and explains why",
+        data="Games stay in your browser",
+        desc="Find the best move and learn why it works. With endless puzzles, chess notation lessons and memory drills, 32 opening and tactics lessons, and game review.",
+        note="Runs entirely in your browser. Games, positions and pictures are never sent anywhere.",
+        built=("HTML", "CSS", "javascript", "Stockfish"),
+        cta="Visit chess.ariv24.com",
+        problem="A chess engine answers with a score and a line of notation. That tells you what to play, but not why it works, so there’s little to learn from it.",
+        decisions=(
+            "<b>Reasons checked on the board,</b> not guessed: a fork, a piece left undefended, a passed pawn.",
+            "<b>The engine runs on your device:</b> Stockfish works in the browser, so there’s no server to send a game to.",
+            "<b>Puzzles that don’t run out:</b> Stockfish plays itself on your device, and a position is kept only when one answer is clearly best.",
+        ),
+        result=(
+            "Best move, puzzles, lessons, game review, and a board scan that reads a screenshot.",
+            "32 opening and tactics lessons, an eight-step notation course and five drills.",
+            "Works offline after the first visit.",
+        ),
+        next="Nothing planned for now.",
+        finished=True,
+    ),
 ]
 
 BY_KEY = {a.key: a for a in ALL}
@@ -354,6 +390,7 @@ NOTE_SITES = {
     "tetherops": BY_KEY["tetherops"],
     "tetherops hybrid": BY_KEY["hybrid"],
     "sudoku solver": BY_KEY["sudoku"],
+    "smart move chess": BY_KEY["chess"],
     "ariv24.com": SITE,
     "ariv24": SITE,
 }

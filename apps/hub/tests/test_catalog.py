@@ -39,7 +39,14 @@ def test_each_app_is_complete(app):
 
 def test_keys_are_unique_and_parts_show_inside_their_app():
     assert len(catalog.BY_KEY) == len(catalog.ALL)
-    assert [a.key for a in catalog.APPS] == ["xrefcodes", "orvel", "ginkgo", "tetherops", "sudoku"]
+    assert [a.key for a in catalog.APPS] == [
+        "xrefcodes",
+        "orvel",
+        "ginkgo",
+        "tetherops",
+        "sudoku",
+        "chess",
+    ]
     assert [a.key for a in catalog.BY_KEY["tetherops"].parts] == ["hybrid"]
 
 
@@ -48,7 +55,7 @@ def test_stack_table_lists_who_uses_what():
     assert list(rows) == catalog.STACK_ORDER
     assert rows["django"] == ["xrefcodes", "orvel"]
     assert rows["fastapi"] == ["tetherops", "hybrid"]
-    assert rows["javascript"] == ["ginkgo", "sudoku"]
+    assert rows["javascript"] == ["ginkgo", "sudoku", "chess"]
 
 
 class FakeNote:
@@ -62,6 +69,7 @@ class FakeNote:
         ("XrefCodes", "xrefcodes"),
         ("tetherOps", "tetherops"),
         ("tetherOps Hybrid", "hybrid"),
+        ("Smart Move Chess", "chess"),
         ("ariv24.com", "site"),
         ("Retail Manager", None),
         ("", None),

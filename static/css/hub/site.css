@@ -100,7 +100,7 @@ html[data-v="b"] .hero__hint { display: none; }
 .app__data { display: block; margin-top: 2px; font-size: 14px; font-weight: 500; color: var(--tint-ink); }
 .app__pic { display: none; }
 
-html[data-v="b"] .apps__list { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--sp-4); margin-top: var(--sp-5); }
+html[data-v="b"] .apps__list { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: var(--sp-4); margin-top: var(--sp-5); }
 html[data-v="b"] .app__link, html[data-v="b"] .app.is-current .app__link { display: flex; flex-direction: column; align-items: flex-start; padding: var(--sp-5); border: 0; border-radius: var(--radius-l); background: var(--tint); box-shadow: none; }
 html[data-v="b"] .app__link:hover { transform: translateY(-4px); }
 html[data-v="b"] .app__text { margin: var(--sp-4) 0 var(--sp-5); }
