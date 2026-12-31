@@ -5,6 +5,7 @@ import pytest
 from django.core.management import CommandError, call_command
 from django.utils import timezone
 
+from apps.hub import catalog
 from apps.notes.models import Note, Tag
 
 pytestmark = pytest.mark.django_db
@@ -212,7 +213,6 @@ def test_sitemap_lists_pages_and_published_notes(client):
     assert "/notes/mapped/" in content
     assert "/notes/unmapped/" not in content
     assert "/projects/" in content
-    assert "/now/" in content
 
 
 def test_home_tile_shows_notes(client):
@@ -260,3 +260,61 @@ def test_short_notes_have_no_contents(client):
     content = client.get("/notes/short-note/").content.decode()
     assert "has-toc" not in content
     assert "In this article" not in content
+
+
+def start_here_notes():
+    """Three notes to start with (oldest first in START_HERE's order) and two app notes."""
+    now = timezone.now()
+    for i, slug in enumerate(catalog.START_HERE):
+        Note.objects.create(
+            title=f"Start {i}",
+            slug=slug,
+            summary="s",
+            status=Note.Status.PUBLISHED,
+            published_at=now - timedelta(days=9 - i),
+        )
+    make("Ops note", site="tetherOps", published_at=now)
+    make("Xref note", site="XrefCodes", published_at=now - timedelta(days=1))
+
+
+def test_list_page_groups_notes(client):
+    start_here_notes()
+    make("Coming note", status=Note.Status.UPCOMING)
+    response = client.get("/notes/")
+    assert [n.title for n in response.context["start"]] == ["Start 0", "Start 1", "Start 2"]
+    # In the order the apps are listed, not by date
+    assert [n.title for n in response.context["rest"]] == ["Xref note", "Ops note", "Coming note"]
+    content = response.content.decode()
+    assert content.index("Start here") < content.index("How each app works")
+    assert content.count('<li class="nl') == 6
+
+
+def test_unpublished_notes_stay_out_of_start_here(client):
+    start_here_notes()
+    Note.objects.filter(title="Start 0").update(status=Note.Status.DRAFT)
+    response = client.get("/notes/")
+    assert [n.title for n in response.context["start"]] == ["Start 1", "Start 2"]
+    assert "Start 0" not in response.content.decode()
+
+
+def test_tag_page_is_one_list(client):
+    start_here_notes()
+    tag = Tag.objects.create(name="AI", slug="ai")
+    Note.objects.get(title="Start 0").tags.add(tag)
+    content = client.get("/notes/tags/ai/").content.decode()
+    assert "Start 0" in content
+    assert "Start here" not in content
+
+
+def test_home_shows_the_notes_to_start_with(client):
+    start_here_notes()
+    content = client.get("/").content.decode()
+    assert content.index("Start 0") < content.index("Start 1") < content.index("Start 2")
+    assert "Ops note" not in content
+
+
+def test_about_links_the_ai_note_once_published(client):
+    url = 'href="/notes/from-ai-written-to-running/"'
+    assert url not in client.get("/about/").content.decode()
+    start_here_notes()
+    assert url in client.get("/about/").content.decode()

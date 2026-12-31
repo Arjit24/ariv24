@@ -1,15 +1,15 @@
 import html
+import re
 from io import StringIO
 
 import pytest
 from django.core.management import call_command
 
-from apps.hub import catalog
 from apps.notes.models import Note
 
 pytestmark = pytest.mark.django_db
 
-HUB_PAGES = ["/", "/projects/", "/notes/", "/now/", "/about/"]
+HUB_PAGES = ["/", "/projects/", "/notes/", "/about/"]
 # The apps after XrefCodes, in the order every hub page lists them. tetherOps Hybrid is part of
 # tetherOps, not an app of its own: no home panel, only a case study inside tetherOps' one.
 TOOL_HOSTS = [
@@ -155,12 +155,12 @@ def test_projects_page_has_a_section_per_app(client):
         assert name not in content
 
 
-def test_header_has_projects_notes_now_about(client):
+def test_header_has_projects_notes_about(client):
     content = client.get("/", HTTP_HOST="localhost").content.decode()
     nav = content[content.index('<nav class="nav__links"') : content.index("</nav>")]
     # Apps was folded into Projects on 2026-12-18
-    names = [a for a in ["Apps", "Projects", "Notes", "Now", "About"] if f">{a}</a>" in nav]
-    assert names == ["Projects", "Notes", "Now", "About"]
+    names = [a for a in ["Apps", "Projects", "Notes", "About"] if f">{a}</a>" in nav]
+    assert names == ["Projects", "Notes", "About"]
     assert "/tools/" not in content
     assert "Contact" not in nav
 
@@ -225,10 +225,13 @@ def test_orvel_is_on_home_and_projects(client):
     assert "img/shots/orvel-720.webp 720w" in projects
 
 
-def test_ginkgo_shows_as_a_suite(client):
-    projects = client.get("/projects/", HTTP_HOST="localhost").content.decode()
-    assert "A suite of 57 small tools" in projects
-    assert "57 tools in nine areas" in projects
+def test_ginkgo_shows_without_a_tool_count(client):
+    # The count changes with every release, so no page states it
+    call_command("import_notes", stdout=StringIO())
+    for path in ["/", "/projects/", "/notes/", "/notes/inside-ginkgo/"]:
+        content = client.get(path, HTTP_HOST="localhost").content.decode()
+        assert "Ginkgo" in content
+        assert not re.search(r"\b(57|60) (\w+ )?tools", content)
     # The icon's dot that moves through the areas (hub/site.css), wherever Ginkgo shows
     for path in ["/", "/projects/"]:
         content = client.get(path, HTTP_HOST="localhost").content.decode()
@@ -268,32 +271,3 @@ def test_projects_link_published_notes_by_site(client):
     content = client.get("/projects/", HTTP_HOST="localhost").content.decode()
     xref = content[content.index('id="xrefcodes"') : content.index('id="orvel"')]
     assert 'href="/notes/inside-xrefcodes/"' in xref
-
-
-def test_now_shows_the_same_next_as_projects(client):
-    now = client.get("/now/", HTTP_HOST="localhost").content.decode()
-    projects = client.get("/projects/", HTTP_HOST="localhost").content.decode()
-    coming = catalog.coming_next()
-    assert [a.key for a in coming] == ["xrefcodes", "orvel", "ginkgo", "tetherops", "hybrid"]
-    for app in coming:
-        assert f'<a href="/projects/#{app.key}">{app.name}</a>' in now
-        assert f"<p>{app.next}</p>" in now
-        assert f"<p>{app.next}</p>" in projects
-    # Nothing planned, so it isn't listed
-    assert "/projects/#sudoku" not in now
-    assert "/projects/#chess" not in now
-    assert f'<time datetime="{catalog.NOW_UPDATED:%Y-%m-%d}">' in now
-
-
-def test_now_links_the_not_built_note_once_published(client):
-    note = Note.objects.create(
-        title="Apps I chose not to build",
-        slug="apps-i-chose-not-to-build",
-        body="Text.",
-        status=Note.Status.DRAFT,
-    )
-    url = "/notes/apps-i-chose-not-to-build/"
-    assert url not in client.get("/now/", HTTP_HOST="localhost").content.decode()
-    note.status = Note.Status.PUBLISHED
-    note.save()
-    assert url in client.get("/now/", HTTP_HOST="localhost").content.decode()

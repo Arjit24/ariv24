@@ -2,6 +2,8 @@ from django.http import Http404
 from django.shortcuts import get_object_or_404
 from django.views.generic import DetailView, ListView
 
+from apps.hub import catalog
+
 from .models import Note, Tag
 
 
@@ -11,6 +13,16 @@ class NoteListView(ListView):
 
     def get_queryset(self):
         return Note.objects.listed().prefetch_related("tags")
+
+    def get_context_data(self, **kwargs):
+        """Two groups: the notes to start with, then one per app. A tag's page stays one list."""
+        context = super().get_context_data(**kwargs)
+        if "tag" not in context:
+            live = [n for n in context["notes"] if n.is_live]
+            start = catalog.start_here(live)
+            context["start"] = start
+            context["rest"] = catalog.by_app(n for n in context["notes"] if n not in start)
+        return context
 
 
 class TagView(NoteListView):

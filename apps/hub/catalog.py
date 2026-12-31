@@ -9,7 +9,6 @@ Case studies state real numbers only, taken from the apps, their repos and their
 """
 
 from dataclasses import dataclass
-from datetime import date
 
 
 @dataclass(frozen=True)
@@ -74,7 +73,6 @@ class App:
     decisions: tuple = ()  # each "<b>The decision</b> and why"
     result: tuple = ()  # where it stands, real numbers only
     next: str = ""
-    finished: bool = False  # nothing planned, so it stays off the Now page
 
     @property
     def label(self):
@@ -211,16 +209,16 @@ ALL = [
             "img/shots/ginkgo.jpg",
             2240,
             1282,
-            "Ginkgo home: nine areas of tools that run on your device",
+            "Ginkgo home: private file flows for you and your AI",
             phone=(1100, 760),
         ),
-        line="Everyday file and data tools that work offline and with AI agents",
+        line="Private file flows for you and your AI",
         data="Files are never uploaded",
-        desc="A suite of 57 small tools for files and data that run in your browser and chain into flows. Also on the command line, and as an MCP server for AI agents.",
+        desc="Small tools for PDFs, images, spreadsheets, SQL and text that run in your browser. Put them in a row to make a flow, then run it on one file or a whole folder. Also on the command line, and as an MCP server for AI agents.",
         note="Every tool runs on your device. No analytics, tracking, cookies or third-party requests, enforced by a strict Content Security Policy.",
         built=("javascript", "nodedotjs", "No npm dependencies"),
         cta="Visit ginkgo.ariv24.com",
-        caption="<b>Ginkgo</b> keeps 57 tools in nine areas, all on your device.",
+        caption="<b>Ginkgo</b> cleans, converts and combines files, all on your device.",
         problem="Merging a PDF or cleaning a spreadsheet usually means uploading it to someone else’s server, and AI agents burn their context doing the same work in text.",
         decisions=(
             "<b>No server to upload to:</b> every tool runs on the device, behind a strict Content Security Policy.",
@@ -228,10 +226,11 @@ ALL = [
             "<b>Tools chain like Unix pipes,</b> and the same tools run as the <code>kit</code> CLI and a local MCP server.",
         ),
         result=(
-            "57 tools in nine areas: PDF, images, CSV and JSON, SQL, text, design, security and developer tools.",
+            "Works with PDFs, images, Excel, CSV and JSON, SQL, text and more.",
+            "Flows are built in plain words, checked on one file, then run on all of them.",
             "No analytics, tracking, cookies or third-party requests.",
         ),
-        next="Finding a tool by describing the job in your own words, then OCR, ZIP files and PDF compression.",
+        next="Reading text in scans (OCR), then ZIP files and grabbing frames from video.",
     ),
     App(
         key="tetherops",
@@ -326,7 +325,6 @@ ALL = [
             "Averages over 24 test puzzles.",
         ),
         next="Nothing planned; it’s finished as a demo.",
-        finished=True,
     ),
     App(
         key="chess",
@@ -362,7 +360,6 @@ ALL = [
             "Works offline after the first visit.",
         ),
         next="Nothing planned for now.",
-        finished=True,
     ),
 ]
 
@@ -395,6 +392,13 @@ NOTE_SITES = {
     "ariv24": SITE,
 }
 
+# The notes to read first, in this order: "Start here" on the Notes page, and the notes on the home page.
+START_HERE = [
+    "from-ai-written-to-running",
+    "solving-sudoku-five-ways",
+    "hosting-django-on-one-small-server",
+]
+
 # The order of the home page's "What they're built with" table.
 STACK_ORDER = [
     "python",
@@ -410,7 +414,7 @@ STACK_ORDER = [
 ]
 
 
-# About, "What I work on": (title, text, app keys); each leads to the first app's write-up.
+# About, "The work": (title, text, app keys); each leads to the first app's write-up.
 ABOUT_WORK = [
     (
         "Healthcare data",
@@ -435,44 +439,20 @@ ABOUT_WORK = [
 ]
 
 
-# The Now page. "Lately" holds only what has shipped, and "Next" comes from each app's own next line,
-# so it always matches Projects. Change NOW_UPDATED whenever the copy here or a next line changes.
-NOW_UPDATED = date(2026, 12, 24)
-NOW_LATELY = [
-    (
-        "Orvel 0.5.0",
-        "Released on 7 December, with a dashboard in sections, a deals funnel, a dark theme and the business’s own logo.",
-    ),
-    (
-        "Ginkgo went live",
-        "In mid-December: 57 tools for files and data that work offline, at ginkgo.ariv24.com.",
-    ),
-    (
-        "This site",
-        "Projects became case studies, and there are new notes on Orvel, Ginkgo, Sudoku Solver and how it’s all hosted.",
-    ),
-]
-NOW_IDEAS = [
-    (
-        "HL7 v2 message viewer",
-        "Reads a message in the browser, so patient data never leaves the device.",
-    ),
-    ("FHIR viewer", "Checks FHIR JSON and shows each resource in a form you can read."),
-    ("NPI lookup", "Finds US healthcare providers in the free public registry."),
-    (
-        "SQL to ER diagram",
-        "Draws the tables and how they join, from the <code>CREATE TABLE</code> statements.",
-    ),
-]
-
-
-def coming_next():
-    """Every app and part with something planned, for the Now page."""
-    return [a for a in ALL if a.next and not a.finished]
-
-
 def app_for_note(note):
     return NOTE_SITES.get(note.site.strip().lower()) if note.site else None
+
+
+def start_here(notes):
+    """The START_HERE notes found in these notes, in that order."""
+    by_slug = {n.slug: n for n in notes}
+    return [by_slug[slug] for slug in START_HERE if slug in by_slug]
+
+
+def by_app(notes):
+    """These notes in the order their apps are listed; the site's own and others come last."""
+    order = {a.key: i for i, a in enumerate(ALL)}
+    return sorted(notes, key=lambda n: order.get(getattr(app_for_note(n), "key", ""), len(order)))
 
 
 def categories():
