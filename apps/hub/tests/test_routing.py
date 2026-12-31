@@ -1,4 +1,5 @@
 import html
+import re
 from io import StringIO
 
 import pytest
@@ -225,10 +226,13 @@ def test_orvel_is_on_home_and_projects(client):
     assert "img/shots/orvel-720.webp 720w" in projects
 
 
-def test_ginkgo_shows_as_a_suite(client):
-    projects = client.get("/projects/", HTTP_HOST="localhost").content.decode()
-    assert "A suite of 57 small tools" in projects
-    assert "57 tools in nine areas" in projects
+def test_ginkgo_shows_without_a_tool_count(client):
+    # The count changes with every release, so no page states it
+    call_command("import_notes", stdout=StringIO())
+    for path in ["/", "/projects/", "/notes/", "/notes/inside-ginkgo/"]:
+        content = client.get(path, HTTP_HOST="localhost").content.decode()
+        assert "Ginkgo" in content
+        assert not re.search(r"\b(57|60) (\w+ )?tools", content)
     # The icon's dot that moves through the areas (hub/site.css), wherever Ginkgo shows
     for path in ["/", "/projects/"]:
         content = client.get(path, HTTP_HOST="localhost").content.decode()
