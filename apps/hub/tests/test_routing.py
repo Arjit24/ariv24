@@ -17,6 +17,7 @@ TOOL_HOSTS = [
     "ginkgo.ariv24.com",
     "tetherops.ariv24.com",
     "sudoku.ariv24.com",
+    "chess.ariv24.com",
 ]
 # The categories, as (section id, name); the same on home and Projects.
 GROUPS = [("business", "Business"), ("data-tools", "Data tools"), ("fun", "Fun")]
@@ -66,6 +67,7 @@ def test_home_links_to_projects_page(client):
     assert 'href="https://xrefcodes.com"' in content
     assert 'href="https://orvel.ariv24.com"' in content
     assert 'href="https://sudoku.ariv24.com"' in content
+    assert 'href="https://chess.ariv24.com"' in content
     assert f'href="{GINKGO}"' in content
     assert "ae24.online" not in content
     assert 'href="https://tetherops.ariv24.com"' in content
@@ -73,7 +75,7 @@ def test_home_links_to_projects_page(client):
     # Hybrid is part of tetherOps: no row of its own, only a name in the stack table
     assert "hybrid.tetherops.ariv24.com" not in content
     # One row per app, and a filter chip per category, without counts
-    assert content.count('<li class="app"') == 5
+    assert content.count('<li class="app"') == 6
     for gid, name in GROUPS:
         assert f'data-cat="{gid}" aria-pressed="false">{name}</button>' in content
     assert "chip__n" not in content
@@ -116,6 +118,7 @@ def test_home_sections_in_order(client):
                 'id="hybrid"',
                 'id="fun"',
                 'id="sudoku"',
+                'id="chess"',
             ],
         ),
     ],
@@ -128,17 +131,20 @@ def test_apps_listed_in_order(client, path, markers):
 
 def test_projects_page_has_a_section_per_app(client):
     content = client.get("/projects/", HTTP_HOST="localhost").content.decode()
-    for anchor in ["xrefcodes", "orvel", "tetherops", "hybrid", "sudoku", "ginkgo"]:
+    for anchor in ["xrefcodes", "orvel", "tetherops", "hybrid", "sudoku", "chess", "ginkgo"]:
         assert f'id="{anchor}"' in content
     assert 'href="https://sudoku.ariv24.com"' in content
     assert "Puzzles are never sent anywhere." in content
+    assert 'href="https://chess.ariv24.com"' in content
+    assert "Games, positions and pictures are never sent anywhere." in content
+    assert "Six working apps" in content
     assert f'href="{GINKGO}"' in content
     assert "Every tool runs on your device." in content
     assert 'href="https://tetherops.ariv24.com"' in content
     assert 'href="https://hybrid.tetherops.ariv24.com"' in content
     # Case studies: problem, decisions, where it stands, what's next
-    assert content.count("<h4>The problem</h4>") == 5
-    assert content.count("Key decisions</h") == 6  # Hybrid has its own
+    assert content.count("<h4>The problem</h4>") == 6
+    assert content.count("Key decisions</h") == 7  # Hybrid has its own
     assert "About 600 automated tests" in content
     # The category filter, as on home
     assert 'class="chip" type="button" data-cat="fun"' in content
@@ -275,6 +281,7 @@ def test_now_shows_the_same_next_as_projects(client):
         assert f"<p>{app.next}</p>" in projects
     # Nothing planned, so it isn't listed
     assert "/projects/#sudoku" not in now
+    assert "/projects/#chess" not in now
     assert f'<time datetime="{catalog.NOW_UPDATED:%Y-%m-%d}">' in now
 
 
